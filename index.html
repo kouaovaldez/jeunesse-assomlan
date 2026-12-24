@@ -2802,8 +2802,25 @@ function vModule(m){
 }
 
 /* ---------- bilan de la gestion : jour, periode, mandat ---------- */
-const debutMandat = () => S.config.installation || "";
-const finMandat = () => S.config.finMandat || (S.config.installation ? addDays(addDays(S.config.installation, 365 * 3), 0) : "");
+const debutMandat = () => S.config.debutMandat || S.config.installation || "";
+const finMandat = () => S.config.finMandat || (debutMandat() ? addDays(`${+debutMandat().slice(0, 4) + 3}${debutMandat().slice(4)}`, -1) : "");
+/* Reprise des faits anterieurs a la plateforme en ligne (indications du 24/12/2026) : ecrite une seule fois, par le premier administrateur connecte. */
+const REPRISE = [
+  { id:"ACT-REPRISE-01", date:"2026-11-02", type:"Journée Assomlan Propre", titre:"Opération coup de balai au lendemain de la victoire", responsable:"Commission Santé et Environnement" },
+  { id:"ACT-REPRISE-02", date:"2026-12-19", type:"Autre activité", titre:"Arbre de Noël des enfants du village", responsable:"Commission Femme et Enfant" },
+  { id:"ACT-REPRISE-03", date:"2026-12-23", type:"Journée Assomlan Propre", titre:"Opération coup de balai", responsable:"Commission Santé et Environnement" }
+];
+async function repriseInitiale(){
+  let cfg = S.config;
+  if (S.mode === "db") { const r = await S.db.doc("config/programme").get(); cfg = { ...S.config, ...(r && r.exists ? r.data() : {}) }; }
+  if (cfg.reprise2026) return;
+  for (const a of REPRISE) if (!S.mod.activites.has(a.id)) await Store.putDoc("activites", { ...a, lieu:"Assomlan", mode:"Présentiel", hommes:null, femmes:null, quantite:null, unite:"", compteRendu:"", decisions:"", zeroAlcool:true, saisiPar:"Reprise des activités antérieures", modifie:new Date().toISOString() }, true);
+  const c = { ...cfg, debutMandat:cfg.debutMandat || "2026-11-01", finMandat:cfg.finMandat || "2029-10-31", installation:cfg.installation || "2027-02-13", reprise2026:true };
+  await Store.putConfig(c); S.config = { ...S.config, ...c };
+  if (S.mode === "local") await Local.save();
+  journal("Paramètres", "Mandat du bureau : élection le 01/11/2026, investiture du président le 13/02/2027, fin du mandat le 31/10/2029. Reprise de 3 activités antérieures (2 opérations coup de balai, arbre de Noël).");
+  render();
+}
 function periodeBilan(){
   const F = S.filters, t = today(), k = F.bper || "jour", q = qOf(t), [qd] = qBounds(q.y, q.q);
   const lundi = (() => { const d = new Date(t + "T00:00:00"), n = (d.getDay() + 6) % 7; return addDays(t, -n); })();
@@ -2839,12 +2856,12 @@ function vBilan(){
   <div class="view-head"><div><h2>Bilan de la gestion</h2><p>Ce qui a été fait, au jour le jour, sur une période ou sur tout le mandat : plan d'actions, activités, finances, jeunes, commissions et postes. Tout est calculé à partir des registres de la plateforme.</p></div>
     <div class="actions">${role() !== "utilisateur" && role() !== "commission" ? `<button class="btn primary" id="bilPdf">${ICON.pdf} Rapport PDF de la période</button>` : ""}</div></div>
   <div class="panel"><h3 style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">Mandat du bureau ${CAN() ? `<button class="btn ghost" id="bilMandat" style="min-height:32px;padding:4px 10px;font-size:.85rem">Régler les dates</button>` : ""}</h3>
-    ${dm ? `<p style="margin:0 0 8px">Du <b>${fmtDate(dm)}</b> au <b>${fmtDate(fm)}</b>${S.config.finMandat ? "" : ` <span class="chip warn">fin à confirmer (3 ans par défaut)</span>`}</p>
+    ${dm ? `<p style="margin:0 0 8px">Du <b>${fmtDate(dm)}</b> au <b>${fmtDate(fm)}</b>${S.config.finMandat ? "" : ` <span class="chip warn">fin à confirmer (3 ans par défaut)</span>`}${S.config.installation ? ` · installation officielle le <b>${fmtDate(S.config.installation)}</b>` : ""}</p>
       <div style="display:flex;gap:10px;align-items:center">${bar(ecoule)}<span class="num" style="font-size:.85rem;white-space:nowrap">${Math.round((ecoule || 0) * 100)} % du mandat écoulé</span></div>`
-    : `<p class="muted-p" style="margin:0">Date d'installation du bureau non renseignée : le bilan du mandat commencera à cette date.${CAN() ? " Utilisez « Régler les dates »." : ""}</p>`}</div>
+    : `<p class="muted-p" style="margin:0">Dates du mandat non renseignées.${CAN() ? " Utilisez « Régler les dates »." : ""}</p>`}</div>
   <nav class="subtabs" aria-label="Période du bilan">${chips.map(([k, l]) => `<button class="${k === p.k ? "on" : ""}" data-bper="${k}" aria-pressed="${k === p.k}">${l}</button>`).join("")}</nav>
   ${p.k === "perso" ? `<div class="toolbar"><label class="sub2">Du <input type="date" id="bd1" class="field" style="width:auto" value="${d1}"></label><label class="sub2">au <input type="date" id="bd2" class="field" style="width:auto" value="${d2}" max="${t}"></label></div>` : ""}
-  <p class="sub2" style="margin:0 0 12px">${esc(p.l)} : ${d1 === d2 ? `le ${fmtDate(d1)}` : `du ${fmtDate(d1)} au ${fmtDate(d2)}`}${p.manque ? " · date d'installation à saisir" : ""}</p>
+  <p class="sub2" style="margin:0 0 12px">${esc(p.l)} : ${d1 === d2 ? `le ${fmtDate(d1)}` : `du ${fmtDate(d1)} au ${fmtDate(d2)}`}${p.manque ? " · dates du mandat à saisir" : ""}</p>
   <div class="kpis">
     ${kpi("lag", "Actions réalisées", c.faites.length, `${c.cumul}/${c.A.length} au total · ${pct(c.cumul, c.A.length)} du plan`)}
     ${kpi("", "Échéances tenues", c.dues.length ? `${c.duesTenues.length}/${c.dues.length}` : "—", c.retard ? `<b style="color:var(--bad)">${c.retard} action(s) en retard</b>` : "aucune action en retard")}
@@ -2872,11 +2889,12 @@ function vBilan(){
 }
 function openMandat(){
   if (!CAN()) return;
-  const err = sheet("fMandat", "Dates du mandat", fld("Installation du bureau (début du mandat)", inp("mdDeb", S.config.installation || "", "date")) + fld("Fin du mandat", inp("mdFin", S.config.finMandat || finMandat(), "date"))
-    + `<p class="full sub2" style="margin:0">La date d'installation sert aussi au calcul des échéances du plan d'actions (J+0, J+30…).</p>`);
+  const err = sheet("fMandat", "Dates du mandat", fld("Début du mandat (élection)", inp("mdDeb", debutMandat(), "date")) + fld("Fin du mandat", inp("mdFin", finMandat(), "date"))
+    + fld("Installation officielle du bureau (J+0 du plan d'actions)", inp("mdInst", S.config.installation || "", "date"), "full")
+    + `<p class="full sub2" style="margin:0">Les échéances du plan d'actions (J+0, J+30…) partent de la date d'installation officielle ; le bilan du mandat part de l'élection.</p>`);
   $("#fMandat").onsubmit = async ev => { ev.preventDefault(); if (!CAN()) return;
-    const a = val("mdDeb"), b = val("mdFin"); if (!a || !b) return err("Indiquez les deux dates."); if (b <= a) return err("La fin du mandat doit suivre son début.");
-    try { await Store.putConfig({ ...S.config, installation:a, finMandat:b }); S.config.installation = a; S.config.finMandat = b; journal("Paramètres", `Mandat du bureau : du ${fmtDate(a)} au ${fmtDate(b)}.`); closeLayer(); toast("Dates du mandat enregistrées."); render(); } catch(x) { err(errText(x)); } };
+    const a = val("mdDeb"), b = val("mdFin"), i = val("mdInst"); if (!a || !b) return err("Indiquez le début et la fin du mandat."); if (b <= a) return err("La fin du mandat doit suivre son début.");
+    try { await Store.putConfig({ ...S.config, debutMandat:a, finMandat:b, installation:i }); S.config = { ...S.config, debutMandat:a, finMandat:b, installation:i }; journal("Paramètres", `Mandat du bureau : du ${fmtDate(a)} au ${fmtDate(b)}${i ? `, installation le ${fmtDate(i)}` : ""}.`); closeLayer(); toast("Dates du mandat enregistrées."); render(); } catch(x) { err(errText(x)); } };
 }
 document.addEventListener("change", e => { const id = e.target && e.target.id; if (id === "bd1" || id === "bd2") { S.filters[id] = e.target.value; render(); } });
 
@@ -2906,6 +2924,7 @@ async function migrerCommissions(){
 function render(){
   const v = S.config.village || "Assomlan";
   if (S.session && CAN() && !S.migComm && S.loaded.jeunes && S.loaded.binomes && (S.mode !== "db" || (S.modLoaded && S.modLoaded.bureau && S.modLoaded.actions && S.modLoaded.objectifs))) { S.migComm = true; migrerCommissions().catch(() => { S.migComm = false; }); }
+  if (S.session && CAN() && S.canWrite && !S.reprise && S.loaded.jeunes && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.reprise = true; repriseInitiale().catch(() => { S.reprise = false; }); }
   if (!S.session) { $("#appTitle").textContent = `Jeunesse ${de(v)}${v}`; renderAuth(); return; }
   document.body.classList.remove("locked"); S.authShown = null;
   if (!allowed(S.view)) S.view = "tableau";
