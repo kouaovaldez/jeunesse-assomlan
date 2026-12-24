@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function membre() { return request.auth != null && exists(/databases/$(db)/documents/membres/$(request.auth.uid)); }
+    function amorce() { return exists(/databases/$(db)/documents/public/amorce); }
+    function fondateur() { return request.auth != null && request.auth.token.email == "valdo@jeunesse-assomlan.app" && !amorce(); }
+    match /public/{d} {
+      allow read: if true;
+      allow create: if fondateur();
+      allow update, delete: if membre();
+    }
+    match /annuaire/{id} {
+      allow read: if true;
+      allow write: if membre();
+    }
+    match /membres/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || membre());
+      allow create: if membre() || (fondateur() && request.auth.uid == uid);
+      allow update, delete: if membre();
+    }
+    match /{col}/{doc} {
+      allow read, write: if membre();
+    }
+  }
+}

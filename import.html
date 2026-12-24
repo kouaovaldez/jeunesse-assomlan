@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transfert des données</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#F3F6F5;color:#13252B}
+main{max-width:520px;margin:40px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #D3DEDD;border-radius:16px;padding:24px;display:grid;gap:14px}
+h1{font-size:1.5rem;margin:0}
+label{display:grid;gap:6px;font-weight:600}
+input{font:16px system-ui;padding:10px 12px;border:1px solid #D3DEDD;border-radius:10px;min-height:44px}
+button{font:600 16px system-ui;min-height:44px;border:0;border-radius:10px;background:#0D5C63;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}
+#msg{font-weight:600;margin:0}
+</style></head><body><main><div class="card">
+<h1>Transfert des données de l'ancienne plateforme</h1>
+<p style="margin:0">Réservé au président. Connectez-vous avec le compte créé sur le nouveau site, puis choisissez le fichier de transfert fourni par Claude.</p>
+<label>Identifiant<input id="id" autocomplete="username" autocapitalize="none"></label>
+<label>Mot de passe<input id="pw" type="password" autocomplete="current-password"></label>
+<label>Fichier de transfert (.json)<input id="f" type="file" accept=".json,application/json"></label>
+<button id="go" type="button">Transférer</button>
+<p id="msg" role="status"></p>
+<p style="margin:0"><a href="./">Retour à la plateforme</a></p>
+</div></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="fb.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), msg = t => $("msg").textContent = t;
+  $("go").addEventListener("click", async () => {
+    if (!window.FB) return msg("Le site n'est pas encore relié à Firebase.");
+    const f = $("f").files[0]; if (!f) return msg("Choisissez le fichier de transfert.");
+    $("go").disabled = true; msg("Connexion…");
+    const ok = await window.FB.login($("id").value.trim().toLowerCase(), $("pw").value);
+    if (!ok) { $("go").disabled = false; return msg("Identifiant ou mot de passe incorrect."); }
+    msg("Transfert en cours, ne fermez pas la page…");
+    try { const n = await window.FB.importer(f); msg(n + " fiches transférées. Vous pouvez retourner à la plateforme."); }
+    catch(e) { msg("Le transfert a échoué : " + (e && e.message || e)); }
+    $("go").disabled = false;
+  });
+}
+</script></body></html>
