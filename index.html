@@ -763,7 +763,7 @@ const porteurComm = c => c === "Comité de veille" ? c : "Commission " + c;
 const estMaPorteur = p => !!maComm() && (p || "").replace(" (intitulé à confirmer)", "") === porteurComm(maComm());
 const vuesCommission = c => [...VUES_GENERALES, ...VUES_COMMISSION, ...(COMM_VUES[c] || [])];
 const GENERALES_ACT = ["Assemblée générale", "Assemblée générale d'évaluation", "Festival de la Jeunesse"];
-const actDeMaComm = a => !!maComm() && (canonComm(a.responsable || "") === maComm() || a.responsable === porteurComm(maComm()));
+const actDeMaComm = a => !!maComm() && (canonComm(a.responsable || "") === maComm() || a.responsable === porteurComm(maComm()) || piloteActivite(a) === "C:" + maComm());
 const actVisible = a => !maComm() || actDeMaComm(a) || GENERALES_ACT.includes(a.type);
 const allowed = v => { if (!S.session) return false; if (role() === "commission") return vuesCommission(maComm()).includes(v); if (role() === "utilisateur") return v === "tableau" || permsDe(monCompte()).some(p => (PERM[p] ? PERM[p].v : []).includes(v)); return (VIEWS_ROLE[role()] || []).includes(v); };
 /* Peut delivrer les statuts : le president, et les administrateurs vice-presidents ou secretaire general. */
@@ -773,7 +773,7 @@ const canGrant = () => S.canWrite && delivre(monCompte());
 const canAct = k => CAN() || (S.canWrite && (aPerm(k === "activite" ? "saisieActivites" : k === "soutien" ? "saisieSoutien" : "saisieRencontres")
   || (role() === "commission" && (k === "activite" || (k === "soutien" ? maComm() === "Éducation et Soutien scolaire" : maComm() === "Mentorat et Insertion")))));
 const canExport = () => (role() !== "utilisateur" && role() !== "commission") || aPerm("exports");
-const canPact = a => CAN() || (S.canWrite && role() === "commission" && !!a && estMaPorteur(a.porteur));
+const canPact = a => CAN() || (S.canWrite && role() === "commission" && !!a && (estMaPorteur(a.porteur) || piloteAction(a) === "C:" + maComm()));
 const comptes = () => [...S.comptes.values()].sort((a, b) => ROLE_ORDRE.indexOf(a.role) - ROLE_ORDRE.indexOf(b.role) || (a.nom || "").localeCompare(b.nom || "", "fr"));
 const fonctionDe = c => c.role === "president" ? "Président de la jeunesse" : (c.fonction || "");
 /* Ce que l'auteur peut faire sur un compte donne. */
@@ -1911,7 +1911,7 @@ function openActivite(id){
   sheet.peut = peut; const err = sheet("fAct", id ? (peut ? "Modifier l'activité" : "Détail de l'activité") : "Enregistrer une activité",
     fld("Date", inp("vDate", a.date, "date", ro)) + fld("Type", sel("vType", ATYPES.map(([g, l]) => [g, l]), a.type).replace("<select", `<select ${ro}`))
     + fld("Intitulé", inp("vTit", a.titre, "text", `maxlength="160" ${ro}`), "full") + fld("Lieu", inp("vLieu", a.lieu, "text", `maxlength="120" ${ro}`))
-    + fld("Format", sel("vMode", MODES, a.mode).replace("<select", `<select ${ro}`)) + fld("Responsable ou commission", `<input type="text" id="vResp" list="dlComm" value="${esc(a.responsable || "")}" ${ro || (maComm() ? "readonly" : "")}>${commList}`)
+    + fld("Format", sel("vMode", MODES, a.mode).replace("<select", `<select ${ro}`)) + fld("Responsable ou commission", `<input type="text" id="vResp" list="dlComm" value="${esc(a.responsable || "")}" ${ro || (maComm() ? "readonly" : "")}>${commList}`) + fld("Commission ou poste pilote", selPilote("vPil", piloteActivite(a), ro || (maComm() ? "disabled" : "")))
     + fld("Participants : jeunes hommes", inp("vH", a.hommes, "number", `min="0" ${ro}`)) + fld("Participants : jeunes filles", inp("vF", a.femmes, "number", `min="0" ${ro}`))
     + fld("Résultat chiffré (facultatif)", inp("vQte", a.quantite, "number", `min="0" step="any" ${ro}`)) + fld("Unité du résultat", inp("vUni", a.unite, "text", `maxlength="30" placeholder="arbres plantés, sacs de déchets, élèves…" ${ro}`))
     + `<label class="f full" id="vAutWrap" ${a.type === "Signalement aux autorités" || a.type === "Demande d'analyse de l'eau" ? "" : "hidden"}><span>Autorité ou service saisi (voie officielle)</span>${inp("vAut", a.autorite, "text", `maxlength="160" ${ro}`)}<small>Les activités suspectes sont signalées aux autorités compétentes ; aucun jeune n'intervient lui-même.</small></label>`
@@ -1919,11 +1919,12 @@ function openActivite(id){
     + `<label class="full" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="vZero" ${a.zeroAlcool !== false ? "checked" : ""} ${ro}> <span>Activité officielle tenue sans boisson alcoolisée</span></label>`,
     id && CAN() ? `<button type="button" class="btn danger" id="vDel" style="margin-right:auto">Supprimer</button>` : "", true);
   $("#vType").onchange = () => { $("#vAutWrap").hidden = !["Signalement aux autorités", "Demande d'analyse de l'eau"].includes(val("vType")); };
+  $("#vType").addEventListener("change", () => { const p = $("#vPil"); if (p && !p.dataset.touche && TYPE_PILOTE[val("vType")]) p.value = TYPE_PILOTE[val("vType")]; }); $("#vPil").addEventListener("change", e => { e.target.dataset.touche = "1"; });
   if ($("#vDel")) $("#vDel").onclick = () => confirmBox("Supprimer cette activité ?", `<p style="margin:0">${esc(a.type)} du ${fmtDate(a.date)} : ${esc(a.titre || "")}</p>`, "Supprimer", async () => { await Store.delDoc("activites", id); journal("Activité", `Activité supprimée : ${a.type} du ${fmtDate(a.date)} (${a.titre || ""}).`); });
   $("#fAct").onsubmit = async ev => { ev.preventDefault(); if (!peut) return;
     if (!val("vDate")) return err("Indiquez la date."); if (!val("vTit")) return err("Donnez un intitulé à l'activité.");
     const n = k => val(k) === "" ? null : +val(k);
-    const d = { ...a, id:a.id || uid("ACT"), date:val("vDate"), type:val("vType"), titre:val("vTit"), lieu:val("vLieu"), mode:val("vMode"), responsable:maComm() ? porteurComm(maComm()) : val("vResp"), hommes:n("vH"), femmes:n("vF"), quantite:n("vQte"), unite:val("vUni"),
+    const d = { ...a, id:a.id || uid("ACT"), date:val("vDate"), type:val("vType"), titre:val("vTit"), lieu:val("vLieu"), mode:val("vMode"), responsable:maComm() ? porteurComm(maComm()) : val("vResp"), pilote:maComm() ? "C:" + maComm() : val("vPil"), hommes:n("vH"), femmes:n("vF"), quantite:n("vQte"), unite:val("vUni"),
       autorite:val("vAut"), compteRendu:val("vCR"), decisions:val("vDec"), zeroAlcool:$("#vZero").checked, modifie:new Date().toISOString(), saisiPar:a.saisiPar || moi().nom };
     try { await saveDoc("activites", d, "Activité", `${id ? "Activité mise à jour" : "Activité enregistrée"} : ${d.type} du ${fmtDate(d.date)} — ${d.titre}.`); } catch(x) { err(errText(x)); } };
 }
@@ -2608,11 +2609,11 @@ function openActionPlan(id){
   const a = S.mod.actions.get(id); if (!a) return;
   sheet.peut = canPact(a); const err = sheet("fPact", "Mettre à jour une action",
     `<div class="full"><p style="margin:0 0 4px"><b>${esc(a.porteur)}</b></p><p style="margin:0">${esc(a.action)}</p><p class="sub2" style="margin:6px 0 0">Échéance : ${esc(a.echeanceLib)}${echeanceAction(a) ? ` (${fmtDate(echeanceAction(a))})` : ""} · Livrable : ${esc(a.livrable)}</p></div>`
-    + fld("État", sel("paStat", ASTAT, a.statut || "À faire")) + fld("Réalisée le", inp("paDate", a.realiseLe, "date", `max="${today()}"`))
+    + fld("Commission ou poste pilote", selPilote("paPil", piloteAction(a), CAN() ? "" : "disabled"), "full") + fld("État", sel("paStat", ASTAT, a.statut || "À faire")) + fld("Réalisée le", inp("paDate", a.realiseLe, "date", `max="${today()}"`))
     + fld("Commentaire ou référence du livrable", txa("paCom", a.commentaire, 2), "full"));
   $("#fPact").onsubmit = async ev => { ev.preventDefault(); if (!canPact(a)) return;
     const stt = val("paStat"); if (stt === "Réalisée" && !val("paDate")) return err("Indiquez la date de réalisation.");
-    const d = { ...a, statut:stt, realiseLe:stt === "Réalisée" ? val("paDate") : "", commentaire:val("paCom"), majPar:moi().nom, majLe:new Date().toISOString() };
+    const d = { ...a, ...(CAN() ? { pilote:val("paPil") } : {}), statut:stt, realiseLe:stt === "Réalisée" ? val("paDate") : "", commentaire:val("paCom"), majPar:moi().nom, majLe:new Date().toISOString() };
     try { await saveDoc("actions", d, "Bureau", `Plan d'actions — ${a.porteur} : « ${a.action} » ${stt === "Réalisée" ? `réalisée le ${fmtDate(d.realiseLe)}` : `passe à l'état « ${stt} »`}.`); } catch(x) { err(errText(x)); } };
 }
 
@@ -2693,7 +2694,7 @@ const MODK = Object.fromEntries(MODULES.map(m => [m.k, m]));
 const modLabel = k => { const m = MODK[k]; return !m ? "" : m.type === "Commission" ? "Commission " + m.l : m.l; };
 const modPorteur = m => m.type === "Commission" ? (actions().find(a => (a.porteur || "").replace(" (intitulé à confirmer)", "") === "Commission " + m.l) || {}).porteur || "Commission " + m.l
   : (actions().find(a => a.groupe === "Postes stratégiques" && (a.porteur === m.s.p || (a.porteur || "").startsWith(m.s.p + " — "))) || {}).porteur || m.s.p;
-const modActions = m => { const p = modPorteur(m); return actions().filter(a => a.porteur === p); };
+const modActions = m => actions().filter(a => piloteAction(a) === m.k);
 const modOfMembre = b => { if (!b) return "";
   if (b.instance === "Commission") { const c = canonComm(b.commission || ""); return COMMISSIONS.includes(c) ? "C:" + c : ""; }
   if (b.instance === "Poste stratégique" || b.instance === "Commissaires aux comptes") { const s = STRAT.find(x => x.postes.includes(b.poste)); return s ? "P:" + s.l : ""; }
@@ -2769,6 +2770,7 @@ function vModules(){
     <div class="kpi"><span class="lab">Doubles affectations</span><span class="val num" style="color:${C.length ? "var(--bad)" : "var(--ok)"}">${C.length}</span><span class="hint">${C.length ? "à corriger" : "aucune"}</span></div></div>
   ${C.length ? `<div class="panel" style="border-color:var(--bad)"><h3 style="color:var(--bad)">Jeunes présents dans plusieurs modules</h3><p class="sub2" style="margin:-4px 0 8px">Chacun ne doit garder qu'une seule affectation. Corrigez-les dans le Bureau (fonctions) ou dans le module concerné (affectation).</p>
     <div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Modules</th></tr></thead><tbody>${C.map(e => `<tr><td><b style="font-weight:600">${esc(e.nom)}</b></td><td style="font-size:.88rem">${[...e.mods].map(([k, via]) => `<button class="btn ghost" data-mod="${esc(k)}" style="min-height:30px;padding:3px 8px;font-size:.82rem;margin:2px">${esc(modLabel(k))} · ${esc(via)}</button>`).join("")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+  ${panneauARattacher()}
   <div class="panel"><h3>Commissions</h3><div class="mod-grid">${MODULES.filter(m => m.type === "Commission").map(tuileModule).join("")}</div></div>
   <div class="panel"><h3>Postes stratégiques</h3><div class="mod-grid">${MODULES.filter(m => m.type !== "Commission").map(tuileModule).join("")}</div></div>
   </section>`;
@@ -2776,7 +2778,7 @@ function vModules(){
 function vModule(m){
   const A = modActions(m), r = A.filter(a => a.statut === "Réalisée").length, ret = A.filter(enRetard).length, D = modDirigeants(m), J = modAffectes(m), p = modPorteur(m);
   const att = m.type === "Commission" ? BUREAU_DATA.attrib.find(x => x.titre.replace(" (intitulé à confirmer)", "") === "Commission " + m.l) : BUREAU_DATA.attrib.find(x => x.titre === m.s.att);
-  const acts = m.type === "Commission" ? M("activites").filter(a => canonComm(a.responsable || "") === m.l || a.responsable === porteurComm(m.l)).sort((x, y) => dayOf(y.date).localeCompare(dayOf(x.date))) : [];
+  const acts = M("activites").filter(a => piloteActivite(a) === m.k).sort((x, y) => dayOf(y.date).localeCompare(dayOf(x.date)));
   const sup = m.type === "Commission" ? COMM_SUPERVISION[m.l] : (D.find(b => b.rattache) || {}).rattache;
   return `<section class="view">
   ${role() !== "commission" ? `<p style="margin:0 0 10px"><button class="btn ghost" data-mod="" style="min-height:34px">← Toutes les commissions et postes</button></p>` : ""}
@@ -2797,8 +2799,45 @@ function vModule(m){
       ${att ? `<div class="panel"><h3>Attributions</h3><ul style="margin:0 0 8px;padding-left:20px">${att.attrib.map(x => `<li style="margin:3px 0">${esc(x)}</li>`).join("")}</ul><p class="attr-lim"><b>Limite de compétence.</b> ${esc(att.limite)}</p></div>` : ""}
     </div>
   </div>
-  ${A.length ? fichePorteur(p) : `<div class="panel"><div class="empty-state"><h3>Plan d'actions non chargé</h3><span>Le plan se charge depuis le menu Bureau.</span></div></div>`}
+  ${actionsModule(m)}
   </section>`;
+}
+
+/* ---------- pilote de chaque action du plan et de chaque activite : une commission ou un poste strategique ---------- */
+const PILOTE_PROPOSE = { "ACT-001":"C:Organisation et Relation avec la chefferie", "ACT-002":"P:Trésorier", "ACT-005":"C:Dialogue et Réconciliation", "ACT-006":"P:Trésorier",
+  "ACT-007":"C:Organisation et Relation avec la chefferie", "ACT-011":"C:Dialogue et Réconciliation", "ACT-012":"C:Organisation et Relation avec la chefferie", "ACT-013":"C:Sécurité",
+  "ACT-019":"C:Emploi-Formation et Entrepreneuriat", "ACT-020":"C:Mentorat et Insertion", "ACT-021":"C:Activités économiques", "ACT-024":"C:Éducation et Soutien scolaire",
+  "ACT-025":"C:Solidarité et Affaires sociales", "ACT-026":"C:Femme et Enfant", "ACT-028":"C:Éducation et Soutien scolaire", "ACT-031":"C:Santé et Environnement",
+  "ACT-033":"C:Sport, Culture et Loisirs", "ACT-160":"C:Sécurité", "ACT-161":"C:Santé et Environnement" };
+const TYPE_PILOTE = { "Journée Assomlan Propre":"C:Santé et Environnement", "Reboisement des berges":"C:Santé et Environnement", "Nettoyage des rives":"C:Santé et Environnement", "Demande d'analyse de l'eau":"C:Santé et Environnement",
+  "Signalement aux autorités":"C:Sécurité", "Publication du rapport financier":"P:Trésorier", "Rencontre avec la chefferie":"C:Organisation et Relation avec la chefferie",
+  "Session de formation":"C:Emploi-Formation et Entrepreneuriat", "Séance d'information sur l'emploi":"C:Emploi-Formation et Entrepreneuriat", "Session de l'Académie numérique":"C:Numérique et Innovation",
+  "Collecte pour la mémoire numérique":"C:Numérique et Innovation", "Échange avec la diaspora":"C:Communication et Relations extérieures", "Tournoi inter-quartiers":"C:Sport, Culture et Loisirs",
+  "Régates":"C:Sport, Culture et Loisirs", "Festival de la Jeunesse":"C:Sport, Culture et Loisirs", "Séance de soutien scolaire":"C:Éducation et Soutien scolaire",
+  "Volontariat au service du village":"C:Solidarité et Affaires sociales", "Travaux sur la parcelle communautaire":"C:Activités économiques" };
+const modDeTexte = t => { const x = String(t || "").replace(" (intitulé à confirmer)", "").replace(/^Commission /, "").trim(), c = canonComm(x);
+  if (COMMISSIONS.includes(c)) return "C:" + c; const s = STRAT.find(s => x === s.l || x === s.p || x.startsWith(s.p + " — ") || s.postes.includes(x)); return s ? "P:" + s.l : ""; };
+const piloteAction = a => !a ? "" : a.pilote !== undefined ? a.pilote : (a.groupe === "Commissions" || a.groupe === "Postes stratégiques") ? modDeTexte(a.porteur) : PILOTE_PROPOSE[a.id] || "";
+const piloteActivite = a => !a ? "" : a.pilote !== undefined ? a.pilote : modDeTexte(a.responsable) || TYPE_PILOTE[a.type] || "";
+const selPilote = (id, v, ro) => `<select id="${id}" ${ro || ""}><option value="">— Non rattachée (bureau exécutif ou organe) —</option>${[["Commissions", "Commission"], ["Postes stratégiques", "Poste stratégique"]].map(([g, t]) => `<optgroup label="${g}">${MODULES.filter(m => m.type === t).map(m => `<option value="${esc(m.k)}" ${m.k === v ? "selected" : ""}>${esc(m.l)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+function actionsModule(m){
+  const L = modActions(m);
+  if (!L.length) return `<div class="panel"><h3>Plan d'actions</h3><p class="muted-p">${actions().length ? "Aucune action rattachée à ce module." : "Le plan se charge depuis le menu Bureau."}</p></div>`;
+  return `<div class="panel"><h3>Plan d'actions piloté par ce module</h3><div class="table-wrap"><table><thead><tr><th>Action</th><th>Échéance</th><th>Livrable</th><th>État</th><th></th></tr></thead><tbody>
+  ${L.map(a => { const e = echeanceAction(a), et = etatAction(a), autre = piloteAction(a) !== modDeTexte(a.porteur); return `<tr${enRetard(a) ? ' style="background:color-mix(in srgb,var(--bad) 7%,transparent)"' : ""}><td style="min-width:220px">${esc(a.action)}${autre ? `<div class="sub2">Inscrite au plan de : ${esc(labelPorteur(a.porteur))}</div>` : ""}${a.commentaire ? `<div class="sub2">${esc(a.commentaire)}</div>` : ""}</td>
+    <td style="white-space:nowrap"><b style="color:var(--ocre)">${esc(a.echeanceLib || "")}</b>${e ? `<div class="sub2 num">${fmtDate(e)}</div>` : ""}</td><td style="font-size:.85rem;min-width:140px">${esc(a.livrable || "")}</td>
+    <td><span class="chip ${et === "En retard" ? "bad" : ASTAT_CHIP[et]}">${et}</span>${a.realiseLe ? `<div class="sub2 num">${fmtDate(a.realiseLe)}</div>` : ""}</td><td>${canPact(a) ? `<button class="btn ghost" data-pact="${esc(a.id)}">Mettre à jour</button>` : ""}</td></tr>`; }).join("")}
+  </tbody></table></div></div>`;
+}
+function panneauARattacher(){
+  const A = actions().filter(a => !piloteAction(a)), V = M("activites").filter(a => !piloteActivite(a)).sort((x, y) => dayOf(y.date).localeCompare(dayOf(x.date)));
+  if (!A.length && !V.length) return "";
+  return `<div class="panel"><h3>À rattacher à une commission ou à un poste</h3><p class="sub2" style="margin:-4px 0 8px">Ces éléments n'ont pas de pilote évident : choisissez-le avec « Rattacher ». Ils restent suivis au plan du bureau exécutif ou de l'organe concerné tant qu'ils ne sont pas rattachés.</p>
+  <details${A.length + V.length <= 8 ? " open" : ""}><summary style="cursor:pointer;font-weight:600">${plural(A.length, "action")} du plan · ${plural(V.length, "activité")}</summary>
+  <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Élément</th><th>Inscrit au plan de</th><th></th></tr></thead><tbody>
+  ${A.map(a => `<tr><td style="font-size:.88rem">${esc(a.action)}</td><td style="font-size:.85rem">${esc(labelPorteur(a.porteur))}</td><td>${CAN() ? `<button class="btn ghost" data-pact="${esc(a.id)}">Rattacher</button>` : ""}</td></tr>`).join("")}
+  ${V.map(a => `<tr><td style="font-size:.88rem">${esc(a.type)}${a.titre ? " — " + esc(a.titre) : ""} <span class="sub2">(${fmtDate(a.date)})</span></td><td style="font-size:.85rem">Activité</td><td>${CAN() ? `<button class="btn ghost" data-act="${esc(a.id)}">Rattacher</button>` : ""}</td></tr>`).join("")}
+  </tbody></table></div></details></div>`;
 }
 
 /* ---------- bilan de la gestion : jour, periode, mandat ---------- */
@@ -2847,7 +2886,7 @@ function vBilan(){
   const chips = [["jour", "Aujourd'hui"], ["semaine", "Semaine"], ["mois", "Mois"], ["trimestre", "Trimestre"], ["annee", "Année"], ["mandat", "Tout le mandat"], ["perso", "Période choisie"]];
   const pct = (a, b) => b ? Math.round(100 * a / b) + " %" : "—";
   const lignesMod = MODULES.map(m => { const L = modActions(m), f = L.filter(a => a.statut === "Réalisée" && c.inP(a.realiseLe)).length, cu = L.filter(a => a.statut === "Réalisée" && dayOf(a.realiseLe) && dayOf(a.realiseLe) <= d2).length;
-    const ac = m.type === "Commission" ? c.acts.filter(a => canonComm(a.responsable || "") === m.l || a.responsable === porteurComm(m.l)).length : 0;
+    const ac = c.acts.filter(a => piloteActivite(a) === m.k).length;
     return { m, f, cu, n:L.length, ac, j:modAffectes(m).length }; });
   const faits = [...c.acts.map(a => [dayOf(a.date), "Activité", `${a.type}${a.titre ? " — " + a.titre : ""}`]), ...c.faites.map(a => [dayOf(a.realiseLe), "Action réalisée", `${labelPorteur(a.porteur)} : ${a.action}`]),
     ...(fin ? c.ops.map(o => [dayOf(o.date), o.sens === "recette" ? "Recette" : "Dépense", `${o.libelle} · ${fmtF(o.montant)}`]) : []), ...c.rec2.map(j => [dayOf(j.cree), "Recensement", full(j)])].sort((x, y) => y[0].localeCompare(x[0]));
@@ -2883,7 +2922,7 @@ function vBilan(){
     <div style="display:grid;gap:16px;align-content:start">
       <div class="panel"><h3>Commissions et postes stratégiques</h3><div class="table-wrap"><table><thead><tr><th>Module</th><th>Actions sur la période</th><th>Plan cumulé</th><th>Activités</th><th>Jeunes</th></tr></thead><tbody>
         ${lignesMod.map(r => `<tr><td><button class="btn ghost" data-mod="${esc(r.m.k)}" style="min-height:30px;padding:3px 8px;font-size:.84rem;text-align:left">${esc(r.m.l)}</button></td><td class="num">${r.f}</td>
-          <td style="min-width:120px"><div style="display:flex;gap:6px;align-items:center">${bar(r.n ? r.cu / r.n : 0)}<span class="num" style="font-size:.8rem">${r.cu}/${r.n}</span></div></td><td class="num">${r.m.type === "Commission" ? r.ac : "—"}</td><td class="num">${r.j}</td></tr>`).join("")}</tbody></table></div></div>
+          <td style="min-width:120px"><div style="display:flex;gap:6px;align-items:center">${bar(r.n ? r.cu / r.n : 0)}<span class="num" style="font-size:.8rem">${r.cu}/${r.n}</span></div></td><td class="num">${r.ac}</td><td class="num">${r.j}</td></tr>`).join("")}</tbody></table></div></div>
     </div>
   </div></section>`;
 }
