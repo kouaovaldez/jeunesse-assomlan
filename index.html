@@ -568,6 +568,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
       <a href="#bureau" data-v="bureau"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg><span class="lbl">Bureau</span></a>
       <a href="#modules" data-v="modules"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">Commissions et postes</span></a>
       <a href="#taches" data-v="taches"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lbl">Suivi des tâches</span><span class="count" id="cRet" hidden>0</span></a>
+      <a href="#bilan" data-v="bilan"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="lbl">Bilan de gestion</span></a>
       <span class="tab-sep" id="sepAdm">Contrôle</span>
       <a href="#historique" data-v="historique"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span class="lbl">Historique</span></a>
       <a href="#parametres" data-v="parametres"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Paramètres</span></a>
@@ -723,14 +724,14 @@ const SESSION_KEY = "mentorat-assomlan-session", SESSION_MAX_MIN = 30;
 /* Fonctions au sein du bureau : seules celles marquees « delivre » permettent, avec le statut d'administrateur, de delivrer les statuts. */
 const FONCTIONS = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Secrétaire général", "Secrétaire général adjoint", "Trésorier", "Trésorier adjoint", "Commissaire aux comptes", "Porte-parole", "Responsable de commission", "Adjoint au responsable de commission", "Membre de la jeunesse"];
 const FONCTIONS_DELIVRANTES = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Vice-président", "Secrétaire général"];
-const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","soutien","historique","parametres","administration"];
+const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","soutien","historique","parametres","administration"];
 /* Fonctionnalites secondaires attribuables, une a une, aux utilisateurs. */
 const PERMS = [
   ["recensement", "Consulter le recensement et les fiches des jeunes", ["recensement", "actifs", "chomage"]],
   ["mentorat", "Consulter le tirage au sort et les binômes", ["tirage", "binomes"]],
   ["programme", "Consulter le programme et les activités", ["programme", "activites"]],
   ["accompagnements", "Consulter les accompagnements des jeunes", ["accompagnements"]],
-  ["bureau", "Consulter le bureau, les commissions et le suivi des tâches", ["bureau", "modules", "taches"]],
+  ["bureau", "Consulter le bureau, les commissions et le suivi des tâches", ["bureau", "modules", "taches", "bilan"]],
   ["finances", "Consulter les finances", ["finances"]],
   ["exports", "Télécharger les listes affichées (PDF, CSV)", []],
   ["saisieActivites", "Enregistrer des activités et leurs comptes rendus", []],
@@ -742,7 +743,7 @@ const PERM = Object.fromEntries(PERMS.map(([k, l, v]) => [k, { l, v }]));
 const PERMS_DEFAUT = ["recensement", "programme"];
 const PERM_DEP = { saisieActivites:"programme", saisieRencontres:"mentorat", saisieSoutien:"soutien" };
 const VIEWS_ROLE = {
-  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","soutien","historique"],
+  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","soutien","historique"],
   admin:TOUTES_VUES, president:TOUTES_VUES
 };
 const role = () => S.session ? S.session.role : null;
@@ -2800,7 +2801,86 @@ function vModule(m){
   </section>`;
 }
 
-const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","soutien","historique","parametres","administration"];
+/* ---------- bilan de la gestion : jour, periode, mandat ---------- */
+const debutMandat = () => S.config.installation || "";
+const finMandat = () => S.config.finMandat || (S.config.installation ? addDays(addDays(S.config.installation, 365 * 3), 0) : "");
+function periodeBilan(){
+  const F = S.filters, t = today(), k = F.bper || "jour", q = qOf(t), [qd] = qBounds(q.y, q.q);
+  const lundi = (() => { const d = new Date(t + "T00:00:00"), n = (d.getDay() + 6) % 7; return addDays(t, -n); })();
+  const P = { jour:["Aujourd'hui", t, t], semaine:["Cette semaine", lundi, t], mois:["Ce mois", t.slice(0, 8) + "01", t], trimestre:["Ce trimestre", qd, t], annee:[`Année ${q.y}`, `${q.y}-01-01`, t] };
+  if (k === "mandat") { const a = debutMandat(); return { k, l:"Tout le mandat", d1:a || "2000-01-01", d2:t < (finMandat() || t) ? t : finMandat(), manque:!a }; }
+  if (k === "perso") { const a = F.bd1 || addDays(t, -30), b = F.bd2 || t; return { k, l:"Période choisie", d1:a <= b ? a : b, d2:a <= b ? b : a }; }
+  const [l, d1, d2] = P[k] || P.jour; return { k, l, d1, d2 };
+}
+function chiffresBilan(d1, d2){
+  const inP = iso => { const d = dayOf(iso); return !!d && d >= d1 && d <= d2; };
+  const A = actions(), faites = A.filter(a => a.statut === "Réalisée" && inP(a.realiseLe));
+  const dues = A.filter(a => inP(echeanceAction(a))), duesTenues = dues.filter(a => a.statut === "Réalisée" && dayOf(a.realiseLe) <= echeanceAction(a));
+  const cumul = A.filter(a => a.statut === "Réalisée" && dayOf(a.realiseLe) && dayOf(a.realiseLe) <= d2).length;
+  const retard = A.filter(a => { const e = echeanceAction(a); return e && e < d2 && !(a.statut === "Réalisée" && dayOf(a.realiseLe) && dayOf(a.realiseLe) <= d2); }).length;
+  const ops = opsValides().filter(o => inP(o.date) && o.sens !== "virement");
+  const rec = ops.filter(o => o.sens === "recette").reduce((s, o) => s + +o.montant, 0), dep = ops.filter(o => o.sens === "depense").reduce((s, o) => s + +o.montant, 0);
+  const acts = M("activites").filter(a => inP(a.date)), part = acts.reduce((s, a) => s + (+a.hommes || 0) + (+a.femmes || 0), 0), fem = acts.reduce((s, a) => s + (+a.femmes || 0), 0);
+  const rec2 = all().filter(j => inP(j.cree)), acc = M("accompagnements"), accO = acc.filter(a => inP(a.debut)), accR = acc.filter(a => a.statut === "Réussi" && inP(a.fin));
+  return { inP, A, faites, dues, duesTenues, cumul, retard, ops, rec, dep, acts, part, fem, rec2, accO, accR, binF:bins().filter(b => inP(b.date)), renc:totalRencontres(d1, d2) };
+}
+function vBilan(){
+  const F = S.filters, p = periodeBilan(), { d1, d2 } = p, c = chiffresBilan(d1, d2), fin = allowed("finances"), t = today();
+  const dm = debutMandat(), fm = finMandat(), ecoule = dm && fm ? Math.max(0, Math.min(1, (new Date(t) - new Date(dm)) / (new Date(fm) - new Date(dm)))) : null;
+  const chips = [["jour", "Aujourd'hui"], ["semaine", "Semaine"], ["mois", "Mois"], ["trimestre", "Trimestre"], ["annee", "Année"], ["mandat", "Tout le mandat"], ["perso", "Période choisie"]];
+  const pct = (a, b) => b ? Math.round(100 * a / b) + " %" : "—";
+  const lignesMod = MODULES.map(m => { const L = modActions(m), f = L.filter(a => a.statut === "Réalisée" && c.inP(a.realiseLe)).length, cu = L.filter(a => a.statut === "Réalisée" && dayOf(a.realiseLe) && dayOf(a.realiseLe) <= d2).length;
+    const ac = m.type === "Commission" ? c.acts.filter(a => canonComm(a.responsable || "") === m.l || a.responsable === porteurComm(m.l)).length : 0;
+    return { m, f, cu, n:L.length, ac, j:modAffectes(m).length }; });
+  const faits = [...c.acts.map(a => [dayOf(a.date), "Activité", `${a.type}${a.titre ? " — " + a.titre : ""}`]), ...c.faites.map(a => [dayOf(a.realiseLe), "Action réalisée", `${labelPorteur(a.porteur)} : ${a.action}`]),
+    ...(fin ? c.ops.map(o => [dayOf(o.date), o.sens === "recette" ? "Recette" : "Dépense", `${o.libelle} · ${fmtF(o.montant)}`]) : []), ...c.rec2.map(j => [dayOf(j.cree), "Recensement", full(j)])].sort((x, y) => y[0].localeCompare(x[0]));
+  const kpi = (cls, lab, v, h) => `<div class="kpi ${cls}"><span class="lab">${lab}</span><span class="val num">${v}</span><span class="hint">${h}</span></div>`;
+  return `<section class="view">
+  <div class="view-head"><div><h2>Bilan de la gestion</h2><p>Ce qui a été fait, au jour le jour, sur une période ou sur tout le mandat : plan d'actions, activités, finances, jeunes, commissions et postes. Tout est calculé à partir des registres de la plateforme.</p></div>
+    <div class="actions">${role() !== "utilisateur" && role() !== "commission" ? `<button class="btn primary" id="bilPdf">${ICON.pdf} Rapport PDF de la période</button>` : ""}</div></div>
+  <div class="panel"><h3 style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">Mandat du bureau ${CAN() ? `<button class="btn ghost" id="bilMandat" style="min-height:32px;padding:4px 10px;font-size:.85rem">Régler les dates</button>` : ""}</h3>
+    ${dm ? `<p style="margin:0 0 8px">Du <b>${fmtDate(dm)}</b> au <b>${fmtDate(fm)}</b>${S.config.finMandat ? "" : ` <span class="chip warn">fin à confirmer (3 ans par défaut)</span>`}</p>
+      <div style="display:flex;gap:10px;align-items:center">${bar(ecoule)}<span class="num" style="font-size:.85rem;white-space:nowrap">${Math.round((ecoule || 0) * 100)} % du mandat écoulé</span></div>`
+    : `<p class="muted-p" style="margin:0">Date d'installation du bureau non renseignée : le bilan du mandat commencera à cette date.${CAN() ? " Utilisez « Régler les dates »." : ""}</p>`}</div>
+  <nav class="subtabs" aria-label="Période du bilan">${chips.map(([k, l]) => `<button class="${k === p.k ? "on" : ""}" data-bper="${k}" aria-pressed="${k === p.k}">${l}</button>`).join("")}</nav>
+  ${p.k === "perso" ? `<div class="toolbar"><label class="sub2">Du <input type="date" id="bd1" class="field" style="width:auto" value="${d1}"></label><label class="sub2">au <input type="date" id="bd2" class="field" style="width:auto" value="${d2}" max="${t}"></label></div>` : ""}
+  <p class="sub2" style="margin:0 0 12px">${esc(p.l)} : ${d1 === d2 ? `le ${fmtDate(d1)}` : `du ${fmtDate(d1)} au ${fmtDate(d2)}`}${p.manque ? " · date d'installation à saisir" : ""}</p>
+  <div class="kpis">
+    ${kpi("lag", "Actions réalisées", c.faites.length, `${c.cumul}/${c.A.length} au total · ${pct(c.cumul, c.A.length)} du plan`)}
+    ${kpi("", "Échéances tenues", c.dues.length ? `${c.duesTenues.length}/${c.dues.length}` : "—", c.retard ? `<b style="color:var(--bad)">${c.retard} action(s) en retard</b>` : "aucune action en retard")}
+    ${kpi("ocre", "Activités menées", c.acts.length, `${fmtN(c.part)} participations · ${fmtN(c.fem)} filles`)}
+    ${kpi("nuit", "Jeunes recensés", c.rec2.length, `${S.jeunes.size} au total`)}
+  </div>
+  <div class="grid2">
+    <div style="display:grid;gap:16px;align-content:start">
+      ${fin ? `<div class="panel"><h3>Finances de la période</h3><div class="bilan">
+        <div><span class="lab">Recettes</span><b class="num">${fmtF(c.rec)}</b></div><div><span class="lab">Dépenses</span><b class="num">${fmtF(c.dep)}</b></div>
+        <div><span class="lab">Solde de la période</span><b class="num" style="color:${c.rec - c.dep < 0 ? "var(--bad)" : "var(--ok)"}">${fmtF(c.rec - c.dep)}</b></div>
+        <div><span class="lab">Trésorerie au ${fmtDate(d2)}</span><b class="num">${fmtF(soldeCompte(null, d2))}</b><span class="sub2">au ${fmtDate(addDays(d1, -1))} : ${fmtF(soldeCompte(null, addDays(d1, -1)))}</span></div>
+        <div><span class="lab">Dépenses à signer</span><b class="num">${enAttente().length}</b></div></div></div>` : ""}
+      <div class="panel"><h3>Jeunes et accompagnement</h3><div class="bilan">
+        <div><span class="lab">Accompagnements ouverts</span><b class="num">${c.accO.length}</b></div><div><span class="lab">Réussites</span><b class="num">${c.accR.length}</b></div>
+        <div><span class="lab">Binômes formés</span><b class="num">${c.binF.length}</b></div><div><span class="lab">Rencontres de mentorat</span><b class="num">${c.renc}</b></div></div></div>
+      <div class="panel"><h3>Fil de la période</h3>${faits.length ? `<div class="jlist">${faits.slice(0, 40).map(([d, k, x]) => `<div class="jrow"><span class="chip ${k === "Dépense" ? "warn" : k === "Recette" ? "ok" : k === "Action réalisée" ? "info" : "full"}">${esc(k)}</span><span>${esc(x)}</span><time>${fmtDate(d)}</time></div>`).join("")}</div>${faits.length > 40 ? `<p class="sub2" style="margin:8px 0 0">… et ${faits.length - 40} autres éléments (voir le rapport PDF).</p>` : ""}` : `<p class="muted-p">Rien n'a été enregistré sur cette période.</p>`}</div>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h3>Commissions et postes stratégiques</h3><div class="table-wrap"><table><thead><tr><th>Module</th><th>Actions sur la période</th><th>Plan cumulé</th><th>Activités</th><th>Jeunes</th></tr></thead><tbody>
+        ${lignesMod.map(r => `<tr><td><button class="btn ghost" data-mod="${esc(r.m.k)}" style="min-height:30px;padding:3px 8px;font-size:.84rem;text-align:left">${esc(r.m.l)}</button></td><td class="num">${r.f}</td>
+          <td style="min-width:120px"><div style="display:flex;gap:6px;align-items:center">${bar(r.n ? r.cu / r.n : 0)}<span class="num" style="font-size:.8rem">${r.cu}/${r.n}</span></div></td><td class="num">${r.m.type === "Commission" ? r.ac : "—"}</td><td class="num">${r.j}</td></tr>`).join("")}</tbody></table></div></div>
+    </div>
+  </div></section>`;
+}
+function openMandat(){
+  if (!CAN()) return;
+  const err = sheet("fMandat", "Dates du mandat", fld("Installation du bureau (début du mandat)", inp("mdDeb", S.config.installation || "", "date")) + fld("Fin du mandat", inp("mdFin", S.config.finMandat || finMandat(), "date"))
+    + `<p class="full sub2" style="margin:0">La date d'installation sert aussi au calcul des échéances du plan d'actions (J+0, J+30…).</p>`);
+  $("#fMandat").onsubmit = async ev => { ev.preventDefault(); if (!CAN()) return;
+    const a = val("mdDeb"), b = val("mdFin"); if (!a || !b) return err("Indiquez les deux dates."); if (b <= a) return err("La fin du mandat doit suivre son début.");
+    try { await Store.putConfig({ ...S.config, installation:a, finMandat:b }); S.config.installation = a; S.config.finMandat = b; journal("Paramètres", `Mandat du bureau : du ${fmtDate(a)} au ${fmtDate(b)}.`); closeLayer(); toast("Dates du mandat enregistrées."); render(); } catch(x) { err(errText(x)); } };
+}
+document.addEventListener("change", e => { const id = e.target && e.target.id; if (id === "bd1" || id === "bd2") { S.filters[id] = e.target.value; render(); } });
+
+const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","soutien","historique","parametres","administration"];
 function route(){ const h = location.hash.replace("#", ""); if (h === "modules" && S.view !== "modules") S.filters.mod = ""; S.view = VIEWS.includes(h) ? h : "tableau"; render(); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", route);
 function go(v){ if (location.hash === "#" + v) route(); else location.hash = v; }
@@ -2853,7 +2933,7 @@ function render(){
   $("#banners").innerHTML = b ? `<div style="display:grid;gap:8px;margin-bottom:16px">${b}</div>` : "";
   if (!(S.loaded.jeunes && S.loaded.binomes)) { $("#app").innerHTML = `<p class="loading">Chargement des registres…</p>`; return; }
   const ae = document.activeElement, fid = ae && ae.id, pos = ae && ae.selectionStart;
-  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
+  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
   if (fid) { const el = document.getElementById(fid); if (el && el !== ae) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch(e) {} } }
 }
 
@@ -4574,6 +4654,9 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button, a, tr.rowlink"); if (!t) return;
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.mod !== undefined) { S.filters.mod = t.dataset.mod; S.filters.tstat = ""; if (S.view !== "modules") go("modules"); else { render(); window.scrollTo(0, 0); } return; }
+  if (t.dataset.bper) { S.filters.bper = t.dataset.bper; render(); return; }
+  if (t.id === "bilPdf") { const p = periodeBilan(); genererRapport(p.d1, p.d2, p.l); return; }
+  if (t.id === "bilMandat" && CAN()) { openMandat(); return; }
   if (t.dataset.affecter && CAN()) { openAffecter(t.dataset.affecter); return; }
   if (t.dataset.desaff && CAN()) { retirerAffectation(t.dataset.desaff); return; }
   if (t.dataset.new !== undefined) { openForm(t.dataset.new); return; }
