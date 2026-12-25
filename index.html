@@ -46,6 +46,26 @@ tr.rowlink[data-bfa]:hover td{background:rgba(13,92,99,.05)}
 .tm-bar{display:flex;gap:10px;align-items:center;margin:0 0 6px}
 @media (max-width:680px){.tm-row{grid-template-columns:minmax(0,1fr) auto}.tm-row .tm-s{grid-column:1;grid-row:2;text-align:left}.tm-row .btn{grid-column:2;grid-row:1 / span 2}}
 .sou-al a.btn,.sou-al #btnExa{min-height:34px;padding:4px 12px;text-decoration:none;color:var(--lagune,#0D5C63);background:var(--surface,#fff);border:1px solid var(--line);border-radius:3px;font-weight:600;font-size:.86rem;display:inline-flex;align-items:center;white-space:nowrap;cursor:pointer}.sou-al a.btn:hover,.sou-al #btnExa:hover{background:rgba(13,92,99,.07)}
+.mgk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.mgk-it{background:var(--surface,#fff);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(15,43,69,.06)}
+.mgk-cov{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:210/297;padding:14px;border:0;background:#16324A;color:#fff;text-align:left;cursor:pointer;overflow:hidden;font:inherit}
+.mgk-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .4s}
+.mgk-cov:hover img{transform:scale(1.04)}
+.mgk-cov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,30,.85) 0,rgba(8,20,30,.2) 24%,rgba(8,20,30,0) 45%,rgba(8,20,30,.55) 70%,rgba(8,20,30,.95))}
+.mgk-top,.mgk-bot{position:relative;z-index:1;display:flex}
+.mgk-top{justify-content:space-between;align-items:flex-start;gap:8px}
+.mgk-logo{display:flex;flex-direction:column;line-height:1}.mgk-logo b{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}.mgk-logo i{font-style:normal;font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E6A04A;margin-top:3px}
+.mgk-num{display:flex;flex-direction:column;align-items:flex-end;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.mgk-num b{font-size:1rem;background:#E6A04A;color:#16324A;border-radius:3px;padding:1px 7px;margin-bottom:3px}
+.mgk-bot{flex-direction:column;gap:6px}.mgk-bot em{font-style:normal;align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#0D5C63;border-radius:3px;padding:2px 7px}
+.mgk-bot strong{font-size:1.15rem;line-height:1.2}
+.mgk-txt{padding:12px 14px 14px}.mgk-txt h3{margin:0 0 10px;font-size:1rem}
+.mgk-bt{display:flex;gap:6px;flex-wrap:wrap}.mgk-bt .btn{flex:1 1 auto;min-height:40px;justify-content:center}
+.mgk-adm{margin:26px 0 0;text-align:right}.lnkbtn{background:none;border:0;color:var(--muted,#607076);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer}
+.mgr{position:fixed;inset:0;z-index:9999;background:#26343d;overflow:auto;-webkit-overflow-scrolling:touch}
+.mgr header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#0F2B45;color:#fff}
+.mgr header span{display:flex;gap:6px}.mgr header .btn{min-height:38px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.45)}
+.mgr-p{max-width:900px;margin:0 auto;padding:12px 8px 40px;color:#fff;display:flex;flex-direction:column;gap:12px}
+.mgr-p canvas{width:100%;height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 </style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
@@ -3968,7 +3988,8 @@ async function repriseComplements(){
    Tout vient des donnees enregistrees : aucun texte invente. Une rubrique sans matiere est masquee. Ni finances ni donnees personnelles. ---------- */
 const MAG_DEBUT = "2026-12", MAG_TITRE = "Assomlan Diblimon Israel News", MAG_T1 = "Assomlan Diblimon", MAG_T2 = "Israel News";
 const MOIS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-const moisLib = m => { const [a, n] = m.split("-").map(Number); return `${MOIS_FR[n - 1]} ${a}`; };
+const MAG_N1_DEBUT = "2026-11-01";
+const moisLib = m => { const [a, n] = m.split("-").map(Number); return m === MAG_DEBUT ? `${MOIS_FR[n - 2]}-${MOIS_FR[n - 1]} ${a}` : `${MOIS_FR[n - 1]} ${a}`; };
 const moisPlus = (m, k) => { const [a, n] = m.split("-").map(Number), d = new Date(a, n - 1 + k, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
 const finMois = m => { const [a, n] = m.split("-").map(Number); return `${m}-${String(new Date(a, n, 0).getDate()).padStart(2, "0")}`; };
 const numeroMag = m => { const [a, n] = m.split("-").map(Number), [a0, n0] = MAG_DEBUT.split("-").map(Number); return (a - a0) * 12 + n - n0 + 1; };
@@ -4005,7 +4026,7 @@ const mandatMag = () => { const t = today(), deb = debutMandat(), inst = S.confi
   const A = actions(), R = A.filter(a => a.realiseLe); if (A.length) P.push(`Le programme du mandat compte ${plural(A.length, "action")} ; ${R.length ? `${plural(R.length, "action")} ${R.length > 1 ? "sont réalisées" : "est réalisée"} à ce jour` : "aucune n'est encore marquée comme réalisée"}.`);
   return P; };
 function donneesMag(m){
-  const d1 = m + "-01", d2 = finMois(m), t = today(), A = M("activites").filter(actVisible);
+  const d1 = m === MAG_DEBUT ? MAG_N1_DEBUT : m + "-01", d2 = finMois(m), t = today(), A = M("activites").filter(actVisible);
   const faites = A.filter(a => dayOf(a.date) >= d1 && dayOf(a.date) <= d2 && dayOf(a.date) <= t).sort((x, y) => dayOf(x.date).localeCompare(dayOf(y.date)));
   const finAVenir = finMois(moisPlus(m, 2)), debut = d2 < t ? moisPlus(m, 1) + "-01" : t;
   const avenir = A.filter(a => { const d = dayOf(a.date); return d >= debut && d <= finAVenir && !faites.includes(a) && !(d2 >= t && d <= t); }).sort((x, y) => (dayOf(x.date) + (x.heure || "")).localeCompare(dayOf(y.date) + (y.heure || "")));
@@ -4038,14 +4059,15 @@ function donneesMag(m){
   const mandat = mandatMag(), avPh = new Map(avenir.map(a => [a.id, photosDe(a.id).filter(p => !p.affiche)]));
   return { depuis, echeances, mods, mandat, avPh, couvTitre, couvAcc, couvLignes, badge, d1, d2, faites, avenir, realisees, une, articles, breves, repPh, artPh, galerie, couv, parMod:[...parMod].sort((x, y) => y[1] - x[1]), chiffres, manque, sommaire, phDe };
 }
-function vMagazine(){
+function vMagazineTravail(){
   ecouterPhotos();
   const cur = today().slice(0, 7), dernier = cur < MAG_DEBUT ? MAG_DEBUT : cur, liste = []; for (let m = dernier; m >= MAG_DEBUT; m = moisPlus(m, -1)) liste.push(m);
   const m = liste.includes(S.filters.mgm) ? S.filters.mgm : dernier, x = donneesMag(m), v = S.config.village || "Assomlan", U = x.une;
   const fig = (p, a, cls) => p ? `<figure class="${cls || "mg-fig"}"><button data-phid="${esc(p.id)}" data-phact="${esc(p.act)}" aria-label="Agrandir"><img src="${p.fixe ? p.src : p.mini}" alt="${esc(legendePh(p, a))}" loading="lazy"></button>${legendePh(p, a) ? `<figcaption>${esc(legendePh(p, a))}</figcaption>` : ""}</figure>` : "";
   const sec = (id, t) => `<header class="mg-rub" id="mg-${id}"><span>${esc(t)}</span></header>`;
   return `<section class="view mag">
-  <div class="view-head"><div><h2>Magazine</h2><p>Un numéro par mois, mis en page comme un journal à partir de ce qui est enregistré sur le site. Une rubrique sans contenu n'apparaît pas. Ni finances ni données personnelles.</p></div>
+  <p style="margin:0 0 10px"><button class="btn ghost" data-mgtravail="0">← Retour aux numéros</button></p>
+  <div class="view-head"><div><h2>Préparation des numéros</h2><p>Espace du bureau. Un numéro par mois, mis en page comme un journal à partir de ce qui est enregistré sur le site. Une rubrique sans contenu n'apparaît pas. Ni finances ni données personnelles.</p></div>
     <div class="actions"><select id="mgm" class="field" style="width:auto" aria-label="Numéro">${liste.map(k => `<option value="${k}" ${k === m ? "selected" : ""}>N° ${numeroMag(k)} — ${moisLib(k)}</option>`).join("")}</select><button class="btn primary" id="magPdf">${ICON.dl || ""} Télécharger en PDF</button></div></div>
   ${CAN() && x.manque.length ? `<details class="panel mg-manque"><summary><b>Pour enrichir ce numéro</b> : ${plural(x.manque.length, "information")} à compléter (visible des administrateurs seulement)</summary><ul>${x.manque.map(s => `<li>Ajouter ${esc(s)}</li>`).join("")}</ul><p class="sub2" style="margin:0">Complétez-les dans Événements ou Activités ; le magazine se met à jour tout seul.</p></details>` : ""}
   <article class="mg">
@@ -4076,11 +4098,60 @@ function vMagazine(){
   <footer class="mg-ours"><b>${MAG_TITRE}</b> · Le magazine de la jeunesse ${esc(de(v) + v)}, N° ${numeroMag(m)}, ${esc(moisLib(m))}. Édité par la Jeunesse ${esc(de(v) + v)} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.</footer>
   </article></section>`;
 }
+
+/* ---------- kiosque : seuls les numéros parus, chacun en PDF refait à partir des données du moment ---------- */
+function vMagazine(){
+  if (S.filters.mgTravail && CAN()) return vMagazineTravail();
+  ecouterPhotos();
+  const cur = today().slice(0, 7), dernier = cur < MAG_DEBUT ? MAG_DEBUT : cur, liste = []; for (let m = dernier; m >= MAG_DEBUT; m = moisPlus(m, -1)) liste.push(m);
+  return `<section class="view mag"><div class="view-head"><div><h2>Magazine</h2><p>Tous les numéros d'${MAG_TITRE}, le magazine mensuel de la jeunesse, en PDF. Chaque PDF est refait au moment où vous l'ouvrez, avec les dernières informations du site.</p></div></div>
+  <div class="mgk">${liste.map(m => { const x = donneesMag(m), c = x.couv;
+    return `<article class="mgk-it"><button class="mgk-cov" data-mgk="lire" data-m="${m}" aria-label="Lire le N° ${numeroMag(m)}">${c ? `<img src="${c.fixe ? c.src : c.mini}" alt="" loading="lazy">` : ""}
+      <span class="mgk-top"><span class="mgk-logo"><b>${MAG_T1}</b><i>${MAG_T2}</i></span><span class="mgk-num"><b>N° ${numeroMag(m)}</b>${esc(maj1(moisLib(m)))}</span></span>
+      <span class="mgk-bot">${m === cur ? `<em>Numéro du mois en cours</em>` : ""}<strong>${esc(x.couvTitre || "")}</strong></span></button>
+      <div class="mgk-txt"><h3>N° ${numeroMag(m)} · ${esc(maj1(moisLib(m)))}</h3>
+      <div class="mgk-bt"><button class="btn primary" data-mgk="lire" data-m="${m}">Lire</button><button class="btn" data-mgk="dl" data-m="${m}">Télécharger</button><button class="btn" data-mgk="partager" data-m="${m}">Partager</button></div></div></article>`; }).join("")}</div>
+  ${CAN() ? `<p class="mgk-adm"><button class="lnkbtn" data-mgtravail="1">Préparer les numéros (bureau)</button></p>` : ""}</section>`;
+}
+async function lireMagazine(buf, m, nom){
+  const el = document.createElement("div"); el.className = "mgr"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Lecture du magazine");
+  el.innerHTML = `<header><b>N° ${numeroMag(m)} · ${esc(maj1(moisLib(m)))}</b><span><button class="btn" data-mgr="dl">Télécharger</button><button class="btn" data-mgr="x" aria-label="Fermer">Fermer</button></span></header><div class="mgr-p" role="status">Ouverture du magazine…</div>`;
+  document.body.appendChild(el); document.body.style.overflow = "hidden";
+  const fermer = () => { el.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", esc2); }, esc2 = e => { if (e.key === "Escape") fermer(); };
+  document.addEventListener("keydown", esc2);
+  el.addEventListener("click", e => { const b = e.target.closest("[data-mgr]"); if (!b) return; if (b.dataset.mgr === "x") fermer(); else saveFile(nom, buf, "application/pdf"); });
+  const zone = el.querySelector(".mgr-p");
+  try {
+    if (!window.pdfjsLib) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+    if (!window.pdfjsWorker) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf = await pdfjsLib.getDocument({ data:new Uint8Array(buf.slice(0)) }).promise; zone.textContent = "";
+    for (let i = 1; i <= pdf.numPages; i++) {
+      if (!el.isConnected) return;
+      const pg = await pdf.getPage(i), w0 = pg.getViewport({ scale:1 }).width, larg = Math.min(zone.clientWidth || 800, 900), k = larg * Math.min(window.devicePixelRatio || 1, 2) / w0, vp = pg.getViewport({ scale:k });
+      const cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height); cv.setAttribute("aria-label", `Page ${i}`);
+      zone.appendChild(cv); await pg.render({ canvasContext:cv.getContext("2d"), viewport:vp }).promise;
+    }
+  } catch(x) { zone.innerHTML = `<p>La lecture dans le site n'a pas pu démarrer. Utilisez « Télécharger » : le PDF s'ouvrira dans le lecteur du téléphone.</p>`; }
+}
+function partagerMagazine(buf, m, nom){
+  const f = new File([buf], nom, { type:"application/pdf" }), lien = lienSite() + "#magazine", txt = `${MAG_TITRE}, N° ${numeroMag(m)} (${moisLib(m)}), le magazine de la jeunesse d'Assomlan.`;
+  const peut = navigator.canShare && navigator.canShare({ files:[f] });
+  $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mgsT"><div class="sheet" style="max-width:440px"><header><h3 id="mgsT">Partager le N° ${numeroMag(m)}</h3></header>
+    <div class="confirm-box"><p style="margin:0 0 12px">Le PDF est prêt.</p><div style="display:flex;flex-direction:column;gap:8px">
+    ${peut ? `<button class="btn primary" id="mgsF">Envoyer le PDF (WhatsApp, e-mail…)</button>` : ""}
+    <a class="btn ${peut ? "" : "primary"}" style="text-decoration:none;justify-content:center" href="https://wa.me/?text=${encodeURIComponent(txt + " À lire sur " + lien)}" target="_blank" rel="noopener">Envoyer le lien sur WhatsApp</a>
+    <button class="btn" id="mgsD">Télécharger le PDF</button><button class="btn" data-close="1">Fermer</button></div></div></div></div>`;
+  const b = $("#mgsF"); if (b) b.onclick = async () => { try { await navigator.share({ files:[f], title:MAG_TITRE, text:txt }); closeLayer(); } catch(e) {} };
+  $("#mgsD").onclick = () => saveFile(nom, buf, "application/pdf");
+}
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-mgk],[data-mgtravail]"); if (!t) return;
+  if (t.dataset.mgtravail !== undefined) { S.filters.mgTravail = t.dataset.mgtravail === "1"; render(); window.scrollTo(0, 0); return; }
+  genererMagazine(t.dataset.m, t.dataset.mgk === "dl" ? "" : t.dataset.mgk); });
 function imageEnData(url, max){
   return new Promise(ok => { const im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
     c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); try { ok({ data:c.toDataURL("image/jpeg", .82), w:c.width, h:c.height }); } catch(e) { ok(null); } }; im.onerror = () => ok(null); im.src = url; });
 }
-async function genererMagazine(m){
+async function genererMagazine(m, mode){
   const prog = progress(`Magazine — ${moisLib(m)}`);
   try {
     const jsPDF = await loadPDF(), doc = new jsPDF({ unit:"mm", format:"a4" }), W = 210, H = 297, MG = 15, CW = W - 2 * MG;
@@ -4206,7 +4277,10 @@ async function genererMagazine(m){
     for (let i = 2; i < dosPage; i++) { doc.setPage(i); if (i !== somPage && !(U && i === pages.reportage && pages.reportage !== pages.chiffres && false)) { }
       F("helvetica", "normal", 7.5, MUTED); doc.text(`${MAG_TITRE} · N° ${numeroMag(m)} · ${titreMois}`, MG, H - 8); doc.setFillColor(...COL.ocre); doc.circle(W - MG - 2, H - 9.3, 3.6, "F"); F("helvetica", "bold", 7.5, BLANC); doc.text(String(i), W - MG - 2, H - 8, { align:"center" }); }
     prog("Enregistrement du fichier…");
-    const ok = await saveFile(`Assomlan-Diblimon-Israel-News-N${numeroMag(m)}-${m}.pdf`, doc.output("arraybuffer"), "application/pdf");
+    const buf = doc.output("arraybuffer"), nomPdf = `Assomlan-Diblimon-Israel-News-N${numeroMag(m)}-${m}.pdf`;
+    if (mode === "lire") { closeLayer(); lireMagazine(buf, m, nomPdf); return; }
+    if (mode === "partager") { closeLayer(); partagerMagazine(buf, m, nomPdf); return; }
+    const ok = await saveFile(nomPdf, buf, "application/pdf");
     closeLayer(); if (ok) { toast("Magazine prêt à partager."); journal("Export", `Magazine N° ${numeroMag(m)} (${moisLib(m)}) édité en PDF.`); }
   } catch(e) { closeLayer(); toast(errText(e)); }
 }
