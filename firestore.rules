@@ -36,6 +36,33 @@ service cloud.firestore {
       allow create, update: if membre() || (jeuneCV() && cvOk(request.resource.data));
       allow delete: if membre();
     }
+    /* Professeurs volontaires du soutien scolaire : un compte professeur n'est PAS membre du bureau.
+       Il lit sa propre fiche (profs/{uid}, avec la liste de ses élèves tenue par le bureau)
+       et ne lit ou n'écrit que ses propres cours et ses propres séances. Rien d'autre dans la base. */
+    function prof() { return request.auth != null && exists(/databases/$(db)/documents/profs/$(request.auth.uid)) && get(/databases/$(db)/documents/profs/$(request.auth.uid)).data.actif == true; }
+    function s160(d, k) { return !(k in d) || (d[k] is string && d[k].size() <= 160); }
+    match /profs/{uid} {
+      allow read: if membre() || (request.auth != null && request.auth.uid == uid);
+      allow write: if membre();
+    }
+    match /cours/{id} {
+      function coursOk(d) { return d.keys().hasOnly(["profUid","volontaireId","classe","matiere","theme","date","heure","duree","salle","code","statut","creeLe"])
+        && d.profUid == request.auth.uid && d.salle is string && d.salle.size() >= 30 && d.salle.size() <= 60 && s160(d,"theme") && s160(d,"classe") && s160(d,"matiere")
+        && d.duree is number && d.duree > 0 && d.duree <= 6; }
+      allow read: if membre() || (prof() && resource.data.profUid == request.auth.uid);
+      allow create: if membre() || (prof() && coursOk(request.resource.data));
+      allow update: if membre() || (prof() && resource.data.profUid == request.auth.uid && coursOk(request.resource.data));
+      allow delete: if membre() || (prof() && resource.data.profUid == request.auth.uid);
+    }
+    match /seances/{id} {
+      function seanceOk(d) { return d.keys().hasOnly(["profUid","volontaireId","classe","matiere","theme","date","duree","presents","enLigne","devoirs","coursId","cree"])
+        && d.profUid == request.auth.uid && d.presents is list && d.presents.size() <= 150 && s160(d,"theme") && s160(d,"classe") && s160(d,"matiere")
+        && (!("devoirs" in d) || (d.devoirs is string && d.devoirs.size() <= 600)) && d.duree is number && d.duree > 0 && d.duree <= 6; }
+      allow read: if membre() || (prof() && resource.data.profUid == request.auth.uid);
+      allow create: if membre() || (prof() && seanceOk(request.resource.data));
+      allow update: if membre() || (prof() && resource.data.profUid == request.auth.uid && seanceOk(request.resource.data));
+      allow delete: if membre();
+    }
     match /{col}/{doc} {
       allow read, write: if membre();
     }

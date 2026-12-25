@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espace professeur — Jeunesse d'Assomlan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--lagune:#0D5C63;--nuit:#16324A;--ocre:#E6A04A;--bg:#F3F6F5;--card:#fff;--fg:#13252B;--mut:#5A6B70;--line:#D3DEDD;--ok:#1E7A4A;--okbg:#DDF1E5;--bad:#A3261A;--badbg:#F8DEDA}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1E26;--card:#16303B;--fg:#EAF2F1;--mut:#A8BBBF;--line:#2A4652;--ok:#5ED394;--okbg:#18392A;--bad:#FF9C8F;--badbg:#45221D}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+header{background:var(--lagune);color:#fff;padding:20px 16px 56px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:"Roboto",system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,6vw,36px)}
+header p{margin:4px 0 0;color:#CFE6E4}
+.w{max-width:640px;margin:0 auto}
+main{padding:0 16px 32px;margin-top:-40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:grid;gap:6px;font-weight:600;margin-bottom:12px}
+input{font:16px "Source Sans 3",system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--card);color:var(--fg)}
+button{font:700 16px "Source Sans 3",system-ui;min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:var(--lagune);color:#fff;cursor:pointer}
+button.l{background:transparent;color:inherit;border:1px solid currentColor}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.msg{font-weight:600;margin:8px 0 0;color:var(--bad)}
+.big{font-family:"Roboto",system-ui;font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05;margin:4px 0}
+.st{border-radius:14px;padding:16px 18px;margin:12px 0}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}
+.st p{margin:0;color:var(--fg)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.kv b{display:block;font-size:20px}.kv span{font-size:14px;color:var(--mut)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}
+.months span{text-align:center;padding:8px 2px;border-radius:8px;font-size:14px;font-weight:600}
+.months .p{background:var(--okbg);color:var(--ok)}.months .d{background:var(--badbg);color:var(--bad)}.months .f{border:1px dashed var(--line);color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}th{font-size:14px;color:var(--mut)}td:last-child,th:last-child{text-align:right}
+.note{font-size:14px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:420px){.kv{grid-template-columns:1fr 1fr}}
+
+textarea{font:16px "Source Sans 3",system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);min-height:88px;resize:vertical}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}legend{font-weight:700;padding:0 6px}
+.row{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.row .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.small{font-size:14px;min-height:36px;padding:4px 12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.ok{color:var(--ok);font-weight:600}
+@media(max-width:480px){.row .two{grid-template-columns:1fr}}
+/* charte institutionnelle */
+header{background:linear-gradient(180deg,rgba(15,43,69,.72),rgba(15,43,69,.9)),url("photos/plage-assomlan-1.jpg") center 55%/cover #0F2B45;border-bottom:3px solid var(--lagune)}
+header h1{font-weight:700;letter-spacing:-.01em}
+.kick{display:block;color:#F2C58A;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.card{border-radius:6px}fieldset{border-radius:6px}.row{border-radius:6px}
+input,textarea{border-radius:3px}button{border-radius:3px;letter-spacing:.02em}
+legend{font-family:"Roboto",system-ui,sans-serif}
+footer.sf{background:#0F2B45;color:#C9D6E2;text-align:center;font-size:13px;padding:18px 16px;margin-top:8px}footer.sf b{color:#fff}
+</style>
+<style>
+.w{max-width:860px}
+select{font:16px "Source Sans 3",system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:3px;min-height:44px;background:var(--card);color:var(--fg)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;color:var(--fg);border-radius:0;border-bottom:3px solid transparent;padding:8px 14px;font-weight:600}
+.tabs button.on{border-bottom-color:var(--lagune);color:var(--lagune)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.cours{border:1px solid var(--line);border-left:4px solid var(--lagune);border-radius:6px;padding:14px 16px;margin:0 0 12px;background:var(--card)}
+.cours.tenu{border-left-color:var(--ok)}.cours.passe{border-left-color:var(--ocre)}
+.cours h3{margin:2px 0 4px;font-family:"Roboto",system-ui;font-size:19px}
+.cours .meta{color:var(--mut);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts button,.acts a.b{font-size:15px;min-height:40px;padding:6px 14px}
+a.b{display:inline-flex;align-items:center;text-decoration:none;background:var(--lagune);color:#fff;border-radius:3px;font-weight:700}
+button.wa,a.b.wa{background:#1E8E4E}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:var(--line);color:var(--fg)}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.oc{background:#FBEBD3;color:#8A5300}
+.guide{background:#EAF3F3;border:1px solid #C8DEDE;border-radius:6px;padding:12px 16px;margin:0 0 14px;color:#13252B}
+.guide ol{margin:6px 0 0;padding-left:20px}.guide li{margin:3px 0}
+.appel{display:grid;gap:6px;margin:10px 0}
+.appel label{display:flex;gap:10px;align-items:center;font-weight:400;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.appel input{min-height:auto;width:20px;height:20px}
+.cl h3{font-family:"Roboto",system-ui;margin:14px 0 6px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="who"><div><span class="kick">Jeunesse d'Assomlan · Soutien scolaire</span><h1>Espace professeur</h1><p id="sous">Vos classes, vos élèves et vos cours en ligne</p></div><button type="button" class="l" id="out" hidden style="color:#fff">Se déconnecter</button></div></div></header>
+<main class="w">
+<div id="v"><section class="card"><p>Chargement…</p></section></div>
+<p class="note" style="text-align:center">Les informations sur les élèves sont réservées à leur professeur et au bureau. Elles ne sont jamais publiées.</p>
+</main>
+<footer class="sf"><b>Jeunesse d'Assomlan</b> · Assomlan, Côte d'Ivoire<br>Soutien scolaire aux classes d'examen</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const DOMAINE = "jeunesse-assomlan.app", JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const auj = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const dateFr = (d, h) => { if (!d) return ""; const x = new Date(d + "T12:00:00"); return `${JOURS[x.getDay()]} ${x.getDate()} ${MOIS[x.getMonth()]} ${x.getFullYear()}${h ? " à " + h.replace(":", "h") : ""}`; };
+/* Salle non devinable : 24 caractères tirés au hasard par le navigateur. */
+const salleNeuve = () => { const a = "abcdefghjkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint8Array(24)); return "AssomlanCours" + [...r].map(x => a[x % a.length]).join(""); };
+const codeNeuf = () => { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", x = crypto.getRandomValues(new Uint8Array(6)); return [...x].map(v => a[v % a.length]).join(""); };
+const sujet = c => `${c.matiere} · ${c.classe}`;
+const lienJitsi = (c, prof) => `https://meet.jit.si/${c.salle}#config.subject=${encodeURIComponent(JSON.stringify(sujet(c)))}&config.startWithAudioMuted=${prof ? "false" : "true"}&config.startWithVideoMuted=${prof ? "false" : "true"}`;
+const V = $("v"), carte = h => V.innerHTML = `<section class="card">${h}</section>`;
+if (!window.FIREBASE_CONFIG || !window.firebase) carte("<p>Le service est momentanément indisponible.</p>");
+else {
+const app = firebase.initializeApp(window.FIREBASE_CONFIG, "prof"), auth = app.auth(), fs = app.firestore();
+let P = null, UID = "", COURS = [], SEA = [], onglet = "cours";
+$("out").onclick = () => auth.signOut();
+function connexion(msg){
+  $("out").hidden = true; $("sous").textContent = "Vos classes, vos élèves et vos cours en ligne";
+  carte(`<h2>Connexion</h2><p class="note">Utilisez l'identifiant et le mot de passe que le bureau vous a remis.</p>
+    <form id="lg" novalidate><label>Identifiant<input id="lid" autocomplete="username" autocapitalize="none" required></label>
+    <label>Mot de passe<input id="lpw" type="password" autocomplete="current-password" required></label><button id="lgo">Se connecter</button><p class="msg" id="lmsg" role="alert">${esc(msg || "")}</p></form>`);
+  $("lg").onsubmit = async e => { e.preventDefault(); const id = $("lid").value.trim().toLowerCase().replace(/^prof\./, ""), pw = $("lpw").value; if (!id || !pw) { $("lmsg").textContent = "Indiquez l'identifiant et le mot de passe."; return; }
+    $("lgo").disabled = true; let email = "prof." + id + "@" + DOMAINE;
+    try { const a = await fs.doc("annuaire/prof." + id).get(); if (a.exists && a.data().email) email = a.data().email; } catch(x) {}
+    try { await auth.signInWithEmailAndPassword(email, pw); } catch(x) { $("lgo").disabled = false; $("lmsg").textContent = "Identifiant ou mot de passe incorrect."; } };
+}
+auth.onAuthStateChanged(async u => {
+  if (!u) { connexion(); return; }
+  UID = u.uid;
+  try { const s = await fs.doc("profs/" + UID).get(); P = s.exists ? s.data() : null; } catch(e) { P = null; }
+  if (!P || P.actif !== true) { await auth.signOut(); connexion("Cet accès n'est pas (ou plus) actif. Adressez-vous au bureau de la jeunesse."); return; }
+  $("out").hidden = false; $("sous").textContent = P.nom || "";
+  await charger(); rendre();
+});
+async function charger(){
+  try { const a = await fs.collection("cours").where("profUid", "==", UID).get(); COURS = a.docs.map(d => ({ ...d.data(), id:d.id })); } catch(e) { COURS = []; }
+  try { const b = await fs.collection("seances").where("profUid", "==", UID).get(); SEA = b.docs.map(d => ({ ...d.data(), id:d.id })); } catch(e) { SEA = []; }
+  COURS.sort((x, y) => (x.date + x.heure).localeCompare(y.date + y.heure)); SEA.sort((x, y) => y.date.localeCompare(x.date));
+}
+const eleves = cl => (P.eleves || []).filter(e => !cl || e.classe === cl).sort((a, b) => (a.nom + a.prenoms).localeCompare(b.nom + b.prenoms, "fr"));
+function rendre(){
+  const T = [["cours", "Mes cours"], ["eleves", "Mes élèves"], ["seances", "Séances tenues"]];
+  V.innerHTML = `<section class="card"><div class="tabs" role="tablist">${T.map(([k, l]) => `<button type="button" class="${k === onglet ? "on" : ""}" data-tab="${k}" aria-selected="${k === onglet}">${l}</button>`).join("")}</div><div id="corps"></div></section>`;
+  ({ cours:vCours, eleves:vEleves, seances:vSeances })[onglet]();
+}
+V.addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) { onglet = b.dataset.tab; rendre(); } });
+function vCours(){
+  const t = auj(), A = COURS.filter(c => c.statut !== "tenu" && c.date >= t), B = COURS.filter(c => c.statut !== "tenu" && c.date < t);
+  $("corps").innerHTML = `<div class="guide"><b>Comment se passe un cours en ligne</b><ol>
+      <li>Programmez le cours ci-dessous, puis envoyez le lien aux élèves (ou à leurs parents) par WhatsApp.</li>
+      <li>À l'heure du cours, appuyez sur « Ouvrir la salle ». La première fois, Jitsi vous demande de vous connecter avec un compte Google : c'est ce qui fait de vous le modérateur.</li>
+      <li>Dans la salle, protégez l'entrée : bouton « Sécurité » (bouclier) puis « Ajouter un mot de passe », et tapez le <b>code d'accès</b> du cours (affiché ci-dessous et envoyé aux élèves). Seuls ceux qui ont le code entrent. Pour une petite classe, vous pouvez aussi activer la « Salle d'attente » et faire entrer chaque élève. Une salle accueille jusqu'à 100 élèves.</li>
+      <li>Les élèves arrivent micro et caméra coupés. Ils lèvent la main pour parler ; vous partagez votre écran ou le tableau blanc.</li>
+      <li>N'enregistrez pas le cours. À la fin, faites l'appel ici pour garder les présences.</li></ol></div>
+    <form id="nc" novalidate><h2 style="font-size:20px;margin:0 0 10px">Programmer un cours</h2><div class="grid">
+      <label>Classe<select id="cCl">${(P.classes || []).map(c => `<option>${esc(c)}</option>`).join("")}</select></label>
+      <label>Matière<select id="cMa">${(P.matieres || []).map(m => `<option>${esc(m)}</option>`).join("")}</select></label>
+      <label>Date<input id="cDa" type="date" min="${t}" value="${t}"></label><label>Heure<input id="cHe" type="time" value="16:00"></label>
+      <label>Durée (heures)<input id="cDu" type="number" min="0.5" max="6" step="0.5" value="1.5"></label><label>Thème du cours<input id="cTh" maxlength="160" placeholder="Ex. : les fractions"></label></div>
+      <button id="cGo">Programmer</button><p class="msg" id="cMsg" role="status"></p></form>
+    <h2 style="font-size:20px;margin:22px 0 10px">Cours à venir</h2>${A.length ? A.map(carteCours).join("") : `<p class="note">Aucun cours programmé.</p>`}
+    ${B.length ? `<h2 style="font-size:20px;margin:22px 0 10px">Appel à faire</h2>${B.map(carteCours).join("")}` : ""}`;
+  $("nc").onsubmit = programmer;
+  $("corps").querySelectorAll("[data-c]").forEach(b => b.onclick = () => action(b.dataset.a, b.dataset.c));
+}
+function carteCours(c){
+  const t = auj(), passe = c.date < t;
+  return `<div class="cours ${passe ? "passe" : ""}"><span class="pill ${c.date === t ? "ok" : passe ? "oc" : ""}">${c.date === t ? "Aujourd'hui" : passe ? "Appel à faire" : "À venir"}</span>
+    <h3>${esc(c.matiere)} · ${esc(c.classe)}</h3><div class="meta">${esc(dateFr(c.date, c.heure))} · ${esc(String(c.duree).replace(".", ","))} h${c.theme ? " · " + esc(c.theme) : ""}</div>
+    ${c.code ? `<p style="margin:8px 0 0">Code d'accès à saisir dans la salle : <b style="font-family:Roboto,monospace;font-size:20px;letter-spacing:.12em">${esc(c.code)}</b></p>` : ""}
+    <div class="acts"><a class="b" href="${esc(lienJitsi(c, true))}" target="_blank" rel="noopener">Ouvrir la salle</a>
+      <button type="button" class="wa" data-a="wa" data-c="${esc(c.id)}">Envoyer le lien sur WhatsApp</button><button type="button" class="l" data-a="copie" data-c="${esc(c.id)}">Copier le lien élève</button>
+      <button type="button" class="l" data-a="appel" data-c="${esc(c.id)}">Faire l'appel</button><button type="button" class="l" data-a="suppr" data-c="${esc(c.id)}">Annuler</button></div><div id="ap-${esc(c.id)}"></div></div>`;
+}
+const messageEleves = c => `Cours de soutien scolaire : ${sujet(c)}\n${dateFr(c.date, c.heure)}${c.theme ? "\nThème : " + c.theme : ""}\n\nPour rejoindre : ${lienJitsi(c, false)}${c.code ? "\nCode d'accès : " + c.code : ""}\n\nÉcris ton prénom et ta classe en entrant, puis tape le code d'accès quand il est demandé. Sur téléphone, installe d'abord l'application gratuite « Jitsi Meet ».`;
+async function programmer(e){
+  e.preventDefault(); const m = $("cMsg"), d = $("cDa").value, h = $("cHe").value, du = +$("cDu").value;
+  if (!d || !h) { m.textContent = "Indiquez la date et l'heure."; return; } if (d < auj()) { m.textContent = "La date est déjà passée."; return; } if (!(du > 0 && du <= 6)) { m.textContent = "Durée entre 0,5 et 6 heures."; return; }
+  const c = { profUid:UID, volontaireId:P.volontaireId || "", classe:$("cCl").value, matiere:$("cMa").value, theme:$("cTh").value.trim().slice(0, 160), code:codeNeuf(), date:d, heure:h, duree:du, salle:salleNeuve(), statut:"prevu", creeLe:new Date().toISOString() };
+  $("cGo").disabled = true;
+  try { const r = await fs.collection("cours").add(c); COURS.push({ ...c, id:r.id }); COURS.sort((x, y) => (x.date + x.heure).localeCompare(y.date + y.heure)); rendre(); }
+  catch(x) { $("cGo").disabled = false; m.textContent = "Le cours n'a pas pu être enregistré. Vérifiez la connexion."; }
+}
+async function action(a, id){
+  const c = COURS.find(x => x.id === id); if (!c) return;
+  if (a === "wa") window.open("https://wa.me/?text=" + encodeURIComponent(messageEleves(c)), "_blank", "noopener");
+  if (a === "copie") { const t = lienJitsi(c, false); try { await navigator.clipboard.writeText(t); alert("Lien copié. Collez-le dans le groupe WhatsApp de la classe."); } catch(x) { prompt("Copiez ce lien :", t); } }
+  if (a === "suppr" && confirm("Annuler ce cours ?")) { try { await fs.doc("cours/" + id).delete(); COURS = COURS.filter(x => x.id !== id); rendre(); } catch(x) { alert("Annulation impossible pour le moment."); } }
+  if (a === "appel") appel(c);
+}
+function appel(c){
+  const L = eleves(c.classe), box = $("ap-" + c.id);
+  box.innerHTML = `<form class="card" style="margin:12px 0 0;padding:14px" id="fa-${esc(c.id)}"><b>Appel : ${esc(c.classe)}</b> <span class="note">(${L.length} élève${L.length > 1 ? "s" : ""})</span>
+    ${L.length > 8 ? `<div class="acts" style="margin:8px 0"><input type="search" placeholder="Chercher un élève" data-q style="flex:1;min-width:160px"><button type="button" class="l small" data-tout="1">Tout cocher</button><button type="button" class="l small" data-tout="0">Tout décocher</button><span class="note" data-n></span></div>` : ""}
+    ${L.length ? `<div class="appel">${L.map(e => `<label><input type="checkbox" value="${esc(e.id)}"> ${esc(e.nom)} ${esc(e.prenoms)}</label>`).join("")}</div>` : `<p class="note">Aucun élève inscrit dans cette classe pour l'instant.</p>`}
+    <label>Ce qui a été vu<input id="th-${esc(c.id)}" maxlength="160" value="${esc(c.theme || "")}"></label><label>Durée réelle (heures)<input id="du-${esc(c.id)}" type="number" min="0.5" max="6" step="0.5" value="${esc(c.duree)}"></label>
+    <label>Devoirs donnés (facultatif)<textarea id="dv-${esc(c.id)}" maxlength="600"></textarea></label>
+    <button>Enregistrer la séance</button> <p class="msg" role="status"></p></form>`;
+  const f = box.querySelector("form"), compte = () => { const n = f.querySelector("[data-n]"); if (n) n.textContent = f.querySelectorAll(".appel input:checked").length + " présent(s)"; };
+  f.addEventListener("change", compte); compte();
+  f.querySelectorAll("[data-tout]").forEach(b => b.onclick = () => { f.querySelectorAll(".appel label:not([hidden]) input").forEach(i => i.checked = b.dataset.tout === "1"); compte(); });
+  const q = f.querySelector("[data-q]"); if (q) q.oninput = () => { const v = q.value.toLowerCase(); f.querySelectorAll(".appel label").forEach(l => l.hidden = !!v && !l.textContent.toLowerCase().includes(v)); };
+  f.onsubmit = async e => { e.preventDefault(); const pr = [...f.querySelectorAll(".appel input:checked")].map(i => i.value), du = +$("du-" + c.id).value;
+    if (!(du > 0 && du <= 6)) { f.querySelector(".msg").textContent = "Durée entre 0,5 et 6 heures."; return; }
+    const s = { profUid:UID, volontaireId:P.volontaireId || "", classe:c.classe, matiere:c.matiere, theme:$("th-" + c.id).value.trim().slice(0, 160), date:c.date, duree:du, presents:pr, enLigne:true, devoirs:$("dv-" + c.id).value.trim().slice(0, 600), coursId:c.id, cree:new Date().toISOString() };
+    f.querySelector("button").disabled = true;
+    try { await fs.doc("seances/EL-" + c.id).set(s); await fs.doc("cours/" + c.id).update({ statut:"tenu" }); c.statut = "tenu"; SEA = [{ ...s, id:"EL-" + c.id }, ...SEA.filter(x => x.id !== "EL-" + c.id)]; onglet = "seances"; rendre(); }
+    catch(x) { f.querySelector("button").disabled = false; f.querySelector(".msg").textContent = "Enregistrement impossible. Vérifiez la connexion."; } };
+  f.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function vEleves(){
+  const pres = id => { const S2 = SEA.filter(s => (eleves().find(e => e.id === id) || {}).classe === s.classe); return S2.length ? `${S2.filter(s => (s.presents || []).includes(id)).length}/${S2.length}` : "—"; };
+  $("corps").innerHTML = (P.classes || []).map(cl => { const L = eleves(cl); return `<div class="cl"><h3>${esc(cl)} <span class="note">· ${L.length} élève${L.length > 1 ? "s" : ""}</span></h3>
+    ${L.length ? `<table><thead><tr><th>Élève</th><th>À renforcer</th><th>Présences à mes cours</th></tr></thead><tbody>${L.map(e => `<tr><td>${esc(e.nom)} ${esc(e.prenoms)}</td><td class="note">${esc(e.difficultes || "—")}</td><td>${pres(e.id)}</td></tr>`).join("")}</tbody></table>` : `<p class="note">Aucun élève inscrit.</p>`}</div>`; }).join("")
+    + `<p class="note">La liste est tenue par le bureau. Signalez-lui tout élève manquant.</p>`;
+}
+function vSeances(){
+  $("corps").innerHTML = SEA.length ? SEA.map(s => `<div class="cours tenu"><span class="pill ok">Tenue${s.enLigne ? " en ligne" : ""}</span><h3>${esc(s.matiere)} · ${esc(s.classe)}</h3>
+    <div class="meta">${esc(dateFr(s.date))} · ${esc(String(s.duree).replace(".", ","))} h · ${(s.presents || []).length}/${eleves(s.classe).length} présent(s)${s.theme ? " · " + esc(s.theme) : ""}</div>${s.devoirs ? `<p style="margin:8px 0 0"><b>Devoirs :</b> ${esc(s.devoirs)}</p>` : ""}</div>`).join("") : `<p class="note">Aucune séance enregistrée. Après chaque cours, faites l'appel depuis « Mes cours ».</p>`;
+}
+}
+}
+</script>
+</body>
+</html>
