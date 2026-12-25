@@ -3167,7 +3167,7 @@ const LEG_NOEL = [
   "Deux écolières posent avec leur kit scolaire, accompagnées d'un adulte.",
   "Sous la tente, les organisateurs au milieu des tout-petits de la maternelle, goûter en main.",
   "Trois élèves récompensés montrent fièrement leur kit scolaire.",
-  "Prise de parole au micro devant les enfants réunis au bord de l'eau.",
+  "Madame KOUAO Elodie, représentante du président du comité d'organisation, prend la parole au micro devant les enfants.",
   "Les kits scolaires préparés pour les meilleurs élèves : cahiers, crayons de couleur et fournitures.",
   "Les invités suivent la cérémonie, installés à l'ombre des abris.",
   "Trois élèves récompensés reçoivent leur kit scolaire.",
@@ -3381,6 +3381,27 @@ async function repriseNoelChiffres(){
   render();
 }
 
+/* Complements transmis par Valdez le 25/12/2026 (arbre de Noel, coup de balai du 23/12, remise des dons) : ajoutes une fois aux comptes rendus. */
+const COMPLEMENTS_2512 = {
+  "ACT-REPRISE-02":"Les cadeaux ont été offerts par la jeunesse et de généreux donateurs. Personnalités présentes : le Président de la jeunesse, le 2ème Vice-président, le 3ème Vice-président, la représentante du président du comité d'organisation, madame KOUAO Elodie, et le parrain de la cérémonie, monsieur KOUAO Aboidjé Serge Cédrick.",
+  "ACT-REPRISE-03":"Toutes les artères du village ont été nettoyées.",
+  "ACT-REPRISE-05":"Les dons seront remis aux personnes âgées et aux personnes vulnérables. Une cinquantaine de personnes sont déjà enregistrées."
+};
+async function repriseComplements(){
+  let cfg = S.config;
+  if (S.mode === "db") { const r = await S.db.doc("config/programme").get(); cfg = { ...S.config, ...(r && r.exists ? r.data() : {}) }; }
+  if (cfg.reprise2026d) return;
+  for (const [id, txt] of Object.entries(COMPLEMENTS_2512)) {
+    let a = S.mod.activites.get(id);
+    if (!a && S.mode === "db") { const r = await S.db.doc("activites/" + id).get(); a = r && r.exists ? r.data() : null; }
+    if (a && !String(a.compteRendu || "").includes(txt)) await Store.putDoc("activites", { ...a, compteRendu:[a.compteRendu, txt].filter(Boolean).join("\n"), modifie:new Date().toISOString() }, true);
+  }
+  await Store.putConfig({ ...cfg, reprise2026d:true }); S.config = { ...S.config, reprise2026d:true };
+  if (S.mode === "local") await Local.save();
+  journal("Activité", "Comptes rendus complétés : arbre de Noël (donateurs, personnalités), coup de balai du 23/12, remise des dons du 27/12.");
+  render();
+}
+
 /* ---------- magazine mensuel, mis en page comme un journal : une, sommaire, grand reportage, actualites, breves, chiffres, agenda, le mois en images, ours.
    Tout vient des donnees enregistrees : aucun texte invente. Une rubrique sans matiere est masquee. Ni finances ni donnees personnelles. ---------- */
 const MAG_DEBUT = "2026-12", MAG_TITRE = "Assomlan Diblimon Israel News", MAG_T1 = "Assomlan Diblimon", MAG_T2 = "Israel News";
@@ -3509,7 +3530,7 @@ async function genererMagazine(m){
     const rub = (id, t, need) => { place(need || 40); if (y > 24) y += 4; doc.setDrawColor(...NAVY); doc.setLineWidth(.6); doc.line(MG, y - 4, W - MG, y - 4); F("helvetica", "bold", 8.5, OCRE); doc.text(t.toUpperCase(), MG, y + 1); y += 9; pages[id] = doc.getNumberOfPages(); };
     const kick = t => { F("helvetica", "bold", 7.8, OCRE); doc.text(String(t).toUpperCase(), MG, y); y += 5; };
     const img = async (p, X, Y, w, h, fond) => { const r = await imageEnData(p.fixe ? p.src : PH.hd.get(p.id) || p.mini, 1100); if (!r) return 0; const k = Math.min(w / r.w, h / r.h), iw = r.w * k, ih = r.h * k; if (fond) { doc.setFillColor(...fond); doc.rect(X, Y, w, h, "F"); doc.addImage(r.data, "JPEG", X + (w - iw) / 2, Y + (h - ih) / 2, iw, ih); return h; } doc.addImage(r.data, "JPEG", X + (w - iw) / 2, Y, iw, ih); return ih; };
-    const grille = async (L, cols, hCase) => { const gw = (CW - (cols - 1) * 4) / cols; for (let i = 0; i < L.length; i += cols) { place(hCase + 9); let hm = 0; for (let j = 0; j < cols && i + j < L.length; j++) { const { p, a } = L[i + j], X = MG + j * (gw + 4); prog(`Mise en page des photos…`); const h = await img(p, X, y, gw, hCase, PALE); hm = Math.max(hm, h); const lg = legendePh(p, a); if (lg) { F("helvetica", "italic", 7, MUTED); doc.text(doc.splitTextToSize(lg, gw).slice(0, 2), X, y + h + 3.4); } } y += hm + 10; } };
+    const grille = async (L, cols, hCase) => { const gw = (CW - (cols - 1) * 4) / cols; for (let i = 0; i < L.length; i += cols) { place(hCase + 16); let hm = 0, nl = 0; for (let j = 0; j < cols && i + j < L.length; j++) { const { p, a } = L[i + j], X = MG + j * (gw + 4); prog(`Mise en page des photos…`); const h = await img(p, X, y, gw, hCase, PALE); hm = Math.max(hm, h); const lg = legendePh(p, a); if (lg) { F("helvetica", "italic", 7, MUTED); const T = doc.splitTextToSize(lg, gw).slice(0, 4); nl = Math.max(nl, T.length); doc.text(T, X, y + h + 3.4); } } y += hm + 5 + nl * 3; } };
     /* LA UNE : photo pleine page, degrades, titre du magazine, badge chiffre, titre et accroche, appels de une */
     const nuit = [8, 20, 30];
     if (x.couv) { prog("Mise en page de la couverture…"); const r = await imageCouv(x.couv.fixe ? x.couv.src : PH.hd.get(x.couv.id) || x.couv.mini, W / H); if (r) doc.addImage(r, "JPEG", 0, 0, W, H); else { doc.setFillColor(...NAVY); doc.rect(0, 0, W, H, "F"); } }
@@ -3622,6 +3643,7 @@ function render(){
   if (S.session && CAN() && S.canWrite && !S.reprise && S.loaded.jeunes && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.reprise = true; repriseInitiale().catch(() => { S.reprise = false; }); }
   if (S.session && CAN() && S.canWrite && S.config.reprise2026 && !S.config.reprise2026b && !S.repriseB && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.repriseB = true; repriseAffiches().catch(() => { S.repriseB = false; }); }
   if (S.session && CAN() && S.canWrite && S.config.reprise2026b && !S.config.reprise2026c && !S.repriseC && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.repriseC = true; repriseNoelChiffres().catch(() => { S.repriseC = false; }); }
+  if (S.session && CAN() && S.canWrite && S.config.reprise2026c && !S.config.reprise2026d && !S.repriseD && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.repriseD = true; repriseComplements().catch(() => { S.repriseD = false; }); }
   if (!S.session) { $("#appTitle").textContent = `Jeunesse ${de(v)}${v}`; renderAuth(); return; }
   document.body.classList.remove("locked"); S.authShown = null;
   if (!allowed(S.view)) S.view = "tableau";
