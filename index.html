@@ -1232,6 +1232,7 @@ function syncSession(){
   if (!S.session) return;
   const c = S.comptes.get(S.session.id);
   if (!c || c.actif === false) { S.session = null; saveSession(); toast("Votre compte a été suspendu : la session est fermée."); return; }
+  if (c.role !== "president" && S.loaded.jeunes && !compteRelie(c)) { S.session = null; saveSession(); toast("Accès réservé aux jeunes recensés : votre compte n'est relié à aucune fiche du recensement. Adressez-vous au bureau."); return; }
   S.session.role = c.role; S.session.nom = c.nom;
 }
 let fails = 0, lockUntil = 0;
@@ -1325,6 +1326,7 @@ async function doLogin(){
       return authErr(c && c.actif === false && ok ? "Ce compte est suspendu. Adressez-vous au président de la jeunesse." : "Identifiant ou mot de passe incorrect.");
     }
     fails = 0;
+    if (c.role !== "president" && S.loaded.jeunes && !compteRelie(c)) { journal("Connexion", `Connexion refusée pour « ${ident} » : compte non relié au recensement.`, "", true); $("#authBtn").disabled = false; $("#authBtn").textContent = "Se connecter"; return authErr("Accès réservé aux jeunes recensés : votre compte n'est relié à aucune fiche du recensement. Adressez-vous au bureau."); }
     S.session = { id:c.id, nom:c.nom, role:c.role, identifiant:c.identifiant }; S.lastAct = Date.now(); saveSession();
     try { await Store.putCompte({ ...c, derniereConnexion:new Date().toISOString() }); } catch(e) {}
     journal("Connexion", `Connexion de ${c.nom} (${c.identifiant}), ${ROLES[c.role].toLowerCase()}.`);
@@ -1378,6 +1380,47 @@ function openPwd(force){
 /* ---------------- administration (president) ---------------- */
 const SENSIBLES = ["Annulation", "Retrait", "Restauration", "Effacement", "Paramètres", "Comptes"];
 const estSensible = e => SENSIBLES.includes(e.type) || /refusée|annulée|clôturé avant|supprimé/i.test(e.texte || "");
+
+/* ---------- accès réservé aux jeunes recensés ---------- */
+const normNom = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim().split(" ").filter(Boolean).sort().join(" ");
+const compteRelie = c => !!(c && c.jeuneId && S.jeunes.has(c.jeuneId));
+const comptesDeJeune = jid => [...S.comptes.values()].filter(c => c.jeuneId === jid);
+const comptesARelier = () => comptes().filter(c => c.role !== "president" && c.identifiant !== "_" && !compteRelie(c));
+const ficheProbable = c => { const n = normNom(c.nom); if (!n) return null; const L = all().filter(j => normNom(full(j)) === n && !comptesDeJeune(j.id).some(x => x.id !== c.id)); return L.length === 1 ? L[0] : null; };
+function jeuneCompteOptions(c){
+  const pris = new Set([...S.comptes.values()].filter(x => x.jeuneId && (!c || x.id !== c.id)).map(x => x.jeuneId));
+  return `<select id="ccJeune"><option value="">— Choisir le jeune recensé —</option>${all().filter(j => !pris.has(j.id) || (c && c.jeuneId === j.id)).sort((a, b) => full(a).localeCompare(full(b), "fr")).map(j => `<option value="${esc(j.id)}" ${c && c.jeuneId === j.id ? "selected" : ""}>${esc(full(j))} · ${esc(j.id)}</option>`).join("")}</select>`;
+}
+async function retirerCompte(c){
+  if (!c || c.role === "president" || (S.session && c.id === S.session.id)) return;
+  if (S.mode === "db") {
+    if (window.firebase && firebase.firestore) { const fs = firebase.firestore();
+      try { const an = await fs.doc("annuaire/" + c.identifiant).get(); const u = an.exists && an.data().uid; if (u) await fs.doc("membres/" + u).delete(); await fs.doc("annuaire/" + c.identifiant).delete(); } catch(e) {} }
+    await S.db.doc("comptes/" + c.id).delete();
+  } else { S.comptes.delete(c.id); await Local.save(); }
+  S.comptes.delete(c.id);
+}
+function supprimerComptes(ids){
+  const L = ids.map(i => S.comptes.get(i)).filter(c => c && c.role !== "president" && !(S.session && c.id === S.session.id));
+  if (!L.length) return;
+  confirmBox(L.length > 1 ? `Supprimer ces ${L.length} comptes ?` : "Supprimer ce compte ?", `<p style="margin:0 0 8px">Ces personnes ne sont pas recensées : leur accès à la plateforme sera supprimé définitivement.</p><ul style="margin:0 0 8px;padding-left:18px">${L.map(c => `<li><b>${esc(c.nom)}</b> <span class="mono">${esc(c.identifiant)}</span></li>`).join("")}</ul><p class="sub2" style="margin:0">Les activités, séances et autres données qu'elles ont saisies restent en place. Une personne recensée plus tard pourra recevoir un nouveau compte.</p>`, "Supprimer", async () => {
+    for (const c of L) { await retirerCompte(c); journal("Comptes", `Compte supprimé (titulaire non recensé) : ${c.nom} (${c.identifiant}).`); }
+    toast(L.length > 1 ? `${L.length} comptes supprimés.` : "Compte supprimé."); render(); });
+}
+async function relierCompte(cid, jid){
+  const c = S.comptes.get(cid), j = S.jeunes.get(jid); if (!c || !j) return;
+  const rec = { ...c, jeuneId:j.id }; await Store.putCompte(rec); S.comptes.set(rec.id, rec);
+  journal("Comptes", `Compte ${c.identifiant} relié à la fiche du recensement de ${full(j)} (${j.id}).`, j.id); toast("Compte relié au recensement."); render();
+}
+function panneauARelier(){
+  if (!canGrant()) return ""; const L = comptesARelier(); if (!L.length) return "";
+  const sans = L.filter(c => !ficheProbable(c));
+  return `<div class="panel" style="border-left:4px solid var(--bad,#b3261e)"><h3 style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span>${plural(L.length, "compte")} sans fiche du recensement</span>${sans.length ? `<button class="btn" data-csuppall="1" style="color:var(--bad,#b3261e)">${sans.length > 1 ? `Supprimer les ${sans.length} comptes sans correspondance` : "Supprimer le compte sans correspondance"}</button>` : ""}</h3>
+    <p class="sub2" style="margin:-4px 0 10px">Seuls les jeunes recensés ont accès à la plateforme : ces comptes ne peuvent plus se connecter. Reliez à sa fiche celui qui correspond à un jeune recensé, supprimez les autres. Le compte du président n'est jamais concerné.</p>
+    <div class="table-wrap"><table><thead><tr><th>Titulaire</th><th>Identifiant</th><th>Statut</th><th>Fiche correspondante</th><th></th></tr></thead><tbody>${L.map(c => { const f = ficheProbable(c);
+      return `<tr><td><b>${esc(c.nom)}</b>${c.jeuneId ? `<div class="sub2">fiche ${esc(c.jeuneId)} retirée du recensement</div>` : ""}</td><td class="mono">${esc(c.identifiant)}</td><td>${ROLES[c.role] || ""}</td><td>${f ? `${esc(full(f))} <span class="mono sub2">${esc(f.id)}</span>` : `<span class="sub2">Aucune</span>`}</td>
+        <td style="white-space:nowrap">${f ? `<button class="btn primary" data-crelier="${esc(c.id)}|${esc(f.id)}">Relier</button> ` : ""}<button class="btn ghost" data-compte="${esc(c.id)}">Choisir la fiche</button> <button class="btn ghost" data-csupp="${esc(c.id)}" style="color:var(--bad,#b3261e)">Supprimer</button></td></tr>`; }).join("")}</tbody></table></div></div>`;
+}
 function vAdministration(){
   const C = comptes(), J = S.journal, F = S.filters, G = canGrant();
   const opsOf = id => J.filter(e => e.par === id);
@@ -1391,6 +1434,7 @@ function vAdministration(){
   <div class="view-head"><div><h2>Gestionnaires et statuts</h2><p>Les statuts sont délivrés par le président de la jeunesse, les vice-présidents et le secrétaire général. Les administrateurs ont accès à toutes les fonctionnalités ; les utilisateurs n'accèdent qu'aux fonctionnalités secondaires qui leur sont attribuées.</p></div>
     <div class="actions">${G ? `<button class="btn primary" id="newCompte">${ICON.plus} Créer un compte</button>` : ""}</div></div>
   ${G ? "" : `<div class="banner ro"><b>Consultation.</b> En tant qu'administrateur, vous voyez la liste des gestionnaires ; seuls le président, les vice-présidents et le secrétaire général délivrent ou retirent les statuts.</div>`}
+  ${panneauARelier()}
   <div class="kpis">
     <div class="kpi ocre"><span class="lab">Délivrent les statuts</span><span class="val num">${delivreurs.length}</span><span class="hint">${delivreurs.map(c => esc(c.nom)).join(", ") || "—"}</span></div>
     <div class="kpi nuit"><span class="lab">Administrateurs</span><span class="val num">${nb("admin") + nb("president")}</span><span class="hint">accès total</span></div>
@@ -1403,7 +1447,7 @@ function vAdministration(){
       <select id="get" class="field" aria-label="État"><option value="">Actifs et suspendus</option><option value="actif" ${F.get === "actif" ? "selected" : ""}>Actifs</option><option value="suspendu" ${F.get === "suspendu" ? "selected" : ""}>Suspendus</option></select>
       <span class="num" style="color:var(--muted);font-size:.88rem">${rows.length} sur ${C.length}</span></div>
     <div class="table-wrap"><table><thead><tr><th>Titulaire</th><th>Identifiant</th><th>Statut</th><th>Accès</th><th>État</th><th>Dernière connexion</th><th>Délivré par</th><th></th></tr></thead><tbody>
-    ${rows.map(c => { const d = droitsSur(c); return `<tr><td><b>${esc(c.nom)}</b>${fonctionDe(c) ? `<div class="sub2">${esc(fonctionDe(c))}</div>` : ""}</td><td class="mono">${esc(c.identifiant)}</td>
+    ${rows.map(c => { const d = droitsSur(c); return `<tr><td><b>${esc(c.nom)}</b>${c.role !== "president" && !compteRelie(c) ? ` <span class="chip bad">à relier au recensement</span>` : c.jeuneId && S.jeunes.has(c.jeuneId) ? `<div class="sub2 mono">${esc(c.jeuneId)}</div>` : ""}${fonctionDe(c) ? `<div class="sub2">${esc(fonctionDe(c))}</div>` : ""}</td><td class="mono">${esc(c.identifiant)}</td>
       <td><span class="chip ${ROLE_CHIP[c.role]}">${ROLES[c.role]}</span>${delivre(c) ? `<div class="sub2" style="color:var(--ocre);font-weight:600">délivre les statuts</div>` : ""}</td>
       <td style="font-size:.82rem;min-width:180px">${c.role === "commission" ? `Commission ${esc(c.commission || "—")} : ses menus et les informations générales` : c.role === "utilisateur" ? (permsDe(c).map(p => PERM[p] ? PERM[p].l : p).map(esc).join(" · ") || "Tableau de bord seulement") : c.role === "controle" ? "Consultation de tout, historique compris" : "Toutes les fonctionnalités"}</td>
       <td>${c.actif === false ? `<span class="chip bad">Suspendu</span>` : `<span class="chip ok">Actif</span>`}${c.doitChanger ? `<div class="sub2">mot de passe provisoire</div>` : ""}</td>
@@ -1442,6 +1486,7 @@ function openCompte(id){
   $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="ccT"><form class="sheet wide" id="ccForm" novalidate>
     <header><h3 id="ccT">${c ? "Gérer le compte" : "Créer un compte"}</h3>${c ? `<span class="mono" style="margin-left:auto;color:var(--muted)">${esc(c.identifiant)}</span>` : ""}</header>
     <div class="form-body"><div class="grid-f">
+      ${c && c.role === "president" ? "" : `<label class="f full"><span>Jeune recensé titulaire du compte</span>${jeuneCompteOptions(c)}<small>Seul un jeune déjà recensé peut recevoir un accès. S'il n'apparaît pas, recensez-le d'abord dans Recensement.</small></label>`}
       <label class="f"><span>Nom et prénoms</span><input type="text" id="ccNom" value="${esc(c ? c.nom : "")}" maxlength="80"></label>
       <label class="f"><span>Fonction au sein de la jeunesse</span><select id="ccFonction" ${c && c.role === "president" ? "disabled" : ""}><option value="">—</option>${fonctions.map(f => `<option ${c && c.fonction === f ? "selected" : ""}>${esc(f)}</option>`).join("")}</select>
         <small>${P ? "Les fonctions « Vice-président » et « Secrétaire général », avec le statut d'administrateur, permettent de délivrer les statuts." : "Seul le président attribue les fonctions de vice-président et de secrétaire général."}</small></label>
@@ -1459,6 +1504,7 @@ function openCompte(id){
     </div></div>
     <footer><button type="button" class="btn" id="ccCancel">Annuler</button><button type="submit" class="btn primary" id="ccSave">Enregistrer</button></footer></form></div>`;
   $("#ccNom").focus(); $("#ccCancel").onclick = closeLayer;
+  if ($("#ccJeune")) $("#ccJeune").onchange = () => { const j = S.jeunes.get($("#ccJeune").value); if (j) $("#ccNom").value = full(j); };
   document.querySelectorAll('input[name="ccRole"]').forEach(x => x.onchange = () => { const rr = document.querySelector('input[name="ccRole"]:checked').value; $("#ccPermsW").hidden = rr !== "utilisateur"; $("#ccCommW").hidden = rr !== "commission"; });
   document.querySelectorAll("[data-perm]").forEach(x => x.onchange = () => { const dep = PERM_DEP[x.dataset.perm]; if (x.checked && dep) document.querySelector(`[data-perm="${dep}"]`).checked = true;
     if (!x.checked) Object.entries(PERM_DEP).forEach(([k, v]) => { if (v === x.dataset.perm) document.querySelector(`[data-perm="${k}"]`).checked = false; }); });
@@ -1468,6 +1514,9 @@ function openCompte(id){
     const nom = $("#ccNom").value.trim(), fonction = c && c.role === "president" ? (c.fonction || "") : $("#ccFonction").value, r = document.querySelector('input[name="ccRole"]:checked').value, pwd = $("#ccPwd").value, actif = $("#ccActif") ? $("#ccActif").checked : true;
     const pr = [...document.querySelectorAll("[data-perm]:checked")].map(x => x.dataset.perm);
     const comm = $("#ccComm").value;
+    const jid = $("#ccJeune") ? $("#ccJeune").value : (c ? c.jeuneId || "" : "");
+    if ($("#ccJeune") && !(jid && S.jeunes.has(jid))) return err("Choisissez le jeune recensé titulaire du compte. S'il n'apparaît pas dans la liste, recensez-le d'abord.");
+    if (jid && [...S.comptes.values()].some(x => x.jeuneId === jid && (!c || x.id !== c.id))) return err("Ce jeune a déjà un compte d'accès.");
     if (!nom) return err("Renseignez le nom du titulaire.");
     if (r === "commission" && !comm) return err("Choisissez la commission du titulaire.");
     if (!P && (r === "president" || (FONCTIONS_DELIVRANTES.includes(fonction) && (!c || c.fonction !== fonction)))) return err("Seul le président attribue la présidence, la vice-présidence et le secrétariat général.");
@@ -1482,6 +1531,7 @@ function openCompte(id){
     try {
       const now = new Date().toISOString();
       const rec = c ? { ...c, nom, fonction, role:r, actif } : { id:"C-" + Math.random().toString(36).slice(2, 10), identifiant:ident, nom, fonction, role:r, actif:true, cree:now, creePar:S.session.nom };
+      if (jid) rec.jeuneId = jid;
       if (r === "utilisateur") rec.perms = pr; else delete rec.perms;
       if (r === "commission") rec.commission = comm; else delete rec.commission;
       if (!c || c.role !== r || (c.commission || "") !== (rec.commission || "") || JSON.stringify(permsDe(c)) !== JSON.stringify(pr) || (c.actif !== false) !== actif || (c.fonction || "") !== fonction) { rec.statutPar = S.session.nom; rec.statutLe = now; }
@@ -2582,7 +2632,7 @@ async function boot(){
     try { user = await cl.use("user"); S.user = user; if (user) { S.uid = await user.id(); if ((await user.can("data.write")) === false) S.canWrite = false; } } catch(e) {}
     try { S.assets = await cl.use("assets"); } catch(e) {}
     const onErr = e => { if (e && e.code === "revoked") { S.canWrite = false; render(); } };
-    db.collection("jeunes").onSnapshot(s => { S.jeunes = new Map(s.docs.map(d => [d.id, { ...d.data(), id:d.id }])); S.loaded.jeunes = true; render(); }, onErr);
+    db.collection("jeunes").onSnapshot(s => { S.jeunes = new Map(s.docs.map(d => [d.id, { ...d.data(), id:d.id }])); S.loaded.jeunes = true; syncSession(); render(); }, onErr);
     db.collection("binomes").onSnapshot(s => { S.binomes = new Map(s.docs.map(d => [d.id, { ...d.data(), id:d.id }])); S.loaded.binomes = true; render(); }, onErr);
     subscribeJournal();
     Object.keys(S.mod).forEach(k => db.collection(k).onSnapshot(s => { S.mod[k] = new Map(s.docs.map(d => [d.id, { ...d.data(), id:d.id }])); (S.modLoaded = S.modLoaded || {})[k] = true; render(); }, onErr));
@@ -2752,6 +2802,7 @@ const slugProf = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/
 const mdpProf = () => { const a = "abcdefghjkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint8Array(10)); return [...r].map(x => a[x % a.length]).join(""); };
 function openAccesProf(vid){
   const v = S.mod.volontaires.get(vid); if (!v || !CAN()) return;
+  if (!(v.jeuneId && S.jeunes.has(v.jeuneId))) return toast("Accès réservé aux personnes recensées : recensez ce volontaire, puis reliez-le à sa fiche avec « Modifier ».");
   if (!profPossible()) return toast("L'accès professeur se crée sur le site en ligne.");
   if (!(v.classes || []).length || !(v.matieres || []).length) return toast("Indiquez d'abord les classes et les matières de ce volontaire.");
   const deja = !!v.profUid, pwd = mdpProf();
@@ -2893,7 +2944,7 @@ function ficheEleve(id){
 function openVolontaire(id, jeuneId){
   const v = id ? S.mod.volontaires.get(id) : (() => { const j = S.jeunes.get(jeuneId); return j ? { jeuneId:j.id, nom:j.nom, prenoms:j.prenoms, sexe:j.sexe, tel:j.tel, niveau:j.niveau, diplome:[j.diplome, j.specialite].filter(Boolean).join(", "), matieres:[], classes:[], mode:"Présentiel" } : { matieres:[], classes:[], mode:"Présentiel" }; })();
   const err = sheet("fVol", id ? "Modifier un volontaire" : "Recenser un volontaire",
-    (id ? "" : fld("Jeune recensé (facultatif)", jeuneOptions(v.jeuneId || ""), "full"))
+    (id && v.jeuneId && S.jeunes.has(v.jeuneId) ? "" : fld("Jeune recensé (obligatoire pour un accès professeur)", jeuneOptions(v.jeuneId || ""), "full"))
     + fld("Nom", inp("vNom", v.nom, "text", 'maxlength="60"')) + fld("Prénoms", inp("vPre", v.prenoms, "text", 'maxlength="80"')) + fld("Sexe", sel("vSexe", ["M", "F"], v.sexe, "—")) + fld("Téléphone", inp("vTel", v.tel, "tel"))
     + fld("Niveau d'études", sel("vNiv", NIVEAUX, v.niveau, "—")) + fld("Diplôme et spécialité", inp("vDip", v.diplome, "text", 'maxlength="160"'))
     + `<fieldset class="full"><legend>Classes qu'il peut encadrer</legend><div class="perm-grid">${CLASSES.map(c => `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-vcl="${esc(c)}" ${(v.classes || []).includes(c) ? "checked" : ""}> <span>${esc(c)} (${esc(EXAMEN[c])})</span></label>`).join("")}</div></fieldset>`
@@ -2908,7 +2959,7 @@ function openVolontaire(id, jeuneId){
     if (!val("vNom") || !val("vPre")) return err("Indiquez le nom et les prénoms.");
     const cls = [...document.querySelectorAll("[data-vcl]:checked")].map(x => x.dataset.vcl), mats = [...document.querySelectorAll("[data-vmat]:checked")].map(x => x.dataset.vmat);
     if (!cls.length || !mats.length) return err("Cochez au moins une classe et une matière.");
-    const d = { ...v, id:v.id || uid("VOL"), jeuneId:id ? v.jeuneId : val("xJeune"), nom:val("vNom").toUpperCase(), prenoms:val("vPre"), sexe:val("vSexe"), tel:val("vTel"), niveau:val("vNiv"), diplome:val("vDip"), classes:cls, matieres:mats, disponibilites:val("vDisp"), mode:val("vMode"), observations:val("vObs"), actif:id ? $("#vAct").checked : true, modifie:new Date().toISOString() };
+    const d = { ...v, id:v.id || uid("VOL"), jeuneId:$("#xJeune") ? val("xJeune") : v.jeuneId, nom:val("vNom").toUpperCase(), prenoms:val("vPre"), sexe:val("vSexe"), tel:val("vTel"), niveau:val("vNiv"), diplome:val("vDip"), classes:cls, matieres:mats, disponibilites:val("vDisp"), mode:val("vMode"), observations:val("vObs"), actif:id ? $("#vAct").checked : true, modifie:new Date().toISOString() };
     try { await saveDoc("volontaires", d, "Soutien scolaire", id ? `Volontaire mis à jour : ${nomVol(d)}.` : `Volontaire recensé : ${nomVol(d)} — ${mats.join(", ")} (${cls.join(", ")}).`, d.jeuneId); } catch(x) { err(errText(x)); } };
 }
 function openSeance(id){
@@ -5010,7 +5061,7 @@ function openForm(cat, id){
   $("#fm-categorie").onchange = e => { const c = e.target.value; FIELDS.forEach(f => { if (f.show) { const el = $(`#fm label[data-k="${f.k}"]`); if (el) el.hidden = !f.show(c); } }); };
   $("#fmFile").onchange = e => { const file = e.target.files[0]; if (!file) return; photo.file = file; const u = URL.createObjectURL(file); $("#fmPrev").innerHTML = `<img src="${u}" alt="">`; $("#fmNoPhoto").hidden = false; };
   $("#fmNoPhoto").onclick = () => { photo = { keepAsset:null, keepData:null, file:null }; $("#fmPrev").innerHTML = `<span style="color:var(--muted);font-size:.8rem">Aucune photo</span>`; $("#fmNoPhoto").hidden = true; };
-  if ($("#fmDel")) $("#fmDel").onclick = () => confirmBox("Retirer ce jeune du recensement ?", `<p style="margin:0"><b>${esc(full(j))}</b> (<span class="mono">${esc(j.id)}</span>) sera retiré définitivement, avec sa fiche.</p>`, "Retirer", async () => {
+  if ($("#fmDel")) $("#fmDel").onclick = () => confirmBox("Retirer ce jeune du recensement ?", `<p style="margin:0"><b>${esc(full(j))}</b> (<span class="mono">${esc(j.id)}</span>) sera retiré définitivement, avec sa fiche.</p>${comptesDeJeune(j.id).filter(c => c.role !== "president").length ? `<p style="margin:8px 0 0;color:var(--bad,#b3261e)">Son compte d'accès (<span class="mono">${esc(comptesDeJeune(j.id).map(c => c.identifiant).join(", "))}</span>) ne pourra plus se connecter : il apparaîtra dans Gestionnaires et statuts pour être supprimé.</p>` : ""}`, "Retirer", async () => {
     if (linked(j)) throw { message:"Ce jeune vient d'être lié à un binôme." }; await Store.delJeune(j.id); journal("Retrait", `Retrait du recensement : ${full(j)} (${j.id}).`, j.id); toast("Jeune retiré du recensement."); });
   $("#fm").onsubmit = async e => {
     e.preventDefault();
@@ -6432,6 +6483,9 @@ document.addEventListener("click", e => {
   if (t.id === "btnLogout") { logout(); return; }
   if (t.id === "btnCompte") { openPwd(false); return; }
   if (t.id === "newCompte" && canGrant()) { openCompte(); return; }
+  if (t.dataset.crelier && canGrant()) { const [a, b] = t.dataset.crelier.split("|"); relierCompte(a, b).catch(x => toast(errText(x))); return; }
+  if (t.dataset.csupp && canGrant()) { supprimerComptes([t.dataset.csupp]); return; }
+  if (t.dataset.csuppall && canGrant()) { supprimerComptes(comptesARelier().filter(c => !ficheProbable(c)).map(c => c.id)); return; }
   if (t.dataset.compte && canGrant()) { openCompte(t.dataset.compte); return; }
   if (t.dataset.suspend && canGrant()) { basculerSuspension(t.dataset.suspend); return; }
   if (t.id === "hMore") { S.jLimit += 300; subscribeJournal(); return; }
