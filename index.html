@@ -1854,20 +1854,20 @@ function vActivites(){
   const qq = qOf(today()), [d1, d2] = qBounds(qq.y, qq.q), trim = A.filter(a => a.date >= d1 && a.date <= d2);
   const part = a => (+a.hommes || 0) + (+a.femmes || 0);
   return `<section class="view">
-  <div class="view-head"><div><h2>Activités et réunions</h2><p>Toutes les actions menées : réunions et assemblées, lagune, formations, numérique, sports et culture. Les réunions se tiennent en présentiel et en ligne, et les activités officielles se déroulent sans boisson alcoolisée.</p></div>
+  <div class="view-head"><div><h2>Activités et réunions</h2><p>Toutes les actions menées : réunions et assemblées, lagune, formations, numérique, sports et culture. Les réunions se tiennent en présentiel et en ligne.</p></div>
     <div class="actions">${canAct("activite") ? `<button class="btn primary" id="newAct">${ICON.plus} Enregistrer une activité</button>` : ""}</div></div>
   <div class="kpis">
     <div class="kpi ocre"><span class="lab">Activités ce trimestre</span><span class="val num">${trim.length}</span><span class="hint">${plural(A.length, "activité")} au total</span></div>
     <div class="kpi lag"><span class="lab">Participations ce trimestre</span><span class="val num">${fmtN(trim.reduce((s, a) => s + part(a), 0))}</span><span class="hint">dont ${fmtN(trim.reduce((s, a) => s + (+a.femmes || 0), 0))} jeunes filles</span></div>
     <div class="kpi"><span class="lab">Réunions mixtes</span><span class="val num">${mesure("mixte")} %</span><span class="hint">en présentiel et en ligne</span></div>
-    <div class="kpi"><span class="lab">Zéro alcool</span><span class="val num">${mesure("zeroAlcool")} %</span><span class="hint">des activités officielles</span></div>
+    <div class="kpi"><span class="lab">À venir</span><span class="val num">${A.filter(a => dayOf(a.date) > today()).length}</span><span class="hint">activités programmées</span></div>
   </div>
   ${A.length ? `<div class="toolbar"><input type="search" id="as" placeholder="Titre, lieu, responsable, compte rendu…" value="${esc(F.as || "")}" aria-label="Rechercher une activité">
     <select id="agrp" class="field" aria-label="Domaine"><option value="">Tous les domaines</option>${ATYPES.map(([g]) => `<option ${F.agrp === g ? "selected" : ""}>${g}</option>`).join("")}</select>
     <select id="atype" class="field" aria-label="Type"><option value="">Tous les types</option>${ATYPES.map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(t => `<option ${F.atype === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</optgroup>`).join("")}</select>
     <span class="num" style="color:var(--muted);font-size:.88rem">${rows.length} sur ${A.length}</span></div>
   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Activité</th><th>Lieu et format</th><th>Participants</th><th>Résultat</th><th>Responsable</th><th></th></tr></thead><tbody>
-  ${rows.map(a => `<tr><td class="num" style="white-space:nowrap">${fmtDate(a.date)}${dayOf(a.date) > today() ? `<div><span class="chip info">À venir</span></div>` : ""}</td><td style="min-width:220px"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span><div style="font-weight:600;margin-top:4px">${esc(a.titre || "")}</div>${a.zeroAlcool === false ? `<div class="sub2" style="color:var(--bad)">Règle « zéro alcool » non respectée</div>` : ""}</td>
+  ${rows.map(a => `<tr><td class="num" style="white-space:nowrap">${fmtDate(a.date)}${dayOf(a.date) > today() ? `<div><span class="chip info">À venir</span></div>` : ""}</td><td style="min-width:220px"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span><div style="font-weight:600;margin-top:4px">${esc(a.titre || "")}</div></td>
     <td style="font-size:.85rem">${esc(a.lieu || "—")}<div class="sub2">${esc(a.mode || "")}</div></td>
     <td class="num">${part(a) ? `${part(a)}<div class="sub2">${+a.hommes || 0} H · ${+a.femmes || 0} F</div>` : "—"}</td>
     <td class="num" style="font-size:.88rem">${a.quantite ? `${fmtN(a.quantite)} ${esc(a.unite || "")}` : "—"}${a.autorite ? `<div class="sub2">Autorité saisie : ${esc(a.autorite)}</div>` : ""}</td>
@@ -2255,8 +2255,7 @@ function openActivite(id){
     + fld("Participants : jeunes hommes", inp("vH", a.hommes, "number", `min="0" ${ro}`)) + fld("Participants : jeunes filles", inp("vF", a.femmes, "number", `min="0" ${ro}`))
     + fld("Résultat chiffré (facultatif)", inp("vQte", a.quantite, "number", `min="0" step="any" ${ro}`)) + fld("Unité du résultat", inp("vUni", a.unite, "text", `maxlength="30" placeholder="arbres plantés, sacs de déchets, élèves…" ${ro}`))
     + `<label class="f full" id="vAutWrap" ${a.type === "Signalement aux autorités" || a.type === "Demande d'analyse de l'eau" ? "" : "hidden"}><span>Autorité ou service saisi (voie officielle)</span>${inp("vAut", a.autorite, "text", `maxlength="160" ${ro}`)}<small>Les activités suspectes sont signalées aux autorités compétentes ; aucun jeune n'intervient lui-même.</small></label>`
-    + fld("Compte rendu", txa("vCR", a.compteRendu, 4).replace("<textarea", `<textarea ${ro}`), "full") + fld("Décisions prises", txa("vDec", a.decisions, 2).replace("<textarea", `<textarea ${ro}`), "full")
-    + `<label class="full" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="vZero" ${a.zeroAlcool !== false ? "checked" : ""} ${ro}> <span>Activité officielle tenue sans boisson alcoolisée</span></label>`,
+    + fld("Compte rendu", txa("vCR", a.compteRendu, 4).replace("<textarea", `<textarea ${ro}`), "full") + fld("Décisions prises", txa("vDec", a.decisions, 2).replace("<textarea", `<textarea ${ro}`), "full"),
     id && CAN() ? `<button type="button" class="btn danger" id="vDel" style="margin-right:auto">Supprimer</button>` : "", true);
   $("#vType").onchange = () => { $("#vAutWrap").hidden = !["Signalement aux autorités", "Demande d'analyse de l'eau"].includes(val("vType")); };
   $("#vType").addEventListener("change", () => { const p = $("#vPil"); if (p && !p.dataset.touche && TYPE_PILOTE[val("vType")]) p.value = TYPE_PILOTE[val("vType")]; }); $("#vPil").addEventListener("change", e => { e.target.dataset.touche = "1"; });
@@ -2265,7 +2264,7 @@ function openActivite(id){
     if (!val("vDate")) return err("Indiquez la date."); if (!val("vTit")) return err("Donnez un intitulé à l'activité.");
     const n = k => val(k) === "" ? null : +val(k);
     const d = { ...a, id:a.id || uid("ACT"), date:val("vDate"), heure:val("vHeure"), type:val("vType"), titre:val("vTit"), lieu:val("vLieu"), mode:val("vMode"), responsable:maComm() ? porteurComm(maComm()) : val("vResp"), pilote:maComm() ? "C:" + maComm() : val("vPil"), hommes:n("vH"), femmes:n("vF"), quantite:n("vQte"), unite:val("vUni"),
-      autorite:val("vAut"), compteRendu:val("vCR"), decisions:val("vDec"), zeroAlcool:$("#vZero").checked, modifie:new Date().toISOString(), saisiPar:a.saisiPar || moi().nom };
+      autorite:val("vAut"), compteRendu:val("vCR"), decisions:val("vDec"), zeroAlcool:a.zeroAlcool, modifie:new Date().toISOString(), saisiPar:a.saisiPar || moi().nom };
     try { await saveDoc("activites", d, "Activité", `${id ? "Activité mise à jour" : "Activité enregistrée"} : ${d.type} du ${fmtDate(d.date)} — ${d.titre}.`); } catch(x) { err(errText(x)); } };
 }
 
@@ -5448,7 +5447,7 @@ async function construireClasseur(prog, opts = {}){
       [12, 20, 28, 30, 18, 18, 9, 9, 9, 12, 16, 10, 24, 20, 60, 40].forEach((w, i) => ac.getColumn(i + 1).width = w);
       ac.getRow(1).height = 8; ac.getRow(2).height = 30; ac.getRow(3).height = 18;
       band(ac, "A2:P2", "ACTIVITÉS ET RÉUNIONS", C.navy, { s:14, h:"left" });
-      sub(ac, "A3:P3", "Réunions en présentiel et en ligne ; aucune boisson alcoolisée lors des activités officielles ; signalements par les seules voies officielles.");
+      sub(ac, "A3:P3", "Réunions en présentiel et en ligne ; signalements par les seules voies officielles.");
       header(ac, 4, ["Date", "Domaine", "Type", "Intitulé", "Lieu", "Format", "Hommes", "Femmes", "Total", "Résultat", "Unité", "Zéro alcool", "Autorité saisie", "Responsable", "Compte rendu", "Décisions"]);
       const AA = M("activites").sort((a, b) => dayOf(b.date).localeCompare(dayOf(a.date)));
       AA.forEach((a, i) => { const r = 5 + i, row = ac.getRow(r);
