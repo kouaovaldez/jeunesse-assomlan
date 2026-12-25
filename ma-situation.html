@@ -46,10 +46,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <main class="w">
 <section class="card" id="vLogin">
 <h2 style="margin-bottom:12px">Connexion</h2>
-<p class="note" style="margin-top:0">Utilisez l'identifiant et le mot de passe que le bureau vous a remis. Vous ne verrez que votre propre situation.</p>
+<p class="note" style="margin-top:0">Entrez votre numéro de téléphone et le code de 8 chiffres reçu du bureau. Le code ne sert qu'une fois et dure 24 heures. Vous restez ensuite connecté sur ce téléphone.</p>
 <form id="fLogin">
-<label>Identifiant<input id="lid" autocomplete="username" autocapitalize="none" required></label>
-<label>Mot de passe<input id="lpw" type="password" autocomplete="current-password" required></label>
+<label>Numéro de téléphone<input id="lid" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 07 00 00 00" required></label>
+<label>Code du bureau<input id="lpw" inputmode="numeric" autocomplete="one-time-code" placeholder="1234 5678" required></label>
 <button id="lgo">Voir ma situation</button>
 <p class="msg" id="lmsg" role="alert"></p>
 </form>
@@ -81,15 +81,23 @@ else {
 const app = firebase.initializeApp(window.FIREBASE_CONFIG), auth = app.auth(), fs = app.firestore();
 let off = null;
 
+const tel10 = t => { let d = String(t || "").replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); if (d.length === 13 && d.startsWith("225")) d = d.slice(3); return d.length === 10 ? d : ""; };
+const aleatoire = () => { const a = new Uint8Array(24); crypto.getRandomValues(a); return [...a].map(n => n.toString(16).padStart(2, "0")).join(""); };
 $("fLogin").addEventListener("submit", async e => {
-  e.preventDefault(); $("lmsg").textContent = ""; $("lgo").disabled = true;
-  const ident = $("lid").value.trim().toLowerCase(), pw = $("lpw").value;
+  e.preventDefault(); $("lmsg").textContent = "";
+  const ident = tel10($("lid").value), code = $("lpw").value.replace(/\D/g, "");
+  if (!ident) { $("lmsg").textContent = "Numéro invalide : 10 chiffres, par exemple 07 07 00 00 00."; return; }
+  if (code.length !== 8) { $("lmsg").textContent = "Le code compte 8 chiffres."; return; }
+  $("lgo").disabled = true;
   try {
-    let email = ident.includes("@") ? ident : ident + "@" + DOMAINE;
+    let email = ident + "@" + DOMAINE;
     try { const a = await fs.doc("annuaire/" + ident).get(); if (a.exists && a.data().email) email = a.data().email; } catch (x) {}
-    await auth.signInWithEmailAndPassword(email, pw);
+    const cred = await auth.signInWithEmailAndPassword(email, code);
     $("lpw").value = "";
-  } catch (x) { $("lmsg").textContent = "Identifiant ou mot de passe incorrect."; }
+    try { await cred.user.updatePassword(aleatoire()); } catch (x) {} /* le code ne pourra plus resservir */
+  } catch (x) {
+    $("lmsg").textContent = x && x.code === "auth/too-many-requests" ? "Trop d'essais. Réessayez dans un moment." : "Numéro ou code incorrect, ou code déjà utilisé.";
+  }
   $("lgo").disabled = false;
 });
 $("out").addEventListener("click", () => auth.signOut());
@@ -103,7 +111,7 @@ auth.onAuthStateChanged(u => {
 });
 
 function show(d, err){
-  if (!d) { $("vMe").innerHTML = `<section class="card"><h2>${err ? "Accès refusé" : "Aucune situation pour l'instant"}</h2><p>${err ? "Ce compte n'a pas d'espace personnel. Si vous êtes membre du bureau, connectez-vous sur le site principal." : "Le bureau n'a pas encore ouvert votre fiche. Rapprochez-vous du trésorier."}</p></section>`; return; }
+  if (!d) { $("vMe").innerHTML = `<section class="card"><h2>${err ? "Code expiré" : "Aucune situation pour l'instant"}</h2><p>${err ? "Ce code a expiré ou n'est plus valable. Demandez un nouveau code au bureau, puis reconnectez-vous." : "Le bureau n'a pas encore ouvert votre fiche. Rapprochez-vous du trésorier."}</p></section>`; return; }
   const mens = +d.mensuel || 500, debut = d.debut || curYM, paye = +d.paye || 0;
   const dus = Math.max(diffM(debut, curYM) + 1, 0), attendu = dus * mens, solde = paye - attendu;
   const couverts = Math.floor(paye / mens), reste = paye - couverts * mens;
@@ -132,17 +140,7 @@ function show(d, err){
   <section class="card"><h2 style="font-size:20px;margin-bottom:8px">Mes versements</h2>
     ${V.length ? `<table><thead><tr><th>Date</th><th>Reçu</th><th>Montant</th></tr></thead><tbody>${V.map(v => `<tr><td>${esc(fmtD(v.date))}</td><td>${esc(v.num || "")}</td><td>${esc(fmtF(v.montant))}</td></tr>`).join("")}</tbody></table>` : `<p class="note">Aucun versement enregistré.</p>`}
     <p class="note">Mis à jour par le bureau le ${esc(fmtD(d.majLe))}. Une erreur ? Signalez-la au trésorier avec votre reçu.</p>
-  </section>
-  <section class="card"><details><summary>Changer mon mot de passe</summary>
-    <form id="fPw"><label>Nouveau mot de passe (8 caractères au moins)<input id="npw" type="password" minlength="8" autocomplete="new-password" required></label>
-    <label>Confirmer<input id="npw2" type="password" minlength="8" autocomplete="new-password" required></label>
-    <button>Enregistrer</button><p class="msg" id="pmsg" role="status"></p></form></details></section>`;
-  $("fPw").addEventListener("submit", async e => {
-    e.preventDefault(); const a = $("npw").value, b = $("npw2").value, m = $("pmsg");
-    if (a !== b) { m.textContent = "Les deux mots de passe sont différents."; return; }
-    try { await auth.currentUser.updatePassword(a); m.style.color = "var(--ok)"; m.textContent = "Mot de passe changé."; $("npw").value = $("npw2").value = ""; }
-    catch (x) { m.textContent = x.code === "auth/requires-recent-login" ? "Déconnectez-vous, reconnectez-vous puis réessayez." : "Changement impossible : " + (x.message || x); }
-  });
+  </section>`;
 }
 }
 }

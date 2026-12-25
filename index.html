@@ -5605,21 +5605,21 @@ function finCotisations(){
   const ajour = J.filter(x => x.c.solde >= 0).length, du = J.reduce((s, x) => s + Math.max(-x.c.solde, 0), 0), encaisse = J.reduce((s, x) => s + x.c.paye, 0), acces = J.filter(x => x.j.espace && x.j.espace.uid).length;
   const enLigne = !!window.FB && S.mode === "db";
   return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h3>Cotisations des jeunes</h3>
-      <p class="sub2" style="margin:-4px 0 10px">${fmtF(cotisMensuel())} par mois et par jeune, dues depuis ${esc(ymLbl(cotisDebut()))}. Un versement compte ici quand il est enregistré en recette « ${COTIS_CAT} » avec le nom du jeune. Chaque jeune qui a un accès voit sa seule situation sur la page « Ma situation ».</p></div>
+      <p class="sub2" style="margin:-4px 0 10px">${fmtF(cotisMensuel())} par mois et par jeune, dues depuis ${esc(ymLbl(cotisDebut()))}. Un versement compte ici quand il est enregistré en recette « ${COTIS_CAT} » avec le nom du jeune. Avec le code donné par le bureau, chaque jeune voit sa seule situation sur la page « Ma situation ».</p></div>
       ${CAN() ? `<button class="btn" id="cotisCfg">Montant et date de début</button>` : ""}</div>
     <div class="kpis"><div class="kpi lag"><span class="lab">Jeunes à jour</span><span class="val num" style="font-size:1.6rem">${ajour} / ${J.length}</span></div>
       <div class="kpi ocre"><span class="lab">Reste à encaisser</span><span class="val num" style="font-size:1.6rem">${fmtN(du)}</span><span class="hint">F CFA</span></div>
       <div class="kpi"><span class="lab">Cotisations encaissées</span><span class="val num" style="font-size:1.6rem">${fmtN(encaisse)}</span><span class="hint">F CFA</span></div>
-      <div class="kpi nuit"><span class="lab">Accès « Ma situation »</span><span class="val num" style="font-size:1.6rem">${acces}</span><span class="hint">jeunes</span></div></div>
-    ${enLigne ? "" : `<div class="banner local" style="margin-top:10px">Les accès « Ma situation » se créent depuis le site en ligne, connecté avec un compte administrateur.</div>`}
+      <div class="kpi nuit"><span class="lab">Codes donnés</span><span class="val num" style="font-size:1.6rem">${acces}</span><span class="hint">jeunes</span></div></div>
+    ${enLigne ? "" : `<div class="banner local" style="margin-top:10px">Les codes « Ma situation » se donnent depuis le site en ligne, connecté avec un compte administrateur.</div>`}
     <div class="toolbar" style="margin:12px 0 10px"><input type="search" id="cq" placeholder="Chercher un jeune" value="${esc(F.cq || "")}" aria-label="Chercher un jeune">
-      <select id="cst" class="field" aria-label="Filtre"><option value="">Tous les jeunes</option><option value="retard" ${fst === "retard" ? "selected" : ""}>En retard</option><option value="ajour" ${fst === "ajour" ? "selected" : ""}>À jour</option><option value="acces" ${fst === "acces" ? "selected" : ""}>Sans accès</option></select></div>
-    <div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Payé jusqu'en</th><th>Versé</th><th>Situation</th><th>Accès</th><th></th></tr></thead><tbody>
+      <select id="cst" class="field" aria-label="Filtre"><option value="">Tous les jeunes</option><option value="retard" ${fst === "retard" ? "selected" : ""}>En retard</option><option value="ajour" ${fst === "ajour" ? "selected" : ""}>À jour</option><option value="acces" ${fst === "acces" ? "selected" : ""}>Sans code</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Payé jusqu'en</th><th>Versé</th><th>Situation</th><th>Code</th><th></th></tr></thead><tbody>
     ${rows.map(({ j, c }) => `<tr><td><b style="font-weight:600">${esc(full(j))}</b><div class="sub2 mono">${esc(j.id)}</div></td>
       <td>${c.jusqua ? esc(ymLbl(c.jusqua)) : "—"}</td><td class="num">${fmtN(c.paye)}</td>
       <td>${c.solde >= 0 ? `<span class="chip ok">À jour${c.solde >= cotisMensuel() ? ` (+${Math.floor(c.solde / cotisMensuel())} mois)` : ""}</span>` : `<span class="chip bad">Doit ${fmtF(-c.solde)}</span><div class="sub2">${plural(c.retard, "mois")} de retard</div>`}</td>
-      <td>${j.espace && j.espace.uid ? `<span class="mono">${esc(j.espace.identifiant)}</span>` : `<span class="sub2">aucun</span>`}</td>
-      <td style="white-space:nowrap">${CAN() ? `<button class="btn primary" data-cotis-pay="${esc(j.id)}">Encaisser</button>${enLigne ? ` <button class="btn ghost" data-cotis-acces="${esc(j.id)}">${j.espace && j.espace.uid ? "Nouveau mot de passe" : "Créer l'accès"}</button>` : ""}` : ""}</td></tr>`).join("")
+      <td>${j.espace && j.espace.uid ? `<span class="sub2">code donné le ${esc(fmtDate(String(j.espace.cree || "").slice(0, 10)))}</span>` : `<span class="sub2">aucun code</span>`}${tel10(j.tel) ? "" : `<div class="sub2" style="color:var(--bad)">numéro à corriger</div>`}</td>
+      <td style="white-space:nowrap">${CAN() ? `<button class="btn primary" data-cotis-pay="${esc(j.id)}">Encaisser</button>${enLigne && tel10(j.tel) ? ` <button class="btn ghost" data-cotis-acces="${esc(j.id)}">Donner un code</button>` : ""}` : ""}</td></tr>`).join("")
       || `<tr><td colspan="6"><div class="empty-state">${J.length ? "Aucun jeune ne correspond." : "Recensez d'abord les jeunes."}</div></td></tr>`}
     </tbody></table></div></div>`;
 }
@@ -5632,23 +5632,44 @@ function openCotisCfg(){
     try { await Store.putConfig({ ...S.config, cotisMensuel:m, cotisDebut:d }); S.config.cotisMensuel = m; S.config.cotisDebut = d;
       journal("Finances", `Cotisation des jeunes fixée à ${fmtF(m)} par mois, due à partir de ${ymLbl(d)}.`); closeLayer(); toast("Enregistré."); render(); } catch(x) { err(errText(x)); } };
 }
-const mdpProvisoire = () => { const c = "abcdefghjkmnpqrstuvwxyz23456789"; let s = ""; const a = new Uint32Array(8); crypto.getRandomValues(a); a.forEach(n => s += c[n % c.length]); return s; };
-const identPropose = j => `${j.prenoms || ""}.${j.nom || ""}`.split(" ")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9.]/g, "").replace(/^\.+|\.+$/g, "") || "jeune";
+const tel10 = t => { let d = String(t || "").replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); if (d.length === 13 && d.startsWith("225")) d = d.slice(3); return d.length === 10 ? d : ""; };
+const codeAleatoire = () => { const a = new Uint32Array(8); crypto.getRandomValues(a); return [...a].map(n => n % 10).join(""); };
+const lienSituation = () => location.origin + location.pathname.replace(/[^/]*$/, "") + "ma-situation.html";
+/* Code à usage unique : chaque code crée un compte Firebase neuf dont le mot de passe est le code (jamais écrit dans la base).
+   La page du jeune remplace ce mot de passe dès la première connexion ; la règle refuse toute connexion faite après codeExpire. */
 function openAccesJeune(jid){
-  const j = S.jeunes.get(jid); if (!j || !window.FB) return;
-  const E = j.espace && j.espace.uid ? j.espace : null, pwd = mdpProvisoire();
-  const err = sheet("fAcces", E ? `Nouveau mot de passe pour ${esc(full(j))}` : `Accès « Ma situation » pour ${esc(full(j))}`,
-    (E ? fld("Identifiant", inp("aId", E.identifiant, "text", "readonly")) : fld("Identifiant (sans espace ni accent)", inp("aId", identPropose(j) + "." + String(j.id).slice(-3).toLowerCase(), "text", 'autocapitalize="none" spellcheck="false" maxlength="40"')))
-    + fld("Mot de passe provisoire", inp("aPw", pwd, "text", "readonly"))
-    + `<p class="full sub2" style="margin:0">Notez ces deux informations et remettez-les au jeune en main propre. Il se connecte sur la page « Ma situation » (lien sous la connexion du site) et peut changer son mot de passe. Il ne voit que ses propres cotisations.${E ? " L'ancien mot de passe ne marchera plus." : ""}</p>`);
-  $("#fAcces").onsubmit = async ev => { ev.preventDefault(); const id = val("aId").toLowerCase(), btn = $("#fAccesSave"); if (btn) btn.disabled = true;
-    try { const u = E ? await FB.reinitAccesJeune(E.identifiant, E.uid, pwd) : await FB.creerAccesJeune(id, pwd);
-      await Store.putJeune({ ...j, espace:{ uid:u, identifiant:E ? E.identifiant : id, cree:new Date().toISOString() } });
-      delete S.cotisSent[u]; planSyncEspaces();
-      journal("Comptes", `${E ? "Nouveau mot de passe" : "Accès « Ma situation » créé"} pour ${full(j)} (identifiant ${E ? E.identifiant : id}).`, j.id);
-      closeLayer(); confirmBox("Accès prêt", `<p style="margin:0">Identifiant : <b class="mono">${esc(E ? E.identifiant : id)}</b><br>Mot de passe provisoire : <b class="mono">${esc(pwd)}</b></p><p class="sub2">Notez-les maintenant : le mot de passe ne sera plus affiché.</p>`, "C'est noté", () => {});
+  const j = S.jeunes.get(jid), tel = j && tel10(j.tel); if (!j || !tel || !window.FB) return;
+  const E = j.espace && j.espace.uid ? j.espace : null;
+  const err = sheet("fAcces", `Code de connexion pour ${esc(full(j))}`,
+    `<div class="full" style="display:grid;gap:8px"><p style="margin:0">Un code de 8 chiffres sera créé pour le numéro <b class="mono">${esc(tel)}</b>. Il est valable 24 heures et ne sert qu'une fois.${E ? " Le code donné précédemment ne marchera plus." : ""}</p>
+     <p class="sub2" style="margin:0">Vérifiez que ce numéro est bien celui du jeune : c'est avec lui qu'il se connectera. Sinon, corrigez d'abord sa fiche de recensement.</p></div>`
+    + fld("Numéro WhatsApp ou SMS qui recevra le code", inp("aWa", j.codeWhatsapp || tel10(j.tel2) || tel, "tel", 'inputmode="tel" maxlength="20"'), "full")
+    + `<p class="full sub2" style="margin:0">Par défaut, le numéro du jeune. Vous pouvez en mettre un autre (par exemple celui d'une personne de confiance) : il sera retenu pour les prochains codes.</p>`);
+  const btn = $("#fAccesSave"); if (btn) btn.textContent = "Créer le code";
+  $("#fAcces").onsubmit = async ev => { ev.preventDefault(); if (btn) btn.disabled = true;
+    const wa = tel10(val("aWa")); if (!wa) { if (btn) btn.disabled = false; return err("Numéro WhatsApp ou SMS invalide : 10 chiffres, avec ou sans +225."); }
+    const code = codeAleatoire(), exp = Math.floor(Date.now() / 1000) + 24 * 3600;
+    try { const u = await FB.codeJeune(tel, E ? E.uid : "", code);
+      const espace = { uid:u, identifiant:tel, codeExpire:exp, cree:new Date().toISOString() };
+      await Store.putJeune({ ...j, espace, codeWhatsapp:wa });
+      const c = cotisDe(j); await FB.majEspace(u, { jeuneId:j.id, nom:full(j), mensuel:cotisMensuel(), debut:cotisDebut(), paye:c.paye, codeExpire:exp,
+        versements:c.V.map(o => ({ date:String(o.date).slice(0, 10), num:o.num || "", montant:+o.montant || 0 })), majLe:today() });
+      journal("Comptes", `Code de connexion « Ma situation » donné à ${full(j)} (valable 24 h).`, j.id);
+      closeLayer(); montrerCode(j, wa, code);
     } catch(x) { if (btn) btn.disabled = false; err(x && x.message ? x.message : errText(x)); } };
 }
+function montrerCode(j, tel, code){
+  const lu = code.slice(0, 4) + " " + code.slice(4), msg = `Jeunesse d'Assomlan : votre code pour voir votre situation de cotisation est ${lu}. Valable 24 h, une seule fois. Connectez-vous avec le numéro ${tel10(j.tel)} et ce code sur ${lienSituation()}`;
+  S.dernierCode = msg;
+  confirmBox("Code à transmettre", `<p style="margin:0 0 6px">Pour ${esc(full(j))}, à envoyer au ${esc(tel)} :</p>
+    <p class="mono" style="font-size:2rem;font-weight:700;letter-spacing:.08em;margin:0 0 10px">${esc(lu)}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn primary" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/225${esc(tel)}?text=${encodeURIComponent(msg)}">Envoyer par WhatsApp</a>
+    <a class="btn" style="text-decoration:none;color:inherit" href="sms:+225${esc(tel)}?body=${encodeURIComponent(msg)}">Envoyer par SMS</a><button type="button" class="btn" data-copier-code="1">Copier le message</button></div>
+    <p class="sub2" style="margin:10px 0 0">Vous pouvez aussi lire le code à voix haute. Notez-le maintenant : il ne sera plus affiché.</p>`, "C'est fait", () => {});
+  $("#cfNo").hidden = true; $("#cfYes").className = "btn primary";
+}
+document.addEventListener("click", async e => { const t = e.target.closest && e.target.closest("[data-copier-code]"); if (!t || !S.dernierCode) return;
+  try { await navigator.clipboard.writeText(S.dernierCode); toast("Message copié."); } catch(x) { toast("Copie impossible : recopiez le code."); } });
 /* Synchronisation : chaque administrateur connecté tient à jour les documents espace/{uid} des jeunes qui ont un accès. */
 S.cotisSent = {};
 let cotisT = null;
@@ -5658,7 +5679,7 @@ async function syncEspaces(){
   if (!S.loaded.jeunes || !(S.modLoaded && S.modLoaded.operations)) return;
   for (const j of all()) {
     if (!j.espace || !j.espace.uid) continue;
-    const c = cotisDe(j), d = { jeuneId:j.id, nom:full(j), mensuel:cotisMensuel(), debut:cotisDebut(), paye:c.paye,
+    const c = cotisDe(j), d = { jeuneId:j.id, nom:full(j), mensuel:cotisMensuel(), debut:cotisDebut(), paye:c.paye, codeExpire:j.espace.codeExpire || 0,
       versements:c.V.map(o => ({ date:String(o.date).slice(0, 10), num:o.num || "", montant:+o.montant || 0 })) };
     const k = JSON.stringify(d); if (S.cotisSent[j.espace.uid] === k) continue;
     try { await FB.majEspace(j.espace.uid, { ...d, majLe:today() }); S.cotisSent[j.espace.uid] = k; } catch(e) {}

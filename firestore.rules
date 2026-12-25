@@ -19,7 +19,7 @@ service cloud.firestore {
       allow update, delete: if membre();
     }
     match /espace/{uid} {
-      allow read: if request.auth != null && (request.auth.uid == uid || membre());
+      allow read: if membre() || (request.auth != null && request.auth.uid == uid && request.auth.token.auth_time < resource.data.codeExpire);
       allow write: if membre();
     }
     match /{col}/{doc} {
