@@ -45,7 +45,7 @@
 </style>
 <style>
 .mg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 0 18px;overflow:hidden;max-width:1000px}
-.mg > :not(.mg-mast):not(.mg-une){margin-left:22px;margin-right:22px}
+.mg > :not(.mg-mast):not(.mg-une):not(.mg-cov){margin-left:22px;margin-right:22px}
 .mg-mast{background:var(--nuit);color:#fff;padding:16px 22px 12px;border-bottom:4px solid var(--ocre);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .mg-mast b{font-family:Georgia,"Times New Roman",serif;font-size:2rem;letter-spacing:-.01em}
 .mg-mast span{font-size:.85rem;color:rgba(255,255,255,.8)}
@@ -105,8 +105,31 @@
 .mg-fig.aff img{aspect-ratio:3/4;object-fit:cover}.mg-fig.aff figcaption{display:none}
 .mg-galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .mg-ours{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;font-size:.8rem;color:var(--muted)}
+.mg-cov{position:relative;min-height:640px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--nuit);overflow:hidden}
+.mg-cov-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.mg-cov::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,20,30,.88) 0%,rgba(8,20,30,0) 24%,rgba(8,20,30,0) 42%,rgba(8,20,30,.94) 82%)}
+.mg-cov > *{position:relative;z-index:2}
+.mg-cov > .mg-cov-bg{position:absolute;z-index:0}
+.mg-cov > .mg-badge{position:absolute}
+.mg-cov-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 24px}
+.mg-logo b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,5vw,3.3rem);line-height:1;letter-spacing:-.01em}
+.mg-logo span{display:inline-block;margin-top:6px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#F2C58A;font-size:clamp(.85rem,1.6vw,1.15rem);border-bottom:2px solid var(--ocre);padding-bottom:4px}
+.mg-num{background:var(--ocre);padding:8px 12px;text-align:center;border-radius:4px;flex:none}
+.mg-num b{display:block;font-size:1.25rem}.mg-num span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.mg-badge{position:absolute;right:26px;top:44%;width:128px;height:128px;border-radius:50%;background:var(--ocre);box-shadow:0 0 0 4px rgba(255,255,255,.85) inset,0 10px 30px rgba(0,0,0,.35);display:grid;place-content:center;text-align:center;padding:12px;transform:rotate(-6deg)}
+.mg-badge b{font-family:Georgia,serif;font-size:2.4rem;line-height:1}.mg-badge span{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.2}
+.mg-cov-bot{padding:0 24px 18px;display:flex;flex-direction:column;gap:10px}
+.mg-pill{align-self:flex-start;background:var(--ocre);color:#fff;font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:3px}
+.mg-cov h3{color:#fff;font-size:clamp(1.9rem,4.4vw,3rem);max-width:20ch;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.mg-cov-bot > p{margin:0;font-size:1.08rem;max-width:56ch;color:rgba(255,255,255,.92)}
+.mg-cov-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:8px}
+.mg-cov-lines div{border-top:2px solid var(--ocre);padding-top:6px}
+.mg-cov-lines span{display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F2C58A}
+.mg-cov-lines b{font-size:.95rem}
+.mg-cov-dev{font-size:.78rem;color:rgba(255,255,255,.7)!important;margin-top:4px!important}
+@media (max-width:760px){.mg-cov{min-height:0;aspect-ratio:auto}.mg-cov-top{padding:14px 16px}.mg-cov-bot{padding:150px 16px 14px}.mg-badge{width:92px;height:92px;right:14px;top:120px}.mg-badge b{font-size:1.7rem}.mg-badge span{font-size:.58rem}.mg-cov-lines{grid-template-columns:1fr;gap:8px}}
 .mg-manque summary{cursor:pointer}.mg-manque ul{margin:8px 0;padding-left:20px}
-@media (max-width:760px){.mg-une{grid-template-columns:1fr}.mg-une h3{font-size:1.6rem}.mg-mast b{font-size:1.5rem}.mg > :not(.mg-mast):not(.mg-une){margin-left:14px;margin-right:14px}.mg-fiche{float:none;width:auto;margin:0 0 10px}.mg-rdv{grid-template-columns:54px minmax(0,1fr)}.mg-rdv .mg-fig.aff{grid-column:2;max-width:160px}.mg-som a span{min-width:0}.mg-fig.une img{min-height:220px}}
+@media (max-width:760px){.mg-une{grid-template-columns:1fr}.mg-une h3{font-size:1.6rem}.mg-mast b{font-size:1.5rem}.mg > :not(.mg-mast):not(.mg-une):not(.mg-cov){margin-left:14px;margin-right:14px}.mg-fiche{float:none;width:auto;margin:0 0 10px}.mg-rdv{grid-template-columns:54px minmax(0,1fr)}.mg-rdv .mg-fig.aff{grid-column:2;max-width:160px}.mg-som a span{min-width:0}.mg-fig.une img{min-height:220px}}
 </style>
 </head><body>
 <title>Jeunesse d'Assomlan</title>
@@ -3319,10 +3342,26 @@ function diapoCharger(){
   const n = DIAPO.length; [diapoIdx, (diapoIdx + 1) % n].forEach(i => document.querySelectorAll(`#diapo .sl:nth-of-type(${i + 1}) img[data-src]`).forEach(im => { if (!im.getAttribute("src")) im.src = im.dataset.src; }));
   const th = $("#diapoThumbs"); if (th) th.innerHTML = diapoThumbs();
 }
+/* Chiffres de l'arbre de Noel transmis par Valdez le 25/12/2026 : ecrits une fois dans l'activite. */
+const NOEL_CR = "La majorité des enfants d'Assomlan étaient présents. Étaient à l'honneur les 83 élèves des classes de maternelle et les 36 meilleurs élèves des 12 classes de l'école primaire, à raison de 3 élèves par classe. 90 cadeaux ont été remis, 45 pour les garçons et 45 pour les filles, ainsi que 36 kits scolaires pour les 36 meilleurs élèves. Organisé par l'Union des Jeunes d'Assomlan.";
+async function repriseNoelChiffres(){
+  let cfg = S.config;
+  if (S.mode === "db") { const r = await S.db.doc("config/programme").get(); cfg = { ...S.config, ...(r && r.exists ? r.data() : {}) }; }
+  if (cfg.reprise2026c) return;
+  let a = S.mod.activites.get("ACT-REPRISE-02");
+  if (!a && S.mode === "db") { const r = await S.db.doc("activites/ACT-REPRISE-02").get(); a = r && r.exists ? r.data() : null; }
+  if (a) { const cr = a.compteRendu || "", ancien = !cr || /^Organisé par l'Union des Jeunes d'Assomlan pour tous les enfants/.test(cr);
+    await Store.putDoc("activites", { ...a, compteRendu:ancien ? NOEL_CR : cr + "\n" + NOEL_CR, quantite:a.quantite || 119, unite:a.unite || "enfants à l'honneur",
+      chiffresCles:[[119, "enfants à l'honneur (83 en maternelle, 36 au primaire)"], [90, "cadeaux (45 garçons, 45 filles)"], [36, "kits scolaires"]], modifie:new Date().toISOString() }, true); }
+  await Store.putConfig({ ...cfg, reprise2026c:true }); S.config = { ...S.config, reprise2026c:true };
+  if (S.mode === "local") await Local.save();
+  journal("Activité", "Arbre de Noël du 19/12/2026 complété : 119 enfants à l'honneur (83 en maternelle, 36 au primaire), 90 cadeaux, 36 kits scolaires.");
+  render();
+}
 
 /* ---------- magazine mensuel, mis en page comme un journal : une, sommaire, grand reportage, actualites, breves, chiffres, agenda, le mois en images, ours.
    Tout vient des donnees enregistrees : aucun texte invente. Une rubrique sans matiere est masquee. Ni finances ni donnees personnelles. ---------- */
-const MAG_DEBUT = "2026-12";
+const MAG_DEBUT = "2026-12", MAG_TITRE = "Assomlan Diblimon Israel News", MAG_T1 = "Assomlan Diblimon", MAG_T2 = "Israel News";
 const MOIS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const moisLib = m => { const [a, n] = m.split("-").map(Number); return `${MOIS_FR[n - 1]} ${a}`; };
 const moisPlus = (m, k) => { const [a, n] = m.split("-").map(Number), d = new Date(a, n - 1 + k, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
@@ -3352,12 +3391,19 @@ function donneesMag(m){
   const couv = une ? (phDe(une).find(p => p.accueil) || phDe(une)[0] || afficheDe(une.id)) : avenir.map(a => afficheDe(a.id)).find(Boolean) || null;
   const parMod = new Map(); faites.forEach(a => { const k = piloteActivite(a) || ""; if (k) parMod.set(k, (parMod.get(k) || 0) + 1); }); realisees.forEach(a => { const k = piloteAction(a) || ""; if (k) parMod.set(k, (parMod.get(k) || 0) + 1); });
   const part = faites.reduce((s, a) => s + nbPart(a), 0), fem = faites.reduce((s, a) => s + (+a.femmes || 0), 0), nbPh = faites.reduce((s, a) => s + phDe(a).length, 0);
-  const chiffres = [[faites.length, faites.length > 1 ? "activités menées" : "activité menée"], [part, "participations"], [fem, "dont filles et femmes"], [realisees.length, realisees.length > 1 ? "actions du programme réalisées" : "action du programme réalisée"], [parMod.size, parMod.size > 1 ? "commissions et postes mobilisés" : "commission mobilisée"], [nbPh, "photos"], [avenir.length, avenir.length > 1 ? "rendez-vous à venir" : "rendez-vous à venir"]].filter(([n]) => n > 0);
+  const cles = faites.flatMap(a => (a.chiffresCles || []).filter(c => +c[0] > 0));
+  const chiffres = [[faites.length, faites.length > 1 ? "activités menées" : "activité menée"], ...cles, [part, "participations"], [fem, "dont filles et femmes"], [realisees.length, realisees.length > 1 ? "actions du programme réalisées" : "action du programme réalisée"], [parMod.size, parMod.size > 1 ? "commissions et postes mobilisés" : "commission mobilisée"], [nbPh, "photos"], [avenir.length, avenir.length > 1 ? "rendez-vous à venir" : "rendez-vous à venir"]].filter(([n]) => n > 0);
   const manque = [];
   faites.forEach(a => { const n = a.titre || a.type; if (!a.compteRendu) manque.push(`le compte rendu de « ${n} »`); if (!nbPart(a)) manque.push(`le nombre de participants de « ${n} »`); if (!phDe(a).length) manque.push(`des photos de « ${n} »`); });
   avenir.forEach(a => { const n = a.titre || a.type; if (!afficheDe(a.id)) manque.push(`l'affiche de « ${n} »`); if (!a.lieu || a.lieu === "Assomlan") manque.push(`le lieu précis de « ${n} »`); });
   const sommaire = [une && ["reportage", "Grand reportage", une.titre || une.type], chiffres.length && ["chiffres", "Le mois en chiffres", ""], articles.length && ["actus", "Actualités des commissions", articles.map(a => a.titre || a.type).join(" · ")], (breves.length || realisees.length) && ["breves", "En bref", ""], avenir.length && ["agenda", "Agenda", avenir.map(a => a.titre || a.type).join(" · ")], galerie.length && ["images", "Le mois en images", ""]].filter(Boolean);
-  return { d1, d2, faites, avenir, realisees, une, articles, breves, repPh, artPh, galerie, couv, parMod:[...parMod].sort((x, y) => y[1] - x[1]), chiffres, manque, sommaire, phDe };
+  const court = l => String(l).replace(/\s*\(.*$/, "");
+  const ucl = une ? (une.chiffresCles || []).filter(c => +c[0] > 0) : [];
+  const badge = ucl[0] ? { n:ucl[0][0], l:court(ucl[0][1]) } : null;
+  const couvTitre = une ? une.titre || une.type : avenir.length ? "Ce mois-ci, l'agenda de la jeunesse" : "Le mois de la jeunesse";
+  const couvAcc = une ? (ucl.length ? `${ucl.map(c => `${fmtN(c[0])} ${court(c[1])}`).join(", ").replace(/, ([^,]*)$/, " et $1")} : retour sur la journée du ${new Date(dayOf(une.date) + "T00:00:00").toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" })}.` : phrase1(une.compteRendu) || chapo(une)) : avenir.length ? `${plural(avenir.length, "rendez-vous")} à noter : ${avenir.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(", ")}.` : "";
+  const couvLignes = [...articles.map(a => [rubrique(piloteActivite(a)), a.titre || a.type]), ...avenir.slice(0, 2).map(a => ["Agenda", `${a.titre || a.type}, ${dateCourte(a)}`]), ...(galerie.length ? [["En images", `${plural(galerie.length, "photo")} du mois`]] : [])].slice(0, 3);
+  return { couvTitre, couvAcc, couvLignes, badge, d1, d2, faites, avenir, realisees, une, articles, breves, repPh, artPh, galerie, couv, parMod:[...parMod].sort((x, y) => y[1] - x[1]), chiffres, manque, sommaire, phDe };
 }
 function vMagazine(){
   ecouterPhotos();
@@ -3365,21 +3411,20 @@ function vMagazine(){
   const m = liste.includes(S.filters.mgm) ? S.filters.mgm : dernier, x = donneesMag(m), v = S.config.village || "Assomlan", U = x.une;
   const fig = (p, a, cls) => p ? `<figure class="${cls || "mg-fig"}"><button data-phid="${esc(p.id)}" data-phact="${esc(p.act)}" aria-label="Agrandir"><img src="${p.fixe ? p.src : p.mini}" alt="${esc(legendePh(p, a))}" loading="lazy"></button>${legendePh(p, a) ? `<figcaption>${esc(legendePh(p, a))}</figcaption>` : ""}</figure>` : "";
   const sec = (id, t) => `<header class="mg-rub" id="mg-${id}"><span>${esc(t)}</span></header>`;
-  const titreCouv = U ? U.titre || U.type : x.avenir.length ? "Ce mois-ci, l'agenda de la jeunesse" : "Le mois de la jeunesse";
-  const accroche = U ? phrase1(U.compteRendu) || chapo(U) : x.avenir.length ? `${plural(x.avenir.length, "rendez-vous")} à noter : ${x.avenir.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(", ")}.` : "";
-  const aLire = [...x.articles.map(a => [rubrique(piloteActivite(a)), a.titre || a.type]), ...x.avenir.slice(0, 2).map(a => ["Agenda", `${a.titre || a.type}, ${dateCourte(a)}`]), ...(x.galerie.length ? [["En images", `${plural(x.galerie.length, "photo")} du mois`]] : [])].slice(0, 4);
   return `<section class="view mag">
   <div class="view-head"><div><h2>Magazine</h2><p>Un numéro par mois, mis en page comme un journal à partir de ce qui est enregistré sur le site. Une rubrique sans contenu n'apparaît pas. Ni finances ni données personnelles.</p></div>
     <div class="actions"><select id="mgm" class="field" style="width:auto" aria-label="Numéro">${liste.map(k => `<option value="${k}" ${k === m ? "selected" : ""}>N° ${numeroMag(k)} — ${moisLib(k)}</option>`).join("")}</select><button class="btn primary" id="magPdf">${ICON.dl || ""} Télécharger en PDF</button></div></div>
   ${CAN() && x.manque.length ? `<details class="panel mg-manque"><summary><b>Pour enrichir ce numéro</b> : ${plural(x.manque.length, "information")} à compléter (visible des administrateurs seulement)</summary><ul>${x.manque.map(s => `<li>Ajouter ${esc(s)}</li>`).join("")}</ul><p class="sub2" style="margin:0">Complétez-les dans Événements ou Activités ; le magazine se met à jour tout seul.</p></details>` : ""}
   <article class="mg">
-  <div class="mg-mast"><b>Assomlan Jeunesse</b><span>Le magazine de la jeunesse ${esc(de(v) + v)} · N° ${numeroMag(m)} · ${esc(maj1(moisLib(m)))}</span></div>
-  <div class="mg-une${x.couv ? "" : " sans"}">${x.couv ? `<div class="mg-une-img">${fig(x.couv, U, "mg-fig une")}</div>` : ""}
-    <div class="mg-une-txt"><span class="mg-kicker">À la une${U ? ` · ${esc(rubrique(piloteActivite(U)))}` : ""}</span><h3>${esc(titreCouv)}</h3>${accroche ? `<p class="mg-acc">${esc(accroche)}</p>` : ""}
-      ${aLire.length ? `<div class="mg-alire"><b>Dans ce numéro</b>${aLire.map(([r, t]) => `<p><span>${esc(r)}</span> ${esc(t)}</p>`).join("")}</div>` : ""}</div></div>
+  <div class="mg-cov${x.couv ? "" : " sans"}">${x.couv ? `<img class="mg-cov-bg" src="${x.couv.fixe ? x.couv.src : x.couv.mini}" alt="${esc(legendePh(x.couv, U) || x.couvTitre)}">` : ""}
+    <div class="mg-cov-top"><div class="mg-logo"><b>${MAG_T1}</b><span>${MAG_T2}</span></div><div class="mg-num"><b>N° ${numeroMag(m)}</b><span>${esc(maj1(moisLib(m)))}</span></div></div>
+    ${x.badge ? `<div class="mg-badge"><b>${fmtN(x.badge.n)}</b><span>${esc(x.badge.l)}</span></div>` : ""}
+    <div class="mg-cov-bot"><span class="mg-pill">À la une${U ? ` · ${esc(rubrique(piloteActivite(U)))}` : ""}</span><h3>${esc(x.couvTitre)}</h3>${x.couvAcc ? `<p>${esc(x.couvAcc)}</p>` : ""}
+      ${x.couvLignes.length ? `<div class="mg-cov-lines">${x.couvLignes.map(([r, t]) => `<div><span>${esc(r)}</span><b>${esc(t)}</b></div>`).join("")}</div>` : ""}
+      <p class="mg-cov-dev">Le magazine de la jeunesse ${esc(de(v) + v)} · Travail — Honneur — Unité</p></div></div>
   ${x.sommaire.length > 1 ? `<nav class="mg-som" aria-label="Sommaire"><b>Sommaire</b>${x.sommaire.map(([id, t, d]) => `<a href="#mg-${id}" data-mgjump="${id}"><span>${esc(t)}</span>${d ? `<small>${esc(d)}</small>` : ""}</a>`).join("")}</nav>` : ""}
   ${U ? `${sec("reportage", "Grand reportage")}<div class="mg-art grand"><span class="mg-kicker">${esc(rubrique(piloteActivite(U)))}</span><h3>${esc(U.titre || U.type)}</h3><p class="mg-chapo">${esc(chapo(U))}</p>
-    <aside class="mg-fiche"><b>L'essentiel</b><dl><dt>Date</dt><dd>${esc(maj1(dateLongue(U)))}</dd>${U.lieu ? `<dt>Lieu</dt><dd>${esc(U.lieu)}</dd>` : ""}${piloteActivite(U) ? `<dt>Pilote</dt><dd>${esc(modLabel(piloteActivite(U)))}</dd>` : ""}${nbPart(U) ? `<dt>Participants</dt><dd>${fmtN(nbPart(U))}${+U.femmes ? `, dont ${fmtN(+U.femmes)} filles et femmes` : ""}</dd>` : ""}${x.phDe(U).length ? `<dt>Photos</dt><dd>${x.phDe(U).length}</dd>` : ""}</dl></aside>
+    <aside class="mg-fiche"><b>L'essentiel</b><dl><dt>Date</dt><dd>${esc(maj1(dateLongue(U)))}</dd>${U.lieu ? `<dt>Lieu</dt><dd>${esc(U.lieu)}</dd>` : ""}${piloteActivite(U) ? `<dt>Pilote</dt><dd>${esc(modLabel(piloteActivite(U)))}</dd>` : ""}${nbPart(U) ? `<dt>Participants</dt><dd>${fmtN(nbPart(U))}${+U.femmes ? `, dont ${fmtN(+U.femmes)} filles et femmes` : ""}</dd>` : ""}${(U.chiffresCles || []).map(c => `<dt>Bilan</dt><dd>${fmtN(c[0])} ${esc(c[1])}</dd>`).join("")}${x.phDe(U).length ? `<dt>Photos</dt><dd>${x.phDe(U).length}</dd>` : ""}</dl></aside>
     ${U.compteRendu ? `<p class="mg-corps">${esc(U.compteRendu)}</p>` : ""}${U.decisions ? `<p class="mg-corps"><b>Décisions et suites : </b>${esc(U.decisions)}</p>` : ""}
     ${x.repPh.length ? `<div class="mg-photos n${Math.min(x.repPh.length, 5)}">${x.repPh.map(p => fig(p, U)).join("")}</div>` : ""}</div>` : ""}
   ${x.chiffres.length ? `${sec("chiffres", "Le mois en chiffres")}<div class="mg-chiffres">${x.chiffres.map(([n, l]) => `<div><b>${fmtN(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : ""}
@@ -3390,7 +3435,7 @@ function vMagazine(){
   ${x.avenir.length ? `${sec("agenda", "Agenda")}<div class="mg-agenda">${x.avenir.map(a => { const d = new Date(dayOf(a.date) + "T00:00:00"), af = afficheDe(a.id); return `<div class="mg-rdv"><div class="mg-jour"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString("fr-FR", { month:"short" }))}</span></div><div class="mg-rdv-t"><span class="mg-kicker">${esc(rubrique(piloteActivite(a)))}</span><h4>${esc(a.titre || a.type)}</h4><p>${esc([maj1(d.toLocaleDateString("fr-FR", { weekday:"long" })) + (a.heure ? ` à ${a.heure.replace(":", "h")}` : ""), a.lieu].filter(Boolean).join(" · "))}</p>${a.compteRendu ? `<p class="sub2">${esc(phrase1(a.compteRendu))}</p>` : ""}</div>${af ? fig(af, a, "mg-fig aff") : ""}</div>`; }).join("")}</div>` : ""}
   ${x.galerie.length ? `${sec("images", "Le mois en images")}<div class="mg-galerie">${x.galerie.map(({ p, a }) => fig(p, a)).join("")}</div>` : ""}
   ${!x.faites.length && !x.avenir.length ? `<div class="empty-state"><span>Aucune activité ni aucun événement enregistrés pour ce mois. Le numéro se remplira dès que les activités seront saisies.</span></div>` : ""}
-  <footer class="mg-ours"><b>Assomlan Jeunesse</b> · Le magazine de la jeunesse ${esc(de(v) + v)}, N° ${numeroMag(m)}, ${esc(moisLib(m))}. Édité par la Jeunesse ${esc(de(v) + v)} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.</footer>
+  <footer class="mg-ours"><b>${MAG_TITRE}</b> · Le magazine de la jeunesse ${esc(de(v) + v)}, N° ${numeroMag(m)}, ${esc(moisLib(m))}. Édité par la Jeunesse ${esc(de(v) + v)} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.</footer>
   </article></section>`;
 }
 function imageEnData(url, max){
@@ -3412,26 +3457,32 @@ async function genererMagazine(m){
     const kick = t => { F("helvetica", "bold", 7.8, OCRE); doc.text(String(t).toUpperCase(), MG, y); y += 5; };
     const img = async (p, X, Y, w, h, fond) => { const r = await imageEnData(p.fixe ? p.src : PH.hd.get(p.id) || p.mini, 1100); if (!r) return 0; const k = Math.min(w / r.w, h / r.h), iw = r.w * k, ih = r.h * k; if (fond) { doc.setFillColor(...fond); doc.rect(X, Y, w, h, "F"); doc.addImage(r.data, "JPEG", X + (w - iw) / 2, Y + (h - ih) / 2, iw, ih); return h; } doc.addImage(r.data, "JPEG", X + (w - iw) / 2, Y, iw, ih); return ih; };
     const grille = async (L, cols, hCase) => { const gw = (CW - (cols - 1) * 4) / cols; for (let i = 0; i < L.length; i += cols) { place(hCase + 9); let hm = 0; for (let j = 0; j < cols && i + j < L.length; j++) { const { p, a } = L[i + j], X = MG + j * (gw + 4); prog(`Mise en page des photos…`); const h = await img(p, X, y, gw, hCase, PALE); hm = Math.max(hm, h); const lg = legendePh(p, a); if (lg) { F("helvetica", "italic", 7, MUTED); doc.text(doc.splitTextToSize(lg, gw).slice(0, 2), X, y + h + 3.4); } } y += hm + 10; } };
-    /* LA UNE */
-    doc.setFillColor(...NAVY); doc.rect(0, 0, W, 34, "F"); doc.setFillColor(...OCRE); doc.rect(0, 34, W, 1.4, "F");
-    F("times", "bold", 34, [255, 255, 255]); doc.text("Assomlan Jeunesse", MG, 21);
-    F("helvetica", "normal", 8.5, [220, 230, 235]); doc.text(`Le magazine de la jeunesse ${de(v)}${v}`, MG, 28.5);
-    F("helvetica", "bold", 10, [242, 197, 138]); doc.text(`N° ${numeroMag(m)}`, W - MG, 17, { align:"right" }); F("helvetica", "normal", 10, [255, 255, 255]); doc.text(titreMois, W - MG, 23, { align:"right" });
-    y = 42;
-    if (x.couv) { prog("Mise en page de la une…"); await img(x.couv, MG, y, CW, 128, [14, 30, 42]); y += 136; }
-    kick(`À la une${U ? " · " + rubrique(piloteActivite(U)) : ""}`);
-    bloc(U ? U.titre || U.type : x.avenir.length ? "Ce mois-ci, l'agenda de la jeunesse" : "Le mois de la jeunesse", { fam:"times", st:"bold", s:26, c:NAVY, lh:1.1, after:2 });
-    const acc = U ? phrase1(U.compteRendu) || chapo(U) : x.avenir.length ? `${plural(x.avenir.length, "rendez-vous")} à noter ce mois-ci.` : "";
-    if (acc) bloc(acc, { s:11.5, c:INK, after:4 });
-    const aLire = [...x.articles.map(a => [rubrique(piloteActivite(a)), a.titre || a.type]), ...x.avenir.slice(0, 2).map(a => ["Agenda", `${a.titre || a.type}, ${dateCourte(a)}`]), ...(x.galerie.length ? [["En images", `${plural(x.galerie.length, "photo")} du mois`]] : [])].slice(0, 4);
-    if (aLire.length) { const yb = Math.max(y + 2, H - 14 - aLire.length * 7 - 10); doc.setFillColor(...PALE); doc.rect(MG, yb, CW, aLire.length * 7 + 9, "F"); F("helvetica", "bold", 8, NAVY); doc.text("DANS CE NUMÉRO", MG + 4, yb + 6);
-      aLire.forEach(([r, t], i) => { F("helvetica", "bold", 8.5, OCRE); doc.text(r.toUpperCase(), MG + 4, yb + 13 + i * 7); F("helvetica", "normal", 9.5, INK); doc.text(doc.splitTextToSize(t, CW - 60)[0], MG + 52, yb + 13 + i * 7); }); }
+    /* LA UNE : photo pleine page, degrades, titre du magazine, badge chiffre, titre et accroche, appels de une */
+    const nuit = [8, 20, 30];
+    if (x.couv) { prog("Mise en page de la couverture…"); const r = await imageCouv(x.couv.fixe ? x.couv.src : PH.hd.get(x.couv.id) || x.couv.mini, W / H); if (r) doc.addImage(r, "JPEG", 0, 0, W, H); else { doc.setFillColor(...NAVY); doc.rect(0, 0, W, H, "F"); } }
+    else { doc.setFillColor(...NAVY); doc.rect(0, 0, W, H, "F"); }
+    
+    F("times", "bold", 40, [255, 255, 255]); doc.text(MAG_T1, MG, 25);
+    F("helvetica", "bold", 15, [242, 197, 138]); doc.text(MAG_T2.toUpperCase(), MG + .6, 35, { charSpace:3.2 });
+    doc.setFillColor(...OCRE); doc.rect(MG, 39, 62, 1.2, "F");
+    doc.setFillColor(...OCRE); doc.rect(W - MG - 34, 13, 34, 22, "F"); F("helvetica", "bold", 15, [255, 255, 255]); doc.text(`N° ${numeroMag(m)}`, W - MG - 17, 23, { align:"center" }); F("helvetica", "bold", 8, [255, 255, 255]); doc.text(titreMois.toUpperCase(), W - MG - 17, 30, { align:"center" });
+    if (x.badge) { const cx = W - MG - 22, cy = 150; doc.setFillColor(...OCRE); doc.circle(cx, cy, 22, "F"); doc.setDrawColor(255, 255, 255); doc.setLineWidth(.8); doc.circle(cx, cy, 19.5, "S");
+      F("times", "bold", 26, [255, 255, 255]); doc.text(fmtN(x.badge.n), cx, cy + 2, { align:"center" }); F("helvetica", "bold", 7, [255, 255, 255]); doc.text(doc.splitTextToSize(x.badge.l.toUpperCase(), 30).slice(0, 2), cx, cy + 8, { align:"center" }); }
+    const L3 = x.couvLignes, lignesY = H - 40;
+    F("times", "bold", 31, [255, 255, 255]); const tL = doc.splitTextToSize(x.couvTitre, CW - 6), tH = tL.length * 31 * .42 * 1.05;
+    F("helvetica", "normal", 11.5, [255, 255, 255]); const aL = x.couvAcc ? doc.splitTextToSize(x.couvAcc, CW - 6) : [], aH = aL.length * 11.5 * .42 * 1.3;
+    let yy = (L3.length ? lignesY - 8 : H - 22) - aH - tH - 12;
+    const kt = `À LA UNE${U ? " · " + rubrique(piloteActivite(U)).toUpperCase() : ""}`; F("helvetica", "bold", 8.5, [255, 255, 255]); const kw = doc.getTextWidth(kt) + 8; doc.setFillColor(...OCRE); doc.rect(MG, yy - 5, kw, 7.5, "F"); doc.text(kt, MG + 4, yy); yy += 6 + 31 * .3;
+    F("times", "bold", 31, [255, 255, 255]); tL.forEach(l => { doc.text(l, MG, yy); yy += 31 * .42 * 1.05; }); yy += 2;
+    F("helvetica", "normal", 11.5, [236, 242, 244]); aL.forEach(l => { doc.text(l, MG, yy); yy += 11.5 * .42 * 1.3; });
+    if (L3.length) { const bw = (CW - (L3.length - 1) * 5) / L3.length; L3.forEach(([r2, t], i) => { const X = MG + i * (bw + 5); doc.setFillColor(...OCRE); doc.rect(X, lignesY, bw, .9, "F"); F("helvetica", "bold", 7.5, [242, 197, 138]); doc.text(r2.toUpperCase(), X, lignesY + 6); F("helvetica", "bold", 10, [255, 255, 255]); doc.text(doc.splitTextToSize(t, bw).slice(0, 2), X, lignesY + 11.5); }); }
+    F("helvetica", "normal", 7.5, [200, 212, 220]); doc.text(`Le magazine de la jeunesse ${de(v)}${v} · Travail — Honneur — Unité`, MG, H - 9);
     /* PAGE 2 : sommaire, puis les rubriques */
     doc.addPage(); y = 20; const somY = y, somH = x.sommaire.length * 8 + 14; y += somH + 4;
     if (U) {
       rub("reportage", "Grand reportage"); kick(rubrique(piloteActivite(U)));
       bloc(U.titre || U.type, { fam:"times", st:"bold", s:22, c:NAVY, lh:1.1, after:2 }); bloc(chapo(U), { st:"bold", s:10.5, c:MUTED, after:4 });
-      const fiche = [["Date", maj1(dateLongue(U))], U.lieu && ["Lieu", U.lieu], piloteActivite(U) && ["Pilote", modLabel(piloteActivite(U))], nbPart(U) && ["Participants", fmtN(nbPart(U)) + (+U.femmes ? `, dont ${fmtN(+U.femmes)} filles et femmes` : "")], x.phDe(U).length && ["Photos", String(x.phDe(U).length)]].filter(Boolean);
+      const fiche = [["Date", maj1(dateLongue(U))], U.lieu && ["Lieu", U.lieu], piloteActivite(U) && ["Pilote", modLabel(piloteActivite(U))], nbPart(U) && ["Participants", fmtN(nbPart(U)) + (+U.femmes ? `, dont ${fmtN(+U.femmes)} filles et femmes` : "")], ...(U.chiffresCles || []).map(c => ["Bilan", `${fmtN(c[0])} ${c[1]}`]), x.phDe(U).length && ["Photos", String(x.phDe(U).length)]].filter(Boolean);
       place(fiche.length * 6 + 12); doc.setFillColor(...PALE); doc.rect(MG, y - 2, CW, fiche.length * 6 + 9, "F"); doc.setFillColor(...OCRE); doc.rect(MG, y - 2, 1.4, fiche.length * 6 + 9, "F");
       F("helvetica", "bold", 8, NAVY); doc.text("L'ESSENTIEL", MG + 5, y + 3.5); fiche.forEach(([k, t], i) => { F("helvetica", "bold", 8.8, MUTED); doc.text(k, MG + 5, y + 9.5 + i * 6); F("helvetica", "normal", 8.8, INK); doc.text(doc.splitTextToSize(t, CW - 40)[0], MG + 34, y + 9.5 + i * 6); }); y += fiche.length * 6 + 12;
       if (U.compteRendu) bloc(U.compteRendu, { s:10.5, after:3 }); if (U.decisions) bloc("Décisions et suites : " + U.decisions, { s:10.5, after:3 });
@@ -3457,18 +3508,26 @@ async function genererMagazine(m){
         y = Math.max(y, y0 + bh) + 4; } }
     if (x.galerie.length) { rub("images", "Le mois en images", 70); await grille(x.galerie, 3, 48); }
     place(18); y += 4; doc.setDrawColor(...NAVY); doc.setLineWidth(.3); doc.line(MG, y, W - MG, y); y += 5;
-    bloc(`Assomlan Jeunesse — le magazine de la jeunesse ${de(v)}${v}, N° ${numeroMag(m)}, ${moisLib(m)}. Édité par la Jeunesse ${de(v)}${v} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.`, { s:7.8, c:MUTED });
+    bloc(`Assomlan Diblimon Israel News — le magazine de la jeunesse ${de(v)}${v}, N° ${numeroMag(m)}, ${moisLib(m)}. Édité par la Jeunesse ${de(v)}${v} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.`, { s:7.8, c:MUTED });
     /* sommaire avec numeros de page, et pieds de page */
     doc.setPage(2); doc.setFillColor(...PALE); doc.rect(MG, somY - 2, CW, somH, "F"); F("times", "bold", 16, NAVY); doc.text("Sommaire", MG + 5, somY + 6);
     x.sommaire.forEach(([id, t, d], i) => { const yy = somY + 14 + i * 8; F("helvetica", "bold", 10, NAVY); doc.text(t, MG + 5, yy); if (d) { F("helvetica", "normal", 8, MUTED); doc.text(doc.splitTextToSize(d, CW - 80)[0], MG + 62, yy); } F("times", "bold", 12, OCRE); doc.text(String(pages[id] || ""), W - MG - 5, yy, { align:"right" }); });
-    for (let i = 2; i <= doc.getNumberOfPages(); i++) { doc.setPage(i); F("helvetica", "normal", 7.5, MUTED); doc.text(`Assomlan Jeunesse · N° ${numeroMag(m)} · ${titreMois}`, MG, H - 8); doc.text(String(i), W - MG, H - 8, { align:"right" }); }
+    for (let i = 2; i <= doc.getNumberOfPages(); i++) { doc.setPage(i); F("helvetica", "normal", 7.5, MUTED); doc.text(`Assomlan Diblimon Israel News · N° ${numeroMag(m)} · ${titreMois}`, MG, H - 8); doc.text(String(i), W - MG, H - 8, { align:"right" }); }
     prog("Enregistrement du fichier…");
-    const ok = await saveFile(`Assomlan-Jeunesse-N${numeroMag(m)}-${m}.pdf`, doc.output("arraybuffer"), "application/pdf");
+    const ok = await saveFile(`Assomlan-Diblimon-Israel-News-N${numeroMag(m)}-${m}.pdf`, doc.output("arraybuffer"), "application/pdf");
     closeLayer(); if (ok) { toast("Magazine prêt à partager."); journal("Export", `Magazine N° ${numeroMag(m)} (${moisLib(m)}) édité en PDF.`); }
   } catch(e) { closeLayer(); toast(errText(e)); }
 }
 document.addEventListener("change", e => { if (e.target && e.target.id === "mgm") { S.filters.mgm = e.target.value; render(); } });
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("#magPdf,[data-mgjump]"); if (!t) return; if (t.id === "magPdf") { genererMagazine($("#mgm") ? $("#mgm").value : today().slice(0, 7)); return; } e.preventDefault(); const el = document.getElementById("mg-" + t.dataset.mgjump); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); });
+function imageCouv(url, ratio){ /* recadre au centre (un peu vers le haut) au format de la page */
+  return new Promise(ok => { const im = new Image(); im.onload = () => { const iw = im.naturalWidth, ih = im.naturalHeight; let sw = iw, sh = iw / ratio; if (sh > ih) { sh = ih; sw = ih * ratio; }
+    const sx = (iw - sw) / 2, sy = Math.max(0, (ih - sh) * .35), k = Math.min(1, 1500 / sh), c = document.createElement("canvas"); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+    const g = c.getContext("2d"); g.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    const dg = (a, b, stops) => { const lg = g.createLinearGradient(0, a * c.height, 0, b * c.height); stops.forEach(([o, al]) => lg.addColorStop(o, `rgba(8,20,30,${al})`)); g.fillStyle = lg; g.fillRect(0, a * c.height, c.width, (b - a) * c.height); };
+    dg(0, .22, [[0, .9], [.6, .45], [1, 0]]); dg(.42, 1, [[0, 0], [.35, .55], [.7, .9], [1, .96]]);
+    try { ok(c.toDataURL("image/jpeg", .86)); } catch(e) { ok(null); } }; im.onerror = () => ok(null); im.src = url; });
+}
 
 const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","soutien","historique","parametres","administration"];
 function route(){ const h = location.hash.replace("#", ""); if (h === "modules" && S.view !== "modules") S.filters.mod = ""; S.view = VIEWS.includes(h) ? h : "tableau"; render(); window.scrollTo(0, 0); }
@@ -3499,6 +3558,7 @@ function render(){
   if (S.session && CAN() && S.canWrite && !S.veille && (S.mode !== "db" || (S.modLoaded && S.modLoaded.actions && S.modLoaded.bureau))) { S.veille = true; nettoyageVeille().catch(() => { S.veille = false; }); }
   if (S.session && CAN() && S.canWrite && !S.reprise && S.loaded.jeunes && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.reprise = true; repriseInitiale().catch(() => { S.reprise = false; }); }
   if (S.session && CAN() && S.canWrite && S.config.reprise2026 && !S.config.reprise2026b && !S.repriseB && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.repriseB = true; repriseAffiches().catch(() => { S.repriseB = false; }); }
+  if (S.session && CAN() && S.canWrite && S.config.reprise2026b && !S.config.reprise2026c && !S.repriseC && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.repriseC = true; repriseNoelChiffres().catch(() => { S.repriseC = false; }); }
   if (!S.session) { $("#appTitle").textContent = `Jeunesse ${de(v)}${v}`; renderAuth(); return; }
   document.body.classList.remove("locked"); S.authShown = null;
   if (!allowed(S.view)) S.view = "tableau";
