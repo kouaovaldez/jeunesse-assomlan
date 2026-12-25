@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -70,6 +70,10 @@ tr.rowlink[data-bfa]:hover td{background:rgba(13,92,99,.05)}
 .sidebar .brand .logo-img{width:44px;height:44px}
 @media (max-width:900px){.sidebar .brand .logo-img{width:34px;height:34px}}
 .sf-logo{width:56px;height:56px;margin-bottom:8px}
+:where(p, li, dd, figcaption, .muted-p){text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+:where(td, th, button, a, label, .chip, .kpi, .kpis, .empty, .empty-state, .loading, .toast, .mid, .side, .sf-bot, .ev-date, .mg-jour, .mg-num, .mg-badge, .mg-dos, .mg-cov, .diapo-msg, .pic-nom, .stage, .mgk-cov, nav, footer.sf-bot) :where(p, li, dd, figcaption, .muted-p),
+[style*="text-align:center"] :where(p, li, dd, figcaption), [style*="text-align: center"] :where(p, li, dd, figcaption){text-align:inherit}
+.ca-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.ca-prev img{width:100%;border-radius:12px;box-shadow:0 4px 14px rgba(15,43,69,.25)}
 </style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
@@ -4801,7 +4805,7 @@ function vRecensement(){
     && (!F.rsit || j.categorie === F.rsit) && (!F.rsexe || j.sexe === F.rsexe) && (!F.rtr || tranche(age(j.naissance)) === F.rtr) && (!F.rpays || (j.paysRes || "") === F.rpays) && (!F.rville || (j.villeRes || "") === F.rville) && (!F.rdia || (F.rdia === "diaspora" ? estDiaspora(j) : F.rdia === "ci" ? estResident(j) : !estDiaspora(j) && !estResident(j))));
   return `<section class="view">
   <div class="view-head"><div><h2>Recensement de la jeunesse</h2><p>Tous les jeunes du village âgés de ${AGE_MIN} à ${AGE_MAX} ans, quelle que soit leur situation. Cliquez sur un jeune pour ouvrir sa fiche complète.</p></div>
-    <div class="actions">${canDownload() && J.length ? `<button class="btn" data-export="recensement">${ICON.dl} Exporter (CSV)</button><button class="btn" data-pdf="1">${ICON.pdf} Liste PDF des jeunes</button><button class="btn" data-badges="1" title="Badges des jeunes affichés (selon la recherche et les filtres)">${ICON.pdf} Badges (PDF)</button>` : ""}${CAN() ? `<button class="btn primary" data-new="">${ICON.plus} Recenser un jeune</button>` : ""}</div></div>
+    <div class="actions">${canDownload() && J.length ? `<button class="btn" data-export="recensement">${ICON.dl} Exporter (CSV)</button><button class="btn" data-pdf="1">${ICON.pdf} Liste PDF des jeunes</button><button class="btn" data-badges="1" title="Badges des jeunes affichés (selon la recherche et les filtres)">${ICON.pdf} Badges (PDF)</button>` : ""}${CAN() && J.length ? `<button class="btn" data-cartes="1" title="Cartes de membre des jeunes affichés (selon la recherche et les filtres)">Cartes de membre</button>` : ""}${CAN() ? `<button class="btn primary" data-new="">${ICON.plus} Recenser un jeune</button>` : ""}</div></div>
   ${(() => { const n = J.filter(j => j.categorie === "etudiant").length; return n && CAN() ? `<div class="panel" style="border-left:4px solid var(--ocre)"><h3 style="margin-bottom:4px">${plural(n, "fiche")} à préciser : élève ou étudiant ?</h3><p class="sub2" style="margin:0 0 10px">La situation « Élève / étudiant » est désormais séparée en deux. Ces fiches ne disaient pas clairement le niveau d'études : ouvrez chacune et choisissez « Élève » ou « Étudiant ».</p><button class="btn" data-sitprec="1">Afficher ces fiches</button></div>` : ""; })()}
   ${fichesProf().length && CAN() ? `<details class="panel"><summary><b>${plural(fichesProf().length, "fiche")} professeur${fichesProf().length > 1 ? "s" : ""} volontaire${fichesProf().length > 1 ? "s" : ""}</b> <span class="sub2">· hors effectifs des jeunes</span></summary><div class="table-wrap" style="margin-top:10px"><table><tbody>${fichesProf().map(p => `<tr class="rowlink" tabindex="0" data-fiche="${esc(p.id)}"><td><b>${esc(full(p))}</b> <span class="mono sub2">${esc(p.id)}</span></td><td>${age(p.naissance) !== "" ? age(p.naissance) + " ans" : ""}</td><td>${esc(p.tel || "")}</td><td><button class="btn ghost" data-fiche="${esc(p.id)}">Fiche</button></td></tr>`).join("")}</tbody></table></div></details>` : ""}
   ${J.length ? panneauDiaspora(J) : ""}${J.length ? `<div class="toolbar">
@@ -5037,7 +5041,7 @@ function openFiche(id){
           <span style="color:var(--muted);font-size:.85rem">Recensé le ${fmtDate(j.cree)}${j.origine === "Formulaire en ligne" ? " via le formulaire en ligne" : ""}${j.modifie && j.modifie !== j.cree ? ` · mis à jour le ${fmtDate(j.modifie)}` : ""}${(() => { const a = affectationDe(j.id); return a.length ? ` · Affectation : ${esc(a.map(modLabel).join(", "))}` : " · Sans affectation"; })()}</span></div></div>
       ${ment}${accompHtml(j.id)}${secs}
     </div>
-    <footer><button class="btn" id="fiClose">Fermer</button>${canDownload() ? `<button class="btn" data-badge1="${esc(j.id)}">${ICON.pdf} Badge</button>` : ""}${CAN() ? `<button class="btn primary" id="fiEdit">Modifier la fiche</button>` : ""}</footer></div></div>`;
+    <footer><button class="btn" id="fiClose">Fermer</button>${canDownload() ? `<button class="btn" data-badge1="${esc(j.id)}">${ICON.pdf} Badge</button>` : ""}${CAN() && !j.profVol ? `<button class="btn" data-carte="${esc(j.id)}">Carte de membre</button>` : ""}${CAN() ? `<button class="btn primary" id="fiEdit">Modifier la fiche</button>` : ""}</footer></div></div>`;
   $("#fiClose").onclick = closeLayer; $("#fiClose").focus();
   if ($("#fiEdit")) $("#fiEdit").onclick = () => openForm(j.categorie, j.id);
 }
@@ -5237,6 +5241,102 @@ function recensementFiltre(){
   const F = S.filters, q = (F.rq || "").toLowerCase();
   return all().filter(j => (!q || [j.id, j.nom, j.prenoms, j.tel, j.tel2, j.quartier, j.residence, j.paysRes, j.villeRes, j.communeRes, j.activite, j.diplome, j.specialite, j.pere, j.mere].join(" ").toLowerCase().includes(q))
     && (!F.rsit || j.categorie === F.rsit) && (!F.rsexe || j.sexe === F.rsexe) && (!F.rtr || tranche(age(j.naissance)) === F.rtr) && (!F.rpays || (j.paysRes || "") === F.rpays) && (!F.rville || (j.villeRes || "") === F.rville) && (!F.rdia || (F.rdia === "diaspora" ? estDiaspora(j) : F.rdia === "ci" ? estResident(j) : !estDiaspora(j) && !estResident(j))));
+}
+
+/* ---------- cartes de membre : recto / verso au format carte bancaire (85,6 x 54 mm), dessinées sur canvas ---------- */
+const CARTE_W = 1012, CARTE_H = 638;
+const imgCache = {};
+const chargeImg = src => imgCache[src] || (imgCache[src] = new Promise(ok => { if (!src) return ok(null); const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; }));
+function fonctionCarte(j){
+  const b = M("bureau").find(m => m.jeuneId === j.id && !m.vacant);
+  if (b) return b.instance === "Commission" && b.commission ? `${b.poste} · Commission ${b.commission}` : b.poste;
+  const a = j.affectation || "";
+  if (a.startsWith("C:")) return "Membre · " + modLabel(a);
+  if (a.startsWith("P:") || a.startsWith("O:")) return modLabel(a) || "Membre";
+  return "Membre";
+}
+const anneeMandat = () => { const d = debutMandat(), f = finMandat(); return d && f ? `${d.slice(0, 4)}-${f.slice(0, 4)}` : ""; };
+function lignes(g, t, max){ const W = String(t).split(" "), L = []; let l = ""; W.forEach(w => { const e = l ? l + " " + w : w; if (g.measureText(e).width > max && l) { L.push(l); l = w; } else l = e; }); if (l) L.push(l); return L; }
+function rrect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function couvre(g, im, x, y, w, h, fy){ const k = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / k, sh = h / k; g.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) * (fy ?? .5), sw, sh, x, y, w, h); }
+const FONT = "Roboto, 'Source Sans 3', Arial, sans-serif";
+async function dessinerCarte(j, avecPhoto){
+  const [plage, logoI, ph] = await Promise.all([chargeImg("photos/plage-assomlan-1.jpg"), chargeImg("logo/logo-512.png"), avecPhoto ? chargeImg(photoSrc(j)) : null]);
+  const NAVY = "#0F2B45", OCRE = "#E6A04A", LAG = "#0D5C63", v = S.config.village || "Assomlan";
+  const mk = () => { const c = document.createElement("canvas"); c.width = CARTE_W; c.height = CARTE_H; return c; };
+  /* recto */
+  const r = mk(), g = r.getContext("2d");
+  g.fillStyle = NAVY; g.fillRect(0, 0, CARTE_W, CARTE_H);
+  if (plage) couvre(g, plage, 0, 0, CARTE_W, CARTE_H, .55);
+  let gr = g.createLinearGradient(0, 0, CARTE_W, 0); gr.addColorStop(0, "rgba(15,43,69,.95)"); gr.addColorStop(.62, "rgba(15,43,69,.82)"); gr.addColorStop(1, "rgba(15,43,69,.45)"); g.fillStyle = gr; g.fillRect(0, 0, CARTE_W, CARTE_H);
+  if (logoI) { g.save(); g.beginPath(); g.arc(98, 92, 64, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); g.clip(); g.drawImage(logoI, 34, 28, 128, 128); g.restore(); }
+  g.fillStyle = "#fff"; g.font = `700 40px ${FONT}`; g.textBaseline = "alphabetic"; g.fillText(`JEUNESSE ${(de(v) + v).toUpperCase()}`, 182, 84);
+  g.fillStyle = OCRE; g.font = `700 22px ${FONT}`; g.fillText("TRAVAIL — HONNEUR — UNITÉ", 184, 120);
+  g.textAlign = "right"; g.fillStyle = "rgba(255,255,255,.85)"; g.font = `700 20px ${FONT}`; g.fillText("CARTE DE MEMBRE", CARTE_W - 36, 54); g.textAlign = "left";
+  g.fillStyle = OCRE; g.fillRect(36, 172, CARTE_W - 72, 4);
+  let x = 40;
+  if (avecPhoto) { const px = 40, py = 206, pw = 222, ph2 = 282; g.fillStyle = "#fff"; rrect(g, px - 6, py - 6, pw + 12, ph2 + 12, 16); g.fill();
+    g.save(); rrect(g, px, py, pw, ph2, 11); g.clip();
+    if (ph) couvre(g, ph, px, py, pw, ph2, .3); else { g.fillStyle = LAG; g.fillRect(px, py, pw, ph2); g.fillStyle = "#fff"; g.font = `700 96px ${FONT}`; g.textAlign = "center"; g.fillText(((j.prenoms || " ")[0] + (j.nom || " ")[0]).toUpperCase(), px + pw / 2, py + ph2 / 2 + 34); g.textAlign = "left"; }
+    g.restore(); x = 300; }
+  const maxW = CARTE_W - x - 40;
+  g.fillStyle = "#fff"; g.font = `900 50px ${FONT}`; let y = 250; lignes(g, (j.nom || "").toUpperCase(), maxW).slice(0, 2).forEach(l => { g.fillText(l, x, y); y += 54; });
+  g.font = `500 34px ${FONT}`; lignes(g, j.prenoms || "", maxW).slice(0, 2).forEach(l => { g.fillText(l, x, y - 6); y += 40; });
+  y += 6; g.font = `700 26px ${FONT}`; const fl = lignes(g, fonctionCarte(j).toUpperCase(), maxW - 32).slice(0, 2), fh = fl.length * 34 + 18;
+  g.fillStyle = OCRE; rrect(g, x, y, Math.min(maxW, Math.max(...fl.map(l => g.measureText(l).width)) + 32), fh, 8); g.fill();
+  g.fillStyle = NAVY; fl.forEach((l, i) => g.fillText(l, x + 16, y + 36 + i * 34)); y += fh + 40;
+  g.fillStyle = "rgba(255,255,255,.92)"; g.font = `500 25px ${FONT}`; g.fillText(`Situation : ${SIT[j.categorie] || "—"}`, x, y);
+  g.fillStyle = "rgba(8,22,36,.88)"; g.fillRect(0, CARTE_H - 74, CARTE_W, 74); g.fillStyle = OCRE; g.fillRect(0, CARTE_H - 74, CARTE_W, 3);
+  g.fillStyle = "#fff"; g.font = `500 22px ${FONT}`; g.fillText("N° de membre", 40, CARTE_H - 30); g.font = `700 30px 'JetBrains Mono', monospace`; g.fillText(j.id, 196, CARTE_H - 28);
+  g.textAlign = "right"; g.font = `500 22px ${FONT}`; g.fillText(finMandat() ? `Valable jusqu'au ${fmtDate(finMandat())}` : "", CARTE_W - 40, CARTE_H - 30); g.textAlign = "left";
+  /* verso */
+  const vs = mk(), h = vs.getContext("2d");
+  h.fillStyle = NAVY; h.fillRect(0, 0, CARTE_W, CARTE_H);
+  if (plage) { h.globalAlpha = .22; couvre(h, plage, 0, 0, CARTE_W, CARTE_H, .55); h.globalAlpha = 1; }
+  if (logoI) { h.save(); h.beginPath(); h.arc(CARTE_W - 170, 250, 128, 0, Math.PI * 2); h.fillStyle = "#fff"; h.fill(); h.clip(); h.drawImage(logoI, CARTE_W - 298, 122, 256, 256); h.restore(); }
+  h.fillStyle = OCRE; h.font = `700 22px ${FONT}`; h.fillText(`CARTE DE MEMBRE${anneeMandat() ? " · MANDAT " + anneeMandat() : ""}`, 44, 70);
+  h.fillStyle = "#fff"; h.font = `400 25px ${FONT}`; let yy = 120;
+  [`Cette carte atteste que son titulaire est membre recensé de la jeunesse ${de(v) + v}.`, "Elle est personnelle et ne peut être prêtée.", `En cas de perte, merci de la remettre au bureau de la jeunesse ${de(v) + v}.`].forEach(p => { lignes(h, p, 600).forEach(l => { h.fillText(l, 44, yy); yy += 34; }); yy += 12; });
+  h.font = `500 21px ${FONT}`; h.fillStyle = "rgba(255,255,255,.8)"; h.fillText("Le Président de la jeunesse", 44, 470); h.strokeStyle = "rgba(255,255,255,.6)"; h.lineWidth = 2; h.beginPath(); h.moveTo(44, 540); h.lineTo(400, 540); h.stroke();
+  h.fillStyle = OCRE; h.fillRect(0, CARTE_H - 64, CARTE_W, 64); h.fillStyle = NAVY; h.font = `700 24px ${FONT}`; h.textAlign = "center"; h.fillText(`Travail — Honneur — Unité · ${v}, Côte d'Ivoire`, CARTE_W / 2, CARTE_H - 24); h.textAlign = "left";
+  return { recto:r, verso:vs };
+}
+async function openCarte(ids){
+  const J = ids.map(i => S.jeunes.get(i)).filter(j => j && !j.profVol); if (!J.length) return toast("Aucun jeune recensé à imprimer.");
+  const un = J.length === 1;
+  $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="caT"><div class="sheet wide" style="max-width:760px"><header><h3 id="caT">${un ? "Carte de membre" : `Cartes de membre · ${plural(J.length, "jeune")}`}</h3></header>
+    <div class="form-body"><p class="sub2" style="margin:0 0 10px">${un ? esc(full(J[0])) : `Aperçu de la première carte : ${esc(full(J[0]))}.`} Format carte bancaire (85,6 × 54 mm), recto et verso.</p>
+    <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="caPh" checked> Avec la photo</label>
+    <div id="caPrev" class="ca-prev"><p class="sub2">Préparation de l'aperçu…</p></div></div>
+    <footer><button class="btn" data-close="1">Fermer</button>${un ? `<button class="btn" id="caImg">Télécharger l'image</button>` : ""}<button class="btn primary" id="caPdf">${un ? "PDF à imprimer" : "Planche A4 (PDF)"}</button></footer></div></div>`;
+  const ap = async () => { const c = await dessinerCarte(J[0], $("#caPh").checked); const z = $("#caPrev"); if (!z) return; z.innerHTML = ""; [c.recto, c.verso].forEach((cv, i) => { const im = document.createElement("img"); im.alt = i ? "Verso de la carte" : "Recto de la carte"; try { im.src = cv.toDataURL("image/jpeg", .9); } catch(e) { im.alt = "Aperçu indisponible"; } z.appendChild(im); }); };
+  $("#caPh").onchange = ap; ap();
+  if ($("#caImg")) $("#caImg").onclick = async () => { const c = await dessinerCarte(J[0], $("#caPh").checked), o = document.createElement("canvas"); o.width = CARTE_W * 2 + 60; o.height = CARTE_H + 40; const g = o.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height); g.drawImage(c.recto, 20, 20); g.drawImage(c.verso, CARTE_W + 40, 20);
+    o.toBlob(b => saveFile(`Carte-membre-${J[0].id}.png`, b, "image/png"), "image/png"); };
+  $("#caPdf").onclick = () => cartesPdf(J, $("#caPh").checked);
+}
+async function cartesPdf(J, avecPhoto){
+  const prog = progress(J.length > 1 ? `Cartes de membre (${J.length})` : "Carte de membre");
+  try {
+    const jsPDF = await loadPDF(), doc = new jsPDF({ unit:"mm", format:"a4" }), CW = 85.6, CH = 54, W = 210;
+    const cut = (x, y) => { doc.setDrawColor(170); doc.setLineWidth(.15); doc.setLineDashPattern([1, 1], 0); doc.rect(x, y, CW, CH); doc.setLineDashPattern([], 0); };
+    const C = []; for (let i = 0; i < J.length; i++) { prog(`Carte ${i + 1} sur ${J.length}…`); C.push(await dessinerCarte(J[i], avecPhoto)); }
+    if (J.length === 1) {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.text(`Carte de membre · ${full(J[0])}`, 15, 20); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(90);
+      doc.text("Imprimer à 100 % (taille réelle), découper le long des pointillés, coller recto et verso dos à dos puis plastifier.", 15, 27);
+      cut(15, 40); doc.addImage(C[0].recto.toDataURL("image/jpeg", .92), "JPEG", 15, 40, CW, CH); cut(W - 15 - CW, 40); doc.addImage(C[0].verso.toDataURL("image/jpeg", .92), "JPEG", W - 15 - CW, 40, CW, CH);
+      doc.text("Recto", 15, 98); doc.text("Verso", W - 15 - CW, 98);
+    } else {
+      const PP = 8, gx = 8, x0 = (W - 2 * CW - gx) / 2, y0 = 24, gy = 8;
+      for (let p = 0; p * PP < J.length; p++) { const L = C.slice(p * PP, p * PP + PP);
+        for (const face of ["recto", "verso"]) { if (p || face === "verso") doc.addPage();
+          doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(90); doc.text(`Cartes de membre · page ${p + 1} · ${face === "recto" ? "RECTO" : "VERSO (imprimer au dos de la page précédente, retournement bord long)"}`, x0, 14);
+          L.forEach((c, i) => { const col = i % 2, row = Math.floor(i / 2), cx = face === "recto" ? col : 1 - col, X = x0 + cx * (CW + gx), Y = y0 + row * (CH + gy); cut(X, Y); doc.addImage(c[face].toDataURL("image/jpeg", .9), "JPEG", X, Y, CW, CH); }); } }
+    }
+    prog("Enregistrement du fichier…");
+    const ok = await saveFile(J.length === 1 ? `Carte-membre-${J[0].id}.pdf` : `Cartes-membres-${J.length}.pdf`, doc.output("arraybuffer"), "application/pdf");
+    closeLayer(); if (ok) { toast("Cartes prêtes à imprimer."); journal("Export", `Cartes de membre éditées : ${J.length === 1 ? full(J[0]) + " (" + J[0].id + ")" : J.length + " jeunes"}.`); }
+  } catch(x) { closeLayer(); toast(errText(x)); }
 }
 async function genererBadges(liste){
   const J = (liste || []).slice().sort((a, b) => `${a.nom} ${a.prenoms}`.localeCompare(`${b.nom} ${b.prenoms}`, "fr"));
@@ -6447,6 +6547,8 @@ document.addEventListener("click", e => {
   if (t.dataset.xlsx && role() !== "utilisateur") { genererExcel(); return; }
   if (t.dataset.pdf) { genererPDF(); return; }
   if (t.dataset.badges) { genererBadges(recensementFiltre()); return; }
+  if (t.dataset.carte) { openCarte([t.dataset.carte]); return; }
+  if (t.dataset.cartes) { openCarte(recensementFiltre().map(j => j.id)); return; }
   if (t.dataset.badge1) { const j = S.jeunes.get(t.dataset.badge1); if (j) genererBadges([j]); return; }
   if (t.dataset.rapport && role() !== "utilisateur") { choisirPeriodeRapport(); return; }
   if (t.id === "btnSeedProg" && CAN()) { t.disabled = true; chargerProgramme(); return; }
