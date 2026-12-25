@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261225231341"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261225232918"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -4270,15 +4270,16 @@ async function genererMagazine(m, mode){
     let y = 0;
     const F = (fam, st, sz, c) => { doc.setFont(fam, st); doc.setFontSize(sz); doc.setTextColor(...(c || INK)); };
     const lh = sz => sz * .42;
-    const place = h => { if (y + h > H - 16) { doc.addPage(); y = 20; return true; } return false; };
-    const bloc = (s, o = {}) => { const sz = o.s || 9.8, w = o.w || CW, X = o.x || MG; F(o.fam || "helvetica", o.st || "normal", sz, o.c); const L = doc.splitTextToSize(String(s), w); if (o.fam === "times") { place(sz * .3 + lh(sz) * 1.2); y += sz * .3; } for (const l of L) { place(lh(sz) * (o.lh || 1.25)); doc.text(l, X, y); y += lh(sz) * (o.lh || 1.25); } y += o.after == null ? 1.5 : o.after; };
+    let rubEnCours = null;
+    const place = h => { if (y + h > H - 18) { doc.addPage(); y = 20; if (rubEnCours) { doc.setFillColor(...rubEnCours[1]); doc.rect(0, 0, W, 3, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(...rubEnCours[1]); doc.text(rubEnCours[0].toUpperCase() + "  ·  SUITE", MG, 11, { charSpace:.8 }); y = 21; } return true; } return false; };
+    const bloc = (s, o = {}) => { const sz = o.s || 9.8, w = o.w || CW, X = o.x || MG; F(o.fam || "helvetica", o.st || "normal", sz, o.c); const L = doc.splitTextToSize(String(s), w); if (o.fam === "times") { place(sz * .3 + lh(sz) * 1.2); y += sz * .3; } const just = o.just !== false && o.fam !== "times" && L.length > 1; L.forEach((l, k) => { if (place(lh(sz) * (o.lh || 1.25))) F(o.fam || "helvetica", o.st || "normal", sz, o.c); if (just && k < L.length - 1 && l.trim().includes(" ")) { const M = l.trim().split(/\s+/), tw = M.reduce((t, m) => t + doc.getTextWidth(m), 0), gap = (w - tw) / (M.length - 1); if (gap > doc.getTextWidth(" ") * 3.2) doc.text(l, X, y); else { let xx = X; M.forEach(m => { doc.text(m, xx, y); xx += doc.getTextWidth(m) + gap; }); } } else doc.text(l, X, y); y += lh(sz) * (o.lh || 1.25); }); y += o.after == null ? 1.5 : o.after; };
     const rub = (id, t, need) => { place(need || 40); if (y > 24) y += 4; doc.setDrawColor(...NAVY); doc.setLineWidth(.6); doc.line(MG, y - 4, W - MG, y - 4); F("helvetica", "bold", 8.5, OCRE); doc.text(t.toUpperCase(), MG, y + 1); y += 9; pages[id] = doc.getNumberOfPages(); };
     const kick = t => { F("helvetica", "bold", 7.8, OCRE); doc.text(String(t).toUpperCase(), MG, y); y += 5; };
-    const img = async (p, X, Y, w, h, fond) => { const r = await imageEnData(p.fixe ? p.src : PH.hd.get(p.id) || p.mini, 1100); if (!r) return 0; const k = Math.min(w / r.w, h / r.h), iw = r.w * k, ih = r.h * k; if (fond) { doc.setFillColor(...fond); doc.rect(X, Y, w, h, "F"); doc.addImage(r.data, "JPEG", X + (w - iw) / 2, Y + (h - ih) / 2, iw, ih); return h; } doc.addImage(r.data, "JPEG", X + (w - iw) / 2, Y, iw, ih); return ih; };
-    const grille = async (L, cols, hCase) => { const gw = (CW - (cols - 1) * 4) / cols; for (let i = 0; i < L.length; i += cols) { place(hCase + 16); let hm = 0, nl = 0; for (let j = 0; j < cols && i + j < L.length; j++) { const { p, a } = L[i + j], X = MG + j * (gw + 4); prog(`Mise en page des photos…`); const h = await img(p, X, y, gw, hCase, PALE); hm = Math.max(hm, h); const lg = legendePh(p, a); if (lg) { F("helvetica", "italic", 7, MUTED); const T = doc.splitTextToSize(lg, gw).slice(0, 4); nl = Math.max(nl, T.length); doc.text(T, X, y + h + 3.4); } } y += hm + 5 + nl * 3; } };
+    const img = async (p, X, Y, w, h, fond) => { if (fond) { const d = await photoEntiere(p.fixe ? p.src : PH.hd.get(p.id) || p.mini, w / h, { ombre:true }); if (!d) return 0; doc.addImage(d, "JPEG", X, Y, w, h); return h; } const r = await imageEnData(p.fixe ? p.src : PH.hd.get(p.id) || p.mini, 1100); if (!r) return 0; const k = Math.min(w / r.w, h / r.h), iw = r.w * k, ih = r.h * k; if (fond) { doc.setFillColor(...fond); doc.rect(X, Y, w, h, "F"); doc.addImage(r.data, "JPEG", X + (w - iw) / 2, Y + (h - ih) / 2, iw, ih); return h; } doc.addImage(r.data, "JPEG", X + (w - iw) / 2, Y, iw, ih); return ih; };
+    const grille = async (L, cols, hCase) => { const gw = (CW - (cols - 1) * 5) / cols; for (let i = 0; i < L.length; i += cols) { place(hCase + 16); let hm = 0, nl = 0; const seule = cols > 1 && i + 1 === L.length; if (seule) place(hCase * 1.35 + 16); for (let j = 0; j < cols && i + j < L.length; j++) { const { p, a } = L[i + j], X = MG + j * (gw + 5); prog(`Mise en page des photos…`); const h = seule ? await img(p, MG, y, CW, hCase * 1.35, PALE) : await img(p, X, y, gw, hCase, PALE); hm = Math.max(hm, h); const lg = legendePh(p, a); if (lg) { F("helvetica", "italic", 7.6, MUTED); const T = doc.splitTextToSize(lg, gw).slice(0, 3); nl = Math.max(nl, T.length); doc.text(seule ? doc.splitTextToSize(lg, CW).slice(0, 2) : T, X, y + h + 4); } } y += hm + 7 + nl * 3.3; } };
     /* LA UNE : photo pleine page, degrades, titre du magazine, badge chiffre, titre et accroche, appels de une */
     const nuit = [8, 20, 30];
-    if (x.couv) { prog("Mise en page de la couverture…"); const r = await imageCouv(x.couv.fixe ? x.couv.src : PH.hd.get(x.couv.id) || x.couv.mini, W / H); if (r) doc.addImage(r, "JPEG", 0, 0, W, H); else { doc.setFillColor(...NAVY); doc.rect(0, 0, W, H, "F"); } }
+    if (x.couv) { prog("Mise en page de la couverture…"); const r = await photoEntiere(x.couv.fixe ? x.couv.src : PH.hd.get(x.couv.id) || x.couv.mini, W / H, { zone:[.155, .655], sombre:true, voile:[[0, .24, [[0, .85], [.6, .4], [1, 0]]], [.6, 1, [[0, 0], [.25, .7], [1, .95]]]] }); if (r) doc.addImage(r, "JPEG", 0, 0, W, H); else { doc.setFillColor(...NAVY); doc.rect(0, 0, W, H, "F"); } }
     else { doc.setFillColor(...NAVY); doc.rect(0, 0, W, H, "F"); }
     
     F("times", "bold", 40, [255, 255, 255]); doc.text(MAG_T1, MG, 25);
@@ -4294,7 +4295,7 @@ async function genererMagazine(m, mode){
     const kt = `À LA UNE${U ? " · " + rubrique(piloteActivite(U)).toUpperCase() : ""}`; F("helvetica", "bold", 8.5, [255, 255, 255]); const kw = doc.getTextWidth(kt) + 8; doc.setFillColor(...OCRE); doc.rect(MG, yy - 5, kw, 7.5, "F"); doc.text(kt, MG + 4, yy); yy += 6 + 31 * .3;
     F("times", "bold", 31, [255, 255, 255]); tL.forEach(l => { doc.text(l, MG, yy); yy += 31 * .42 * 1.05; }); yy += 2;
     F("helvetica", "normal", 11.5, [236, 242, 244]); aL.forEach(l => { doc.text(l, MG, yy); yy += 11.5 * .42 * 1.3; });
-    if (L3.length) { const bw = (CW - (L3.length - 1) * 5) / L3.length; L3.forEach(([r2, t], i) => { const X = MG + i * (bw + 5); doc.setFillColor(...OCRE); doc.rect(X, lignesY, bw, .9, "F"); F("helvetica", "bold", 7.5, [242, 197, 138]); doc.text(r2.toUpperCase(), X, lignesY + 6); F("helvetica", "bold", 10, [255, 255, 255]); doc.text(doc.splitTextToSize(t, bw).slice(0, 2), X, lignesY + 11.5); }); }
+    if (L3.length) { const bw = (CW - (L3.length - 1) * 5) / L3.length; L3.forEach(([r2, t], i) => { const X = MG + i * (bw + 5); doc.setFillColor(...OCRE); doc.rect(X, lignesY, bw, .9, "F"); F("helvetica", "bold", 7, [242, 197, 138]); const R2 = doc.splitTextToSize(r2.toUpperCase(), bw - 2); doc.text(R2[0] + (R2.length > 1 ? "…" : ""), X, lignesY + 6); F("helvetica", "bold", 9.5, [255, 255, 255]); const T2 = doc.splitTextToSize(t, bw - 2); doc.text(T2.slice(0, 3).map((l, q) => q === 2 && T2.length > 3 ? l.replace(/\s*\S*$/, "…") : l), X, lignesY + 11.5); }); }
     F("helvetica", "normal", 7.5, [200, 212, 220]); doc.text(`Le magazine de la jeunesse ${de(v)}${v} · Travail — Honneur — Unité`, MG, H - 9);
     /* PAGES INTERIEURES : bandeaux de couleur par rubrique, ouverture du reportage en grande photo, chiffres en couleur, agenda illustre, quatrieme de couverture */
     const COL = { lag:[13, 92, 99], nuit:[22, 50, 74], ocre:[196, 118, 26], rouge:[172, 36, 52], vert:[26, 118, 74], violet:[96, 56, 124] };
@@ -4302,13 +4303,14 @@ async function genererMagazine(m, mode){
     const PAL = [COL.lag, COL.ocre, COL.rouge, COL.vert, COL.violet, COL.nuit], BLANC = [255, 255, 255];
     const nouvellePage = () => { doc.addPage(); y = 22; };
     const bande = (t, col) => { doc.setFillColor(...col); doc.rect(0, y - 7, W, 13, "F"); doc.setFillColor(...BLANC); doc.rect(MG, y - 2.2, 3, 3, "F"); F("helvetica", "bold", 12, BLANC); doc.text(t.toUpperCase(), MG + 6, y + 1.2, { charSpace:1.2 }); y += 13; };
-    const rubC = (id, t, need) => { place((need || 40) + 16); if (y > 26) y += 5; bande(t, RUB_COL[id] || COL.nuit); pages[id] = doc.getNumberOfPages(); };
+    const NEUVE = { chiffres:1, actus:1, agenda:1, images:1 };
+    const rubC = (id, t, need) => { rubEnCours = null; if (NEUVE[id] && y > 30) nouvellePage(); else place((need || 40) + 16); if (y > 26) y += 5; bande(t, RUB_COL[id] || COL.nuit); pages[id] = doc.getNumberOfPages(); rubEnCours = [t, RUB_COL[id] || COL.nuit]; };
     const kickC = (t, col) => { F("helvetica", "bold", 8.2, col || OCRE); doc.text(String(t).toUpperCase(), MG, y, { charSpace:.6 }); y += 5; };
     const legende = (t, X, Y, w, col) => { F("helvetica", "italic", 7.8, col || MUTED); const T = doc.splitTextToSize(t, w).slice(0, 4); doc.text(T, X, Y); return T.length * 3.3; };
     /* page 2 : sommaire illustre */
     doc.addPage(); const somPage = doc.getNumberOfPages();
     const phSom = x.galerie[0] ? x.galerie[0].p : x.repPh[1] || x.couv;
-    if (phSom) { const r = await imageCouv(phSom.fixe ? phSom.src : PH.hd.get(phSom.id) || phSom.mini, W / 118, "bas"); if (r) doc.addImage(r, "JPEG", 0, 0, W, 118); }
+    if (phSom) { const r = await photoEntiere(phSom.fixe ? phSom.src : PH.hd.get(phSom.id) || phSom.mini, W / 118, { zone:[0, .8], voile:[[.62, 1, [[0, 0], [.55, .75], [1, .95]]]] }); if (r) doc.addImage(r, "JPEG", 0, 0, W, 118); }
     else { doc.setFillColor(...NAVY); doc.rect(0, 0, W, 118, "F"); }
     F("helvetica", "bold", 9, [242, 197, 138]); doc.text("DANS CE NUMÉRO", MG, 96, { charSpace:1.5 }); F("times", "bold", 34, BLANC); doc.text("Sommaire", MG, 110);
     if (phSom && legendePh(phSom)) legende(legendePh(phSom), MG, 124, CW, MUTED);
@@ -4316,10 +4318,10 @@ async function genererMagazine(m, mode){
     x.sommaire.forEach(([id, t, d], i) => { const yy = somY0 + i * somPas; F("times", "bold", 14, NAVY); doc.text(t, MG + 16, yy); if (d) { F("helvetica", "normal", 8.5, MUTED); doc.text(doc.splitTextToSize(d, CW - 20)[0], MG + 16, yy + 5); } });
     /* grand reportage : ouverture en grande photo */
     if (U) {
-      nouvellePage(); pages.reportage = doc.getNumberOfPages();
+      nouvellePage(); pages.reportage = doc.getNumberOfPages(); rubEnCours = ["Grand reportage", COL.lag];
       const ouv = x.repPh.find(p => !x.couv || p.id !== x.couv.id) || x.repPh[0], reste = x.repPh.filter(p => p !== ouv);
       const hO = 150;
-      if (ouv) { prog("Mise en page du reportage…"); const r = await imageCouv(ouv.fixe ? ouv.src : PH.hd.get(ouv.id) || ouv.mini, W / hO, "bas"); if (r) doc.addImage(r, "JPEG", 0, 0, W, hO); } else { doc.setFillColor(...COL.lag); doc.rect(0, 0, W, hO, "F"); }
+      if (ouv) { prog("Mise en page du reportage…"); const r = await photoEntiere(ouv.fixe ? ouv.src : PH.hd.get(ouv.id) || ouv.mini, W / hO, { zone:[0, .66], voile:[[.5, 1, [[0, 0], [.4, .7], [1, .95]]]] }); if (r) doc.addImage(r, "JPEG", 0, 0, W, hO); } else { doc.setFillColor(...COL.lag); doc.rect(0, 0, W, hO, "F"); }
       F("times", "bold", 30, BLANC); const tL = doc.splitTextToSize(U.titre || U.type, CW - 6), yT = hO - 10 - (tL.length - 1) * 13;
       const kt = `GRAND REPORTAGE · ${rubrique(piloteActivite(U)).toUpperCase()}`; F("helvetica", "bold", 8.5, BLANC); const kw = doc.getTextWidth(kt) + 8; doc.setFillColor(...COL.ocre); doc.rect(MG, yT - 17, kw, 7.5, "F"); doc.text(kt, MG + 4, yT - 12);
       F("times", "bold", 30, BLANC); tL.forEach((l, i) => doc.text(l, MG, yT + i * 13));
@@ -4329,29 +4331,29 @@ async function genererMagazine(m, mode){
       place(fiche.length * 6 + 14); doc.setFillColor(232, 243, 243); doc.rect(MG, y - 2, CW, fiche.length * 6 + 10, "F"); doc.setFillColor(...COL.lag); doc.rect(MG, y - 2, 2, fiche.length * 6 + 10, "F");
       F("helvetica", "bold", 8.5, COL.lag); doc.text("L'ESSENTIEL", MG + 6, y + 4, { charSpace:1 }); fiche.forEach(([k, t], i) => { F("helvetica", "bold", 9, COL.lag); doc.text(k, MG + 6, y + 10 + i * 6); F("helvetica", "normal", 9, INK); doc.text(doc.splitTextToSize(t, CW - 42)[0], MG + 34, y + 10 + i * 6); }); y += fiche.length * 6 + 13;
       corpsMag(U).forEach((p, i) => bloc(p, { s:i ? 10.5 : 11.8, st:i ? "normal" : "bold", c:i ? INK : NAVY, after:3 }));
-      if (reste.length) { y += 2; await grille(reste.map(p => ({ p, a:U })), 2, 68); }
+      if (reste.length) { y += 4; await grille(reste.map(p => ({ p, a:U })), 2, 62); }
     }
     if (x.chiffres.length) { rubC("chiffres", "Le mois en chiffres", Math.ceil(x.chiffres.length / 3) * 35); const n = Math.min(3, x.chiffres.length), cw = (CW - (n - 1) * 5) / n;
       for (let i = 0; i < x.chiffres.length; i += n) { place(34); x.chiffres.slice(i, i + n).forEach(([v2, l], j) => { const X = MG + j * (cw + 5), col = PAL[(i + j) % PAL.length]; doc.setFillColor(...col); doc.roundedRect(X, y - 2, cw, 30, 3, 3, "F"); F("times", "bold", 28, BLANC); doc.text(fmtN(v2), X + 5, y + 11); F("helvetica", "bold", 8, BLANC); doc.text(doc.splitTextToSize(l, cw - 10).slice(0, 2), X + 5, y + 18); }); y += 35; } }
+    if (x.breves.length || x.realisees.length) { rubC("breves", "En bref", 30);
+      [...x.breves.map(a => `${dateCourte(a)} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.`), ...x.realisees.map(a => `Programme — ${a.action} : action réalisée le ${fmtDate(a.realiseLe)}${piloteAction(a) ? " (" + rubrique(piloteAction(a)) + ")" : ""}.`)].forEach(t => { place(8); doc.setFillColor(...COL.ocre); doc.rect(MG, y - 2.6, 2.4, 2.4, "F"); bloc(t, { x:MG + 5, w:CW - 5, s:10, after:2.5 }); }); }
     if (x.articles.length) { rubC("actus", "Actualités des commissions", 150);
-      for (const a of x.articles) { place(40); kickC(rubrique(piloteActivite(a)), COL.vert); bloc(a.titre || a.type, { fam:"times", st:"bold", s:22, c:NAVY, lh:1.1, after:2 }); bloc(chapo(a), { st:"bold", s:10, c:COL.vert, after:3 });
+      for (const a of x.articles) { place(95); kickC(rubrique(piloteActivite(a)), COL.vert); bloc(a.titre || a.type, { fam:"times", st:"bold", s:22, c:NAVY, lh:1.1, after:2 }); bloc(chapo(a), { st:"bold", s:10, c:COL.vert, after:3 });
         const P = x.artPh.get(a.id) || [];
         if (P.length === 1) { /* photo a droite du texte */ place(100); const wP = 72, y0 = y - 2, pg = doc.getNumberOfPages(), h = await img(P[0], W - MG - wP, y0, wP, 96, [236, 241, 238]); const hl = legende(legendePh(P[0], a), W - MG - wP, y0 + h + 4, wP);
           corpsMag(a).forEach((p, i) => bloc(p, { w:CW - wP - 7, s:i ? 10.3 : 11.5, st:i ? "normal" : "bold", c:i ? INK : NAVY, after:3 })); if (doc.getNumberOfPages() === pg) y = Math.max(y, y0 + h + hl + 6); }
-        else { corpsMag(a).forEach((p, i) => bloc(p, { s:i ? 10.3 : 11.5, st:i ? "normal" : "bold", c:i ? INK : NAVY, after:3 })); if (P.length) await grille(P.map(p => ({ p, a })), Math.min(3, P.length), 60); }
+        else { corpsMag(a).forEach((p, i) => bloc(p, { s:i ? 10.3 : 11.5, st:i ? "normal" : "bold", c:i ? INK : NAVY, after:3 })); if (P.length) await grille(P.map(p => ({ p, a })), P.length === 2 || P.length === 4 ? 2 : 3, P.length === 2 || P.length === 4 ? 62 : 46); }
         y += 4; } }
-    if (x.breves.length || x.realisees.length) { rubC("breves", "En bref", 30);
-      [...x.breves.map(a => `${dateCourte(a)} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.`), ...x.realisees.map(a => `Programme — ${a.action} : action réalisée le ${fmtDate(a.realiseLe)}${piloteAction(a) ? " (" + rubrique(piloteAction(a)) + ")" : ""}.`)].forEach(t => { place(8); doc.setFillColor(...COL.ocre); doc.rect(MG, y - 2.6, 2.4, 2.4, "F"); bloc(t, { x:MG + 5, w:CW - 5, s:10, after:2.5 }); }); }
     if (x.avenir.length) { rubC("agenda", "Agenda", 100);
       for (const a of x.avenir) { const af = afficheDe(a.id), d = new Date(dayOf(a.date) + "T00:00:00"), wA = af ? 72 : 0, X = MG + (af ? wA + 6 : 0), wT = CW - (af ? wA + 6 : 0);
-        place(af ? 104 : 40); const y0 = y - 3, pg0 = doc.getNumberOfPages();
+        place(af ? 112 : 48); const y0 = y - 3, pg0 = doc.getNumberOfPages();
         if (af) await img(af, MG, y0, wA, 96, [246, 236, 238]);
         doc.setFillColor(...COL.rouge); doc.rect(X, y0, 30, 22, "F"); F("times", "bold", 22, BLANC); doc.text(String(d.getDate()), X + 15, y0 + 11, { align:"center" }); F("helvetica", "bold", 8, BLANC); doc.text(d.toLocaleDateString("fr-FR", { month:"long" }).toUpperCase(), X + 15, y0 + 17.5, { align:"center" });
         F("helvetica", "bold", 8.5, COL.rouge); doc.text([maj1(d.toLocaleDateString("fr-FR", { weekday:"long" })), a.heure ? a.heure.replace(":", "h") : ""].filter(Boolean).join(" · ").toUpperCase(), X + 34, y0 + 7); F("helvetica", "bold", 7.8, MUTED); doc.text(doc.splitTextToSize(rubrique(piloteActivite(a)).toUpperCase(), wT - 36)[0], X + 34, y0 + 13);
         y = y0 + 30; bloc(a.titre || a.type, { x:X, w:wT, fam:"times", st:"bold", s:17, c:NAVY, lh:1.1, after:1.5 }); if (a.lieu) bloc(a.lieu, { x:X, w:wT, st:"bold", s:9.5, c:COL.rouge, after:2 });
         corpsMag(a, true).forEach(p => bloc(p, { x:X, w:wT, s:9.6, after:1.8 }));
         if (doc.getNumberOfPages() === pg0) y = Math.max(y, af ? y0 + 100 : y);
-        const AP = x.avPh.get(a.id) || []; for (const p of AP) { place(80); const h = await img(p, MG, y, CW / 2, 72, [246, 236, 238]); legende(legendePh(p, a), MG + CW / 2 + 5, y + 6, CW / 2 - 5, INK); y += h + 6; }
+        const AP = x.avPh.get(a.id) || []; for (const p of AP) { place(70); const h = await img(p, MG, y, 72, 60, [246, 236, 238]); legende(legendePh(p, a), MG + 78, y + 6, CW - 78, INK); y += h + 6; }
         doc.setDrawColor(230, 214, 218); doc.setLineWidth(.4); doc.line(MG, y, W - MG, y); y += 9; } }
     if (x.depuis.length) { rubC("depuis", "Depuis l'élection", 30); bloc("Avant ce premier numéro, la jeunesse avait déjà agi :", { st:"bold", s:10.5, c:COL.violet, after:2.5 });
       x.depuis.forEach(a => { place(8); doc.setFillColor(...COL.violet); doc.rect(MG, y - 2.6, 2.4, 2.4, "F"); bloc(`${DATE_FR(a.date)} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.${a.compteRendu ? " " + a.compteRendu : ""}`, { x:MG + 5, w:CW - 5, s:10, after:2.5 }); }); }
@@ -4361,13 +4363,13 @@ async function genererMagazine(m, mode){
         if (o.faits.length) bloc("Ce mois-ci : " + o.faits.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; ") + ".", { x:MG + 6, w:CW - 6, s:9.8, after:1.5 });
         if (o.avenir.length) bloc("À venir : " + o.avenir.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; ") + ".", { x:MG + 6, w:CW - 6, s:9.8, after:1.5 });
         if (doc.getNumberOfPages() === pg) { doc.setFillColor(...col); doc.rect(MG, y0 - 6, 2, y - y0 + 3, "F"); } y += 4; }); }
-    rubC("mandat", "Le mandat en bref", 50);
+    rubC("mandat", "Le mandat en bref", 95);
     const inst = S.config.installation, jI = inst ? Math.round((new Date(inst + "T00:00:00") - new Date(today() + "T00:00:00")) / 864e5) : 0;
     if (jI > 0) { place(30); doc.setFillColor(...COL.ocre); doc.roundedRect(MG, y - 3, 60, 26, 3, 3, "F"); F("times", "bold", 26, BLANC); doc.text(`J-${jI}`, MG + 30, y + 9, { align:"center" }); F("helvetica", "bold", 7.5, BLANC); doc.text("AVANT L'INVESTITURE", MG + 30, y + 17, { align:"center" });
       const yS = y; y = y - 1; x.mandat.forEach(p => bloc(p, { x:MG + 66, w:CW - 66, s:10, after:2 })); y = Math.max(y, yS + 28); }
     else x.mandat.forEach(p => bloc(p, { s:10.2, after:2.5 }));
     if (x.echeances.length) { bloc("Prochaines échéances du programme", { st:"bold", s:11, c:NAVY, after:2 }); x.echeances.slice(0, 4).forEach(a => { place(8); doc.setFillColor(...COL.nuit); doc.rect(MG, y - 2.6, 2.4, 2.4, "F"); bloc(`${a.action} — ${fmtDate(echeanceAction(a))}${piloteAction(a) ? " (" + rubrique(piloteAction(a)) + ")" : ""}`, { x:MG + 5, w:CW - 5, s:9.5, after:1.4 }); }); if (x.echeances.length > 4) bloc(`et ${x.echeances.length - 4} autres échéances, à suivre dans les prochains numéros.`, { s:9.5, c:MUTED }); }
-    if (x.galerie.length) { nouvellePage(); rubC("images", "Le mois en images", 80); await grille(x.galerie, 2, 74); }
+    if (x.galerie.length) { rubC("images", "Le mois en images", 80); await grille(x.galerie, 2, 66); }
     if (H - 16 - y > 16) { y += 4; doc.setDrawColor(...NAVY); doc.setLineWidth(.3); doc.line(MG, y, W - MG, y); y += 5; }
     else { y = H - 14; }
     if (y < H - 14) bloc(`${MAG_TITRE} — le magazine de la jeunesse ${de(v)}${v}, N° ${numeroMag(m)}, ${moisLib(m)}. Édité par la Jeunesse ${de(v)}${v} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.`, { s:7.8, c:MUTED });
@@ -4396,6 +4398,20 @@ async function genererMagazine(m, mode){
 }
 document.addEventListener("change", e => { if (e.target && e.target.id === "mgm") { S.filters.mgm = e.target.value; render(); } });
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("#magPdf,[data-mgjump]"); if (!t) return; if (t.id === "magPdf") { genererMagazine($("#mgm") ? $("#mgm").value : today().slice(0, 7)); return; } e.preventDefault(); const el = document.getElementById("mg-" + t.dataset.mgjump); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); });
+function photoEntiere(url, ratio, o){ /* photo ENTIERE (jamais coupee) posee sur un fond flou de la meme photo, au format voulu ; o.zone = [haut, bas] en fraction de hauteur, o.voile = degrades pour les textes */
+  o = o || {};
+  return new Promise(ok => { const im = new Image(); im.onload = () => { const iw = im.naturalWidth, ih = im.naturalHeight, L = 1500, cw = ratio >= 1 ? L : Math.round(L * ratio), ch = ratio >= 1 ? Math.round(L / ratio) : L;
+    const c = document.createElement("canvas"); c.width = cw; c.height = ch; const g = c.getContext("2d");
+    const t = document.createElement("canvas"), tw = 28, th = Math.max(8, Math.round(28 * ih / iw)); t.width = tw; t.height = th; t.getContext("2d").drawImage(im, 0, 0, tw, th);
+    const kc = Math.max(cw / iw, ch / ih); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(t, (cw - iw * kc) / 2, (ch - ih * kc) / 2, iw * kc, ih * kc);
+    g.fillStyle = o.sombre ? "rgba(8,20,30,.55)" : "rgba(8,20,30,.28)"; g.fillRect(0, 0, cw, ch);
+    const z0 = (o.zone ? o.zone[0] : 0) * ch, z1 = (o.zone ? o.zone[1] : 1) * ch, zh = z1 - z0, k = Math.min(cw / iw, zh / ih), dw = iw * k, dh = ih * k, dx = (cw - dw) / 2, dy = z0 + (zh - dh) / 2;
+    if (o.ombre !== false && (dw < cw - 2 || dh < zh - 2)) { g.save(); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 30; g.fillStyle = "#000"; g.fillRect(dx, dy, dw, dh); g.restore(); }
+    g.drawImage(im, dx, dy, dw, dh);
+    const dg = (a, b, stops) => { const lg = g.createLinearGradient(0, a * ch, 0, b * ch); stops.forEach(([q, al]) => lg.addColorStop(q, `rgba(8,20,30,${al})`)); g.fillStyle = lg; g.fillRect(0, a * ch, cw, (b - a) * ch); };
+    (o.voile || []).forEach(v => dg(v[0], v[1], v[2]));
+    try { ok(c.toDataURL("image/jpeg", .86)); } catch(e) { ok(null); } }; im.onerror = () => ok(null); im.src = url; });
+}
 function imageCouv(url, ratio, mode){ /* recadre au centre (un peu vers le haut) au format de la page */
   return new Promise(ok => { const im = new Image(); im.onload = () => { const iw = im.naturalWidth, ih = im.naturalHeight; let sw = iw, sh = iw / ratio; if (sh > ih) { sh = ih; sw = ih * ratio; }
     const sx = (iw - sw) / 2, sy = Math.max(0, (ih - sh) * .35), k = Math.min(1, 1500 / sh), c = document.createElement("canvas"); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
@@ -7002,7 +7018,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261225231341";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261225232918";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
