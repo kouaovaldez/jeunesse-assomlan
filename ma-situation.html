@@ -49,9 +49,10 @@ footer.pied a{color:#F2C58A}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="logo/logo-64.png"><link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
 <style data-justif>p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}td p,th p,button p,[style*="text-align:center"] p{text-align:inherit}</style>
+<style data-centre>header .w > div:first-of-type,header .w .who > div{text-align:center;margin-inline:auto;flex:1}header .w > div:first-of-type p,header .w .who > div p{text-align:center}</style>
 </head>
 <body>
-<header class="bandeau"><div class="w"><div><img src="logo/logo-192.png" width="52" height="52" alt="Logo de la jeunesse d'Assomlan" style="display:block;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff;margin-bottom:10px"><div class="marque">Jeunesse d'Assomlan</div><div class="devise">Travail — Honneur — Unité</div><h1 style="margin-top:14px">Ma situation</h1><p>Mes cotisations à la jeunesse d'Assomlan</p></div><button class="l" id="out" hidden>Se déconnecter</button></div></header>
+<header class="bandeau"><div class="w"><div><img src="logo/logo-192.png" width="64" height="64" alt="Logo de la jeunesse d'Assomlan" style="display:block;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff;margin:0 auto 10px"><div class="marque">Jeunesse d'Assomlan</div><div class="devise">Travail — Honneur — Unité</div><h1 style="margin-top:14px">Ma situation</h1><p>Mes cotisations à la jeunesse d'Assomlan</p></div><button class="l" id="out" hidden>Se déconnecter</button></div></header>
 <main class="w">
 <section class="card" id="vLogin">
 <h2 style="margin-bottom:12px">Connexion</h2>
@@ -64,6 +65,7 @@ footer.pied a{color:#F2C58A}
 </form>
 </section>
 <div id="vMe" hidden></div>
+<div id="vCarte" hidden></div>
 </main>
 <footer class="pied">Jeunesse d'Assomlan · Travail — Honneur — Unité<br><a href="./">Retour au site de la jeunesse</a></footer>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -155,5 +157,7 @@ function show(d, err){
 }
 }
 </script>
+<style>.kc-m{display:grid;gap:12px;margin:12px 0}.kc-m img{width:100%;border-radius:12px;box-shadow:0 4px 14px rgba(15,43,69,.25)}@media(min-width:760px){.kc-m{grid-template-columns:1fr 1fr}}.kc-b{display:flex;gap:8px;flex-wrap:wrap}.kc-b .sec{background:#fff;color:var(--lagune,#0D5C63);border:1px solid currentColor}</style>
+<script src="carte-membre.js"></script>
 </body>
 </html>

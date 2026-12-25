@@ -74,6 +74,8 @@ tr.rowlink[data-bfa]:hover td{background:rgba(13,92,99,.05)}
 :where(td, th, button, a, label, .chip, .kpi, .kpis, .empty, .empty-state, .loading, .toast, .mid, .side, .sf-bot, .ev-date, .mg-jour, .mg-num, .mg-badge, .mg-dos, .mg-cov, .diapo-msg, .pic-nom, .stage, .mgk-cov, nav, footer.sf-bot) :where(p, li, dd, figcaption, .muted-p),
 [style*="text-align:center"] :where(p, li, dd, figcaption), [style*="text-align: center"] :where(p, li, dd, figcaption){text-align:inherit}
 .ca-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.ca-prev img{width:100%;border-radius:12px;box-shadow:0 4px 14px rgba(15,43,69,.25)}
+.kc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.kc-it{display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}.kc-it img{width:100%;height:auto;aspect-ratio:85.6/54;border-radius:10px;background:#16324A;box-shadow:0 3px 12px rgba(15,43,69,.22);transition:transform .2s}.kc-it:hover img{transform:translateY(-2px)}.kc-cap{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.9rem}.kc-cap .mono{color:var(--muted);font-size:.8rem}
+.auth-mark{flex-direction:column!important;align-items:center!important;justify-content:center;text-align:center!important;gap:10px!important;width:100%;margin:0 auto 18px}.auth-mark > div{text-align:center}.auth-mark b{font-size:1.35rem!important}.auth-mark span{display:block;letter-spacing:.06em}.auth-mark .logo-img{width:84px;height:84px}
 </style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
@@ -954,6 +956,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
       <span class="tab-sep">Jeunesse</span>
       <a href="#recensement" data-v="recensement"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg><span class="lbl">Recensement</span> <span class="count" id="cRec">0</span></a>
       <a href="#cv" data-v="cv"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><circle cx="10" cy="12" r="2"/><path d="M7 17c.5-1.6 1.6-2.4 3-2.4s2.5.8 3 2.4M15 12h2M15 15h2"/></svg><span class="lbl">CV des jeunes</span></a>
+      <a href="#cartes" data-v="cartes"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/><path d="M14 10h5M14 13.5h4"/></svg><span class="lbl">Cartes de membre</span></a>
       <a href="#actifs" data-v="actifs"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span class="lbl">Jeunes actifs</span> <span class="count" id="cAct">0</span></a>
       <a href="#chomage" data-v="chomage"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span class="lbl">Jeunes au chômage</span> <span class="count" id="cCho">0</span></a>
       <a href="#accompagnements" data-v="accompagnements"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg><span class="lbl">Accompagnements</span></a>
@@ -1161,10 +1164,10 @@ const SESSION_KEY = "mentorat-assomlan-session", SESSION_MAX_MIN = 30;
 /* Fonctions au sein du bureau : seules celles marquees « delivre » permettent, avec le statut d'administrateur, de delivrer les statuts. */
 const FONCTIONS = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Secrétaire général", "Secrétaire général adjoint", "Trésorier", "Trésorier adjoint", "Commissaire aux comptes", "Porte-parole", "Responsable de commission", "Adjoint au responsable de commission", "Membre de la jeunesse"];
 const FONCTIONS_DELIVRANTES = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Vice-président", "Secrétaire général"];
-const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","soutien","historique","parametres","administration"];
+const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","soutien","historique","parametres","administration"];
 /* Fonctionnalites secondaires attribuables, une a une, aux utilisateurs. */
 const PERMS = [
-  ["recensement", "Consulter le recensement, les fiches et les CV des jeunes", ["recensement", "actifs", "chomage", "cv"]],
+  ["recensement", "Consulter le recensement, les fiches et les CV des jeunes", ["recensement", "actifs", "chomage", "cv", "cartes"]],
   ["mentorat", "Consulter le tirage au sort et les binômes", ["tirage", "binomes"]],
   ["programme", "Consulter le programme et les activités", ["programme", "activites"]],
   ["accompagnements", "Consulter les accompagnements des jeunes", ["accompagnements"]],
@@ -1180,7 +1183,7 @@ const PERM = Object.fromEntries(PERMS.map(([k, l, v]) => [k, { l, v }]));
 const PERMS_DEFAUT = ["recensement", "programme"];
 const PERM_DEP = { saisieActivites:"programme", saisieRencontres:"mentorat", saisieSoutien:"soutien" };
 const VIEWS_ROLE = {
-  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","soutien","historique"],
+  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","soutien","historique"],
   admin:TOUTES_VUES, president:TOUTES_VUES
 };
 const role = () => S.session ? S.session.role : null;
@@ -1193,7 +1196,7 @@ const aPerm = p => role() === "utilisateur" && permsDe(monCompte()).includes(p);
 /* Membres de commission : menus de leur commission et informations generales seulement. */
 const VUES_GENERALES = ["tableau", "programme", "bureau"], VUES_COMMISSION = ["activites", "modules", "taches"];
 const COMM_VUES = { "Éducation et Soutien scolaire":["soutien"], "Mentorat et Insertion":["actifs", "chomage", "tirage", "binomes", "cv"],
-  "Emploi-Formation et Entrepreneuriat":["chomage", "accompagnements", "cv"], "Organisation et Relation avec la chefferie":["recensement", "actifs", "chomage", "cv"] };
+  "Emploi-Formation et Entrepreneuriat":["chomage", "accompagnements", "cv"], "Organisation et Relation avec la chefferie":["recensement", "actifs", "chomage", "cv", "cartes"] };
 const commAcces = () => [...COMMISSIONS, "Discipline et Civisme"];
 const maComm = () => role() === "commission" ? ((monCompte() || {}).commission || "") : "";
 const porteurComm = c => "Commission " + c;
@@ -1292,7 +1295,7 @@ function renderAuth(){
     : `<div class="auth-brand"><div class="logo">${logo.replace('width="54" height="54"', 'width="40" height="40"')}<span>Jeunesse ${esc(de(v) + v)}</span></div>
       <div><h2>Une jeunesse recensée, accompagnée et bien gérée.</h2><p>La plateforme de gestion de la jeunesse ${esc(de(v) + v)} : chaque jeune compte, chaque franc est justifié, chaque décision est tracée.</p></div>
       <span class="auth-slogan">Travail — Honneur — Unité</span></div>`}
-    <div class="auth-side"><div class="auth-stack">${DIAPO.length ? `<div class="auth-mark">${logo.replace('width="54" height="54"', 'width="44" height="44"')}<div><b>Jeunesse ${esc(de(v) + v)}</b><span>Travail — Honneur — Unité</span></div></div>` : ""}<div class="auth-card" id="authCard">
+    <div class="auth-side"><div class="auth-stack">${DIAPO.length ? `<div class="auth-mark">${logo.replace('width="54" height="54"', 'width="84" height="84"')}<div><b>Jeunesse ${esc(de(v) + v)}</b><span>Travail — Honneur — Unité</span></div></div>` : ""}<div class="auth-card" id="authCard">
     <div class="auth-head"><div><h2>${mode === "setup" ? "Bienvenue" : "Bon retour"}</h2><p>${mode === "setup" ? "Mise en service de la plateforme" : "Identifiez-vous pour accéder à votre espace"}</p></div></div>
     <h3>${mode === "setup" ? "Configuration de la plateforme" : "Connexion"}</h3>${body}
     ${partageHtml("auth-share")}<div class="auth-roles"><span><b>Administrateurs</b> : accès à toutes les fonctionnalités.</span><span><b>Utilisateurs</b> : fonctionnalités secondaires attribuées par le président, les vice-présidents ou le secrétaire général.</span><span><b>Commissaires aux comptes</b> : consultation de tous les états et de l'historique.</span></div>
@@ -4612,7 +4615,7 @@ function panneauDiaspora(J){
     ${L.length ? `<div class="dsp-l">${L.map(([p, n]) => `<button class="chip info" data-rpaysf="${esc(p)}">${esc(p)} · ${n}</button>`).join("")}</div>` : ""}</div>`;
 }
 
-const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","soutien","historique","parametres","administration"];
+const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","soutien","historique","parametres","administration"];
 function route(){ const h = location.hash.replace("#", ""); if (h === "modules" && S.view !== "modules") S.filters.mod = ""; S.view = VIEWS.includes(h) ? h : "tableau"; render(); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", route);
 function go(v){ if (location.hash === "#" + v) route(); else location.hash = v; }
@@ -4676,7 +4679,7 @@ function render(){
   $("#banners").innerHTML = b ? `<div style="display:grid;gap:8px;margin-bottom:16px">${b}</div>` : "";
   if (!(S.loaded.jeunes && S.loaded.binomes)) { $("#app").innerHTML = `<p class="loading">Chargement des registres…</p>`; return; }
   const ae = document.activeElement, fid = ae && ae.id, pos = ae && ae.selectionStart;
-  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, evenements:vEvenements, phototheque:vPhototheque, magazine:vMagazine, cv:vCV, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
+  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, evenements:vEvenements, phototheque:vPhototheque, magazine:vMagazine, cv:vCV, cartes:vCartes, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
   monterCarrousel();
   if (fid) { const el = document.getElementById(fid); if (el && el !== ae) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch(e) {} } }
 }
@@ -5041,7 +5044,7 @@ function openFiche(id){
           <span style="color:var(--muted);font-size:.85rem">Recensé le ${fmtDate(j.cree)}${j.origine === "Formulaire en ligne" ? " via le formulaire en ligne" : ""}${j.modifie && j.modifie !== j.cree ? ` · mis à jour le ${fmtDate(j.modifie)}` : ""}${(() => { const a = affectationDe(j.id); return a.length ? ` · Affectation : ${esc(a.map(modLabel).join(", "))}` : " · Sans affectation"; })()}</span></div></div>
       ${ment}${accompHtml(j.id)}${secs}
     </div>
-    <footer><button class="btn" id="fiClose">Fermer</button>${canDownload() ? `<button class="btn" data-badge1="${esc(j.id)}">${ICON.pdf} Badge</button>` : ""}${CAN() && !j.profVol ? `<button class="btn" data-carte="${esc(j.id)}">Carte de membre</button>` : ""}${CAN() ? `<button class="btn primary" id="fiEdit">Modifier la fiche</button>` : ""}</footer></div></div>`;
+    <footer><button class="btn" id="fiClose">Fermer</button>${canDownload() ? `<button class="btn" data-badge1="${esc(j.id)}">${ICON.pdf} Badge</button>` : ""}${!j.profVol && allowed("cartes") ? `<button class="btn" data-carte="${esc(j.id)}">Carte de membre</button>` : ""}${CAN() ? `<button class="btn primary" id="fiEdit">Modifier la fiche</button>` : ""}</footer></div></div>`;
   $("#fiClose").onclick = closeLayer; $("#fiClose").focus();
   if ($("#fiEdit")) $("#fiEdit").onclick = () => openForm(j.categorie, j.id);
 }
@@ -5115,7 +5118,7 @@ function openForm(cat, id){
       await Store.putJeune(rec);
       if (!j) journal("Recensement", `Recensement de ${rec.nom} ${rec.prenoms} (${rec.id}), situation : ${SIT[rec.categorie] || "—"}.`, rec.id);
       else { const ch = diffFiche(j, rec); if (ch.length) journal("Modification", `Fiche de ${rec.nom} ${rec.prenoms} (${rec.id}) mise à jour : ${ch.join(", ")}.`, rec.id); }
-      closeLayer(); toast(j ? "Fiche mise à jour." : `${rec.prenoms} ${rec.nom} recensé(e) sous ${rec.id}.`);
+      closeLayer(); toast(j ? "Fiche mise à jour." : `${rec.prenoms} ${rec.nom} recensé(e) sous ${rec.id}.`); if (!rec.profVol) { S.jeunes.set(rec.id, rec); proposerCarte(rec); }
     } catch(x) { $("#fmSave").disabled = false; $("#fmSave").textContent = "Enregistrer la fiche"; err(errText(x)); }
   };
 }
@@ -5338,6 +5341,48 @@ async function dessinerCarte(j, avecPhoto){
   ecrit(h, `Travail — Honneur — Unité · ${v}, Côte d'Ivoire`, W / 2, H - 30, `700 24px ${FONT}`, NAVY); h.textAlign = "left"; h.textBaseline = "alphabetic";
   return { recto:r, verso:vs };
 }
+
+/* ---------- rubrique Cartes de membre : une carte par jeune recensé, toujours à jour (dessinée à partir de la fiche) ---------- */
+const CARTE_CACHE = new Map();
+const cleCarte = j => JSON.stringify([j.id, j.nom, j.prenoms, j.categorie, j.photoAsset || "", (j.photoData || "").length, (j.photoData || "").slice(-24), fonctionCarte(j), finMandat(), debutMandat(), S.config.village]);
+const manqueCarte = j => [!photoSrc(j) && "sans photo", !j.categorie && "situation non renseignée", j.categorie === "etudiant" && "situation à préciser"].filter(Boolean);
+async function remplirCartes(){
+  if (S.remplissage) return; S.remplissage = true;
+  try { for (const im of [...document.querySelectorAll("img[data-cimg]")]) { if (!im.isConnected || im.dataset.ok) continue; const j = S.jeunes.get(im.dataset.cimg); if (!j) continue;
+      const k = cleCarte(j); let u = CARTE_CACHE.get(k);
+      if (!u) { const c = await dessinerCarte(j, true), s2 = document.createElement("canvas"); s2.width = 506; s2.height = 319; s2.getContext("2d").drawImage(c.recto, 0, 0, 506, 319); try { u = s2.toDataURL("image/jpeg", .85); } catch(e) { u = ""; } CARTE_CACHE.set(k, u); }
+      if (u) { im.src = u; im.dataset.ok = "1"; } } }
+  finally { S.remplissage = false; }
+  if ([...document.querySelectorAll("img[data-cimg]")].some(i => !i.dataset.ok)) setTimeout(remplirCartes, 300);
+}
+function cartesFiltrees(){
+  const F = S.filters, q = (F.kq || "").toLowerCase();
+  return all().filter(j => (!q || `${j.id} ${j.nom} ${j.prenoms} ${fonctionCarte(j)}`.toLowerCase().includes(q))
+    && (!F.ksit || j.categorie === F.ksit)
+    && (!F.kfo || (F.kfo === "bureau" ? M("bureau").some(m => m.jeuneId === j.id && !m.vacant) : F.kfo === "membre" ? fonctionCarte(j) === "Membre" : fonctionCarte(j) !== "Membre"))
+    && (!F.kinc || manqueCarte(j).length));
+}
+function vCartes(){
+  const J = all(), L = cartesFiltrees(), F = S.filters, inc = J.filter(j => manqueCarte(j).length).length;
+  setTimeout(remplirCartes, 0);
+  return `<section class="view">
+  <div class="view-head"><div><h2>Cartes de membre</h2><p>Chaque jeune recensé a sa carte, établie automatiquement à partir de sa fiche : elle suit toute modification du nom, de la photo, de la fonction ou de la situation. Cliquez sur une carte pour la voir en grand, la télécharger ou l'imprimer. Réservé aux comptes autorisés, jamais publié.</p></div>
+    <div class="actions">${canDownload() && L.length ? `<button class="btn primary" data-cartes2="1">Planche A4 (PDF) · ${plural(L.length, "carte")}</button>` : ""}</div></div>
+  ${J.length ? `${inc ? `<div class="panel" style="border-left:4px solid var(--ocre);padding-block:12px"><b>${plural(inc, "fiche")} à compléter</b> <span class="sub2">pour une carte complète (photo, situation).</span> <button class="btn ghost" data-kinc="1">${F.kinc ? "Afficher toutes les cartes" : "Afficher ces cartes"}</button></div>` : ""}
+  <div class="toolbar"><input type="search" id="kq" placeholder="Nom, numéro, fonction…" value="${esc(F.kq || "")}" aria-label="Rechercher une carte">
+    <select id="ksit" class="field" aria-label="Situation"><option value="">Toutes situations</option>${SITS().map(([k, l]) => `<option value="${k}" ${F.ksit === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <select id="kfo" class="field" aria-label="Fonction"><option value="">Toutes fonctions</option><option value="bureau" ${F.kfo === "bureau" ? "selected" : ""}>Membres du bureau</option><option value="fonction" ${F.kfo === "fonction" ? "selected" : ""}>Avec une fonction ou une commission</option><option value="membre" ${F.kfo === "membre" ? "selected" : ""}>Membres sans fonction</option></select>
+    <span class="num" style="color:var(--muted);font-size:.88rem">${L.length} sur ${J.length}</span></div>
+  <div class="kc-grid">${L.map(j => { const m = manqueCarte(j); return `<button class="kc-it" data-carte="${esc(j.id)}" aria-label="Carte de ${esc(full(j))}"><img data-cimg="${esc(j.id)}" alt="" width="506" height="319"><span class="kc-cap"><b>${esc(full(j))}</b><span class="mono">${esc(j.id)}</span>${m.length ? `<span class="chip warn">${esc(m.join(", "))}</span>` : ""}</span></button>`; }).join("") || `<div class="empty-state"><span>Aucune carte ne correspond à ces critères.</span></div>`}</div>`
+  : `<div class="panel"><div class="empty-state"><h3>Aucun jeune recensé</h3><span>Les cartes apparaîtront ici dès l'enregistrement des premières fiches du recensement.</span>${CAN() ? `<div style="margin-top:12px"><button class="btn primary" data-go="recensement">Aller au recensement</button></div>` : ""}</div></div>`}
+  </section>`;
+}
+function proposerCarte(j){
+  $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="pcT"><div class="sheet" style="max-width:460px"><header><h3 id="pcT">Fiche enregistrée</h3></header>
+    <div class="confirm-box"><p style="margin:0">La carte de membre de <b>${esc(full(j))}</b> est prête : elle a été établie automatiquement à partir de sa fiche.</p></div>
+    <footer><button class="btn" data-close="1">Fermer</button><button class="btn primary" id="pcVoir">Voir la carte</button></footer></div></div>`;
+  $("#pcVoir").onclick = () => openCarte([j.id]);
+}
 async function openCarte(ids){
   const J = ids.map(i => S.jeunes.get(i)).filter(j => j && !j.profVol); if (!J.length) return toast("Aucun jeune recensé à imprimer.");
   const un = J.length === 1;
@@ -5345,12 +5390,12 @@ async function openCarte(ids){
     <div class="form-body"><p class="sub2" style="margin:0 0 10px">${un ? esc(full(J[0])) : `Aperçu de la première carte : ${esc(full(J[0]))}.`} Format carte bancaire (85,6 × 54 mm), recto et verso.</p>
     <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="caPh" checked> Avec la photo</label>
     <div id="caPrev" class="ca-prev"><p class="sub2">Préparation de l'aperçu…</p></div></div>
-    <footer><button class="btn" data-close="1">Fermer</button>${un ? `<button class="btn" id="caImg">Télécharger l'image</button>` : ""}<button class="btn primary" id="caPdf">${un ? "PDF à imprimer" : "Planche A4 (PDF)"}</button></footer></div></div>`;
+    <footer><button class="btn" data-close="1">Fermer</button>${canDownload() ? `${un ? `<button class="btn" id="caImg">Télécharger l'image</button>` : ""}<button class="btn primary" id="caPdf">${un ? "PDF à imprimer" : "Planche A4 (PDF)"}</button>` : ""}</footer></div></div>`;
   const ap = async () => { const c = await dessinerCarte(J[0], $("#caPh").checked); const z = $("#caPrev"); if (!z) return; z.innerHTML = ""; [c.recto, c.verso].forEach((cv, i) => { const im = document.createElement("img"); im.alt = i ? "Verso de la carte" : "Recto de la carte"; try { im.src = cv.toDataURL("image/jpeg", .9); } catch(e) { im.alt = "Aperçu indisponible"; } z.appendChild(im); }); };
   $("#caPh").onchange = ap; ap();
   if ($("#caImg")) $("#caImg").onclick = async () => { const c = await dessinerCarte(J[0], $("#caPh").checked), o = document.createElement("canvas"); o.width = CARTE_W * 2 + 60; o.height = CARTE_H + 40; const g = o.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height); g.drawImage(c.recto, 20, 20); g.drawImage(c.verso, CARTE_W + 40, 20);
     o.toBlob(b => saveFile(`Carte-membre-${J[0].id}.png`, b, "image/png"), "image/png"); };
-  $("#caPdf").onclick = () => cartesPdf(J, $("#caPh").checked);
+  if ($("#caPdf")) $("#caPdf").onclick = () => cartesPdf(J, $("#caPh").checked);
 }
 async function cartesPdf(J, avecPhoto){
   const prog = progress(J.length > 1 ? `Cartes de membre (${J.length})` : "Carte de membre");
@@ -6586,6 +6631,8 @@ document.addEventListener("click", e => {
   if (t.dataset.badges) { genererBadges(recensementFiltre()); return; }
   if (t.dataset.carte) { openCarte([t.dataset.carte]); return; }
   if (t.dataset.cartes) { openCarte(recensementFiltre().map(j => j.id)); return; }
+  if (t.dataset.cartes2) { openCarte(cartesFiltrees().map(j => j.id)); return; }
+  if (t.dataset.kinc) { S.filters.kinc = !S.filters.kinc; render(); return; }
   if (t.dataset.badge1) { const j = S.jeunes.get(t.dataset.badge1); if (j) genererBadges([j]); return; }
   if (t.dataset.rapport && role() !== "utilisateur") { choisirPeriodeRapport(); return; }
   if (t.id === "btnSeedProg" && CAN()) { t.disabled = true; chargerProgramme(); return; }
@@ -6675,12 +6722,12 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#layer").innerHTML) closeLayer();
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("tr.rowlink")) { e.preventDefault(); if (e.target.dataset.tport !== undefined) { if (e.target.dataset.tgrp) S.filters.tgrp = e.target.dataset.tgrp; S.filters.tport = e.target.dataset.tport; render(); } else if (e.target.dataset.eleve) ficheEleve(e.target.dataset.eleve); else openFiche(e.target.dataset.fiche); } });
 document.addEventListener("input", e => { const id = e.target.id || "";
-  if (["rq", "hq", "fs", "as", "cs", "gq", "sq"].includes(id)) { S.filters[id] = e.target.value; render(); } else if (id.startsWith("q-")) { S.filters[id.slice(2)] = e.target.value; render(); } });
+  if (["kq", "rq", "hq", "fs", "as", "cs", "gq", "sq"].includes(id)) { S.filters[id] = e.target.value; render(); } else if (id.startsWith("q-")) { S.filters[id.slice(2)] = e.target.value; render(); } });
 document.addEventListener("change", async e => {
   const el = e.target, id = el.id || "";
   if (id === "restoreFile") { if (el.files[0]) restaurer(el.files[0]); el.value = ""; return; }
   if (id === "importForm") { if (el.files[0] && CAN()) importerFormulaire(el.files[0]); el.value = ""; return; }
-  if (["rsit", "rsexe", "rtr", "rdia", "rpays", "rville", "cvsit", "cvst", "htype", "hdu", "hau", "paxe", "fan", "fq", "fcaisse", "fstat", "fsens", "fcpt", "fbil", "gst", "get", "agrp", "atype", "cdisp", "cst"].includes(id)) { S.filters[id] = el.value; render(); return; }
+  if (["ksit", "kfo", "rsit", "rsexe", "rtr", "rdia", "rpays", "rville", "cvsit", "cvst", "htype", "hdu", "hau", "paxe", "fan", "fq", "fcaisse", "fstat", "fsens", "fcpt", "fbil", "gst", "get", "agrp", "atype", "cdisp", "cst"].includes(id)) { S.filters[id] = el.value; render(); return; }
   if (id === "pPort" || id === "pStat") { S.filters[id] = el.value; render(); return; }
   if (id === "sclSel") { S.filters.scl = el.value; render(); return; }
   if (id === "fq2") { S.filters.fq2 = el.checked; render(); return; }
@@ -6801,13 +6848,15 @@ document.addEventListener("click", async e => { const t = e.target.closest && e.
 S.cotisSent = {};
 let cotisT = null;
 function planSyncEspaces(){ clearTimeout(cotisT); cotisT = setTimeout(syncEspaces, 2500); }
+function carteEspace(j){ const ph = j.photoData && j.photoData.length < 400000 ? j.photoData : "";
+  return { nom:j.nom || "", prenoms:j.prenoms || "", situation:SIT[j.categorie] || "", fonction:fonctionCarte(j), valide:finMandat() || "", mandat:anneeMandat() || "", village:S.config.village || "Assomlan", photo:ph }; }
 async function syncEspaces(){
   if (!window.FB || S.mode !== "db" || !S.session || !CAN() || S.canWrite === false) return;
   if (!S.loaded.jeunes || !(S.modLoaded && S.modLoaded.operations)) return;
   for (const j of all()) {
     if (!j.espace || !j.espace.uid) continue;
     const c = cotisDe(j), d = { jeuneId:j.id, nom:full(j), mensuel:cotisMensuel(), debut:cotisDebut(), paye:c.paye, codeExpire:j.espace.codeExpire || 0,
-      versements:c.V.map(o => ({ date:String(o.date).slice(0, 10), num:o.num || "", montant:+o.montant || 0 })) };
+      versements:c.V.map(o => ({ date:String(o.date).slice(0, 10), num:o.num || "", montant:+o.montant || 0 })), carte:carteEspace(j) };
     const k = JSON.stringify(d); if (S.cotisSent[j.espace.uid] === k) continue;
     try { await FB.majEspace(j.espace.uid, { ...d, majLe:today() }); S.cotisSent[j.espace.uid] = k; } catch(e) {}
   }
