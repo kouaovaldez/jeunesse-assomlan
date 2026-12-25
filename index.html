@@ -128,6 +128,7 @@
 .mg-cov-lines b{font-size:.95rem}
 .mg-cov-dev{font-size:.78rem;color:rgba(255,255,255,.7)!important;margin-top:4px!important}
 @media (max-width:760px){.mg-cov{min-height:0;aspect-ratio:auto}.mg-cov-top{padding:14px 16px}.mg-cov-bot{padding:150px 16px 14px}.mg-badge{width:92px;height:92px;right:14px;top:120px}.mg-badge b{font-size:1.7rem}.mg-badge span{font-size:.58rem}.mg-cov-lines{grid-template-columns:1fr;gap:8px}}
+.mg-coms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.mg-com{background:var(--surface-2,#F1F5F5);border-radius:10px;padding:12px 14px}.mg-com p{margin:6px 0 0}
 .mg-manque summary{cursor:pointer}.mg-manque ul{margin:8px 0;padding-left:20px}
 @media (max-width:760px){.mg-une{grid-template-columns:1fr}.mg-une h3{font-size:1.6rem}.mg-mast b{font-size:1.5rem}.mg > :not(.mg-mast):not(.mg-une):not(.mg-cov){margin-left:14px;margin-right:14px}.mg-fiche{float:none;width:auto;margin:0 0 10px}.mg-rdv{grid-template-columns:54px minmax(0,1fr)}.mg-rdv .mg-fig.aff{grid-column:2;max-width:160px}.mg-som a span{min-width:0}.mg-fig.une img{min-height:220px}}
 </style>
@@ -3158,18 +3159,35 @@ document.addEventListener("change", e => { if (e.target && e.target.id === "bmod
 /* ---------- photos : phototheque, diaporama, affiches. Les photos publiees avec le site (dossier photos/) sont visibles de tous ; celles ajoutees depuis le site sont reservees aux comptes connectes. ---------- */
 /* ----------  : phototheque, diaporama d'accueil, affiches des evenements ---------- */
 /* Deux collections : « photos » (vignette et informations, legere) et « photosHD » (image en grand, chargee a la demande). */
-const PH = { docs:new Map(), charge:false, ecoute:null, hd:new Map(), idx:0, timer:null, masquees:new Set(), horsAccueil:new Set(), mq:false };
+const PH = { docs:new Map(), charge:false, ecoute:null, hd:new Map(), idx:0, timer:null, masquees:new Set(), horsAccueil:new Set(), legendes:{}, mq:false };
 /* Photos publiees avec le site : sans metadonnees (ni position GPS) et sans aucun nom d'enfant. Retrait : bouton « Retirer du site » (liste public/amorce). */
+/* Legendes : ce que montre chaque photo, sans nom ni identite. */
+const LEG_NOEL = [
+  "Les boîtes du goûter, alignées sur la table, prêtes à être servies aux enfants.",
+  "Deux écolières posent avec leur kit scolaire, accompagnées d'un adulte.",
+  "Sous la tente, les organisateurs au milieu des tout-petits de la maternelle, goûter en main.",
+  "Trois élèves récompensés montrent fièrement leur kit scolaire.",
+  "Prise de parole au micro devant les enfants réunis au bord de l'eau.",
+  "Les kits scolaires préparés pour les meilleurs élèves : cahiers, crayons de couleur et fournitures.",
+  "Les invités suivent la cérémonie, installés à l'ombre des abris.",
+  "Trois élèves récompensés reçoivent leur kit scolaire.",
+  "Parents et invités assistent à la fête, assis face à l'espace des enfants.",
+  "Au premier rang, parents et invités suivent la remise des cadeaux.",
+  "Photo de groupe : les enfants posent avec leurs cadeaux et leur goûter autour des organisateurs.",
+  "Cadeaux levés au-dessus des têtes : la joie des enfants au moment de la distribution.",
+  "Une fillette de la maternelle repart avec son paquet cadeau.",
+  "Un petit garçon reçoit son cadeau des mains d'une organisatrice."
+];
 const FX_NOEL = { t:"Arbre de Noël de la jeunesse", s:"Samedi 19 décembre 2026 · enfants de la maternelle et 3 meilleurs élèves de chaque classe du primaire" };
 const PHOTOS_FIXES = [
-  ...Array.from({ length:14 }, (_, k) => { const n = String(k + 1).padStart(2, "0"); return { id:"FX-noel-" + n, act:"ACT-REPRISE-02", f:"noel-" + n, accueil:true, ...FX_NOEL }; }),
+  ...LEG_NOEL.map((lg, k) => { const n = String(k + 1).padStart(2, "0"); return { id:"FX-noel-" + n, act:"ACT-REPRISE-02", f:"noel-" + n, accueil:true, ...FX_NOEL, s:lg, lg }; }),
   { id:"FX-aff-noel", act:"ACT-REPRISE-02", f:"affiche-arbre-de-noel", affiche:true, accueil:true, t:"Affiche de l'arbre de Noël", s:"Samedi 19 décembre 2026 à 14h00 · Maquis Lune de Miel" },
-  { id:"FX-balai-2312", act:"ACT-REPRISE-03", f:"coup-de-balai-2026-12-23", accueil:true, t:"Opération coup de balai", s:"Mercredi 23 décembre 2026" },
+  { id:"FX-balai-2312", act:"ACT-REPRISE-03", f:"coup-de-balai-2026-12-23", accueil:true, t:"Opération coup de balai", s:"Mercredi 23 décembre 2026 · balais en main, les jeunes nettoient une rue du village", lg:"Balais en main, des jeunes nettoient une rue du village." },
   { id:"FX-aff-tournoi", act:"ACT-REPRISE-04", f:"affiche-tournoi-unite", affiche:true, accueil:true, t:"Tournoi de l'Unité, maracana de nuit", s:"Samedi 26 décembre 2026 à partir de 18h00" },
   { id:"FX-aff-dons", act:"ACT-REPRISE-05", f:"affiche-remise-des-dons", affiche:true, accueil:true, t:"Remise des dons", s:"Dimanche 27 décembre 2026 à 14h00" },
   { id:"FX-aff-invest", act:"ACT-REPRISE-06", f:"affiche-investiture", affiche:true, accueil:true, t:"Investiture du Président des jeunes", s:"Samedi 13 février 2027" },
-  { id:"FX-pagne-invest", act:"ACT-REPRISE-06", f:"pagne-investiture", t:"Pagne de l'investiture", s:"2 200 F CFA le morceau" }
-].map((p, k) => ({ affiche:false, accueil:false, ...p, legende:p.affiche || p.id === "FX-pagne-invest" ? p.t : "", mini:"photos/mini/" + p.f + ".jpg", src:"photos/" + p.f + ".jpg", fixe:true, ordre:k - 1000 }));
+  { id:"FX-pagne-invest", act:"ACT-REPRISE-06", f:"pagne-investiture", t:"Pagne de l'investiture", s:"2 200 F CFA le morceau", lg:"Le pagne de l'investiture du Président, disponible à 2 200 F CFA le morceau." }
+].map((p, k) => ({ affiche:false, accueil:false, ...p, legende:p.lg || (p.affiche || p.id === "FX-pagne-invest" ? p.t : ""), mini:"photos/mini/" + p.f + ".jpg", src:"photos/" + p.f + ".jpg", fixe:true, ordre:k - 1000 }));
 const DIAPO_BASE = DIAPO.slice();
 function diapoPhotos(){ /* page de connexion (publique) : photos publiees d'abord, puis les images d'origine */
   const L = PHOTOS_FIXES.filter(p => p.accueil && !PH.masquees.has(p.id) && !PH.horsAccueil.has(p.id)).map(p => ({ t:p.t, s:p.s, src:p.src, mini:p.mini, pos:"50% 40%", nom:true }));
@@ -3178,7 +3196,7 @@ function diapoPhotos(){ /* page de connexion (publique) : photos publiees d'abor
 }
 diapoPhotos();
 async function chargerMasquees(){
-  try { const r = await S.db.doc("public/amorce").get(), d = r && r.exists ? r.data() || {} : {}; PH.masquees = new Set(d.photosMasquees || []); PH.horsAccueil = new Set(d.photosHorsAccueil || []); } catch(e) { return; }
+  try { const r = await S.db.doc("public/amorce").get(), d = r && r.exists ? r.data() || {} : {}; PH.masquees = new Set(d.photosMasquees || []); PH.horsAccueil = new Set(d.photosHorsAccueil || []); PH.legendes = d.legendes || {}; } catch(e) { return; }
   if (diapoPhotos() && !S.session && $("#diapo") && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) { S.authShown = null; render(); }
   else if (S.session && ["tableau", "phototheque", "evenements"].includes(S.view)) render();
 }
@@ -3192,8 +3210,9 @@ function ecouterPhotos(){
   if (PH.ecoute || !S.db || S.mode !== "db") return;
   PH.ecoute = true; S.db.collection("photos").onSnapshot(s => { PH.docs = new Map(s.docs.map(d => [d.id, { ...d.data(), id:d.id }])); PH.charge = true; if (["tableau", "phototheque", "evenements"].includes(S.view)) render(); }, () => { PH.charge = true; });
 }
-const photoPar = id => PHOTOS_FIXES.find(p => p.id === id && !PH.masquees.has(p.id)) || PH.docs.get(id);
-const photos = () => [...PHOTOS_FIXES.filter(p => !PH.masquees.has(p.id)).map(p => ({ ...p, accueil:p.accueil && !PH.horsAccueil.has(p.id) })), ...PH.docs.values()].sort((a, b) => (a.ordre || 0) - (b.ordre || 0) || String(a.le || "").localeCompare(String(b.le || "")));
+const fxLeg = p => PH.legendes[p.id] != null ? { ...p, legende:PH.legendes[p.id] } : p;
+const photoPar = id => { const f = PHOTOS_FIXES.find(p => p.id === id && !PH.masquees.has(p.id)); return f ? fxLeg(f) : PH.docs.get(id); };
+const photos = () => [...PHOTOS_FIXES.filter(p => !PH.masquees.has(p.id)).map(p => ({ ...fxLeg(p), accueil:p.accueil && !PH.horsAccueil.has(p.id) })), ...PH.docs.values()].sort((a, b) => (a.ordre || 0) - (b.ordre || 0) || String(a.le || "").localeCompare(String(b.le || "")));
 const photosDe = actId => photos().filter(p => p.act === actId);
 const photosAccueil = () => photos().filter(p => p.accueil && !p.affiche);
 const afficheDe = actId => photosDe(actId).find(p => p.affiche);
@@ -3232,13 +3251,16 @@ async function voirPhoto(id, liste){
   const L = liste && liste.length ? liste : photos().map(p => p.id); let i = Math.max(0, L.indexOf(id));
   const dessiner = async () => { const p0 = photoPar(L[i]); if (!p0) return; const p = p0.fixe ? { ...p0, accueil:p0.accueil && !PH.horsAccueil.has(p0.id) } : p0; const a = S.mod.activites.get(p.act);
     $("#phView").innerHTML = `<div class="phv-top"><span>${esc(a ? `${a.titre || a.type} · ${fmtDate(a.date)}` : "")}${p.legende ? ` — ${esc(p.legende)}` : ""}</span><span class="num">${i + 1}/${L.length}</span>
-      ${CAN() ? `<button class="btn ghost" data-phacc="${esc(p.id)}">${p.accueil ? "Retirer de l'accueil" : "Mettre à l'accueil"}</button><button class="btn ghost" data-phdel="${esc(p.id)}">${p.fixe ? "Retirer du site" : "Supprimer"}</button>` : ""}<button class="btn ghost" data-phclose="1" aria-label="Fermer">✕</button></div>
+      ${CAN() ? `<button class="btn ghost" data-phacc="${esc(p.id)}">${p.accueil ? "Retirer de l'accueil" : "Mettre à l'accueil"}</button><button class="btn ghost" data-phleg="${esc(p.id)}">Légende</button><button class="btn ghost" data-phdel="${esc(p.id)}">${p.fixe ? "Retirer du site" : "Supprimer"}</button>` : ""}<button class="btn ghost" data-phclose="1" aria-label="Fermer">✕</button></div>
       <button class="phv-nav prev" data-phnav="-1" aria-label="Photo précédente">‹</button><img src="${p.fixe ? p.src : p.mini}" alt="${esc(p.legende || (a && a.titre) || "Photo")}" id="phImg"><button class="phv-nav next" data-phnav="1" aria-label="Photo suivante">›</button>`;
     if (p.fixe) return; const hd = await photoHD(p.id).catch(() => null); const im = $("#phImg"); if (hd && im && L[i] === p.id) im.src = hd; };
   let v = $("#phView"); if (!v) { v = document.createElement("div"); v.id = "phView"; v.className = "phv"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); document.body.appendChild(v); }
-  v.onclick = async e => { const t = e.target.closest("[data-phnav],[data-phclose],[data-phdel],[data-phacc]") || (e.target === v ? { dataset:{ phclose:1 } } : null); if (!t) return;
+  v.onclick = async e => { const t = e.target.closest("[data-phnav],[data-phclose],[data-phdel],[data-phacc],[data-phleg]") || (e.target === v ? { dataset:{ phclose:1 } } : null); if (!t) return;
     if (t.dataset.phclose) { v.remove(); document.removeEventListener("keydown", clav); return; }
     if (t.dataset.phnav) { i = (i + +t.dataset.phnav + L.length) % L.length; dessiner(); return; }
+    if (t.dataset.phleg && CAN()) { const p = photoPar(t.dataset.phleg); if (!p) return; const n = prompt("Légende de la photo (ce que l'on y voit, sans nom d'enfant) :", p.legende || ""); if (n == null) return; const lg = n.trim().slice(0, 200);
+      if (p.fixe) { PH.legendes = { ...PH.legendes, [p.id]:lg }; if (S.mode === "db") await S.db.doc("public/amorce").update({ legendes:PH.legendes }); } else { await S.db.doc("photos/" + p.id).set({ ...p, legende:lg }); PH.docs.set(p.id, { ...p, legende:lg }); }
+      journal("Activité", "Légende de photo modifiée."); dessiner(); return; }
     if (t.dataset.phacc && CAN()) { const fx = PHOTOS_FIXES.find(q => q.id === t.dataset.phacc); if (fx) { await majListePublique("photosHorsAccueil", fx.id, !PH.horsAccueil.has(fx.id)); journal("Activité", PH.horsAccueil.has(fx.id) ? "Photo retirée du diaporama de l'accueil." : "Photo remise dans le diaporama de l'accueil."); dessiner(); return; } const p = PH.docs.get(t.dataset.phacc); await S.db.doc("photos/" + p.id).set({ ...p, accueil:!p.accueil }); PH.docs.set(p.id, { ...p, accueil:!p.accueil }); dessiner(); return; }
     if (t.dataset.phdel && CAN() && PHOTOS_FIXES.some(q => q.id === t.dataset.phdel)) { if (!confirm("Retirer cette photo du site ? Elle ne sera plus affichée nulle part, ni sur la page d'accueil publique.")) return; await majListePublique("photosMasquees", t.dataset.phdel, true); journal("Activité", "Photo retirée du site."); L.splice(i, 1); if (!L.length) { v.remove(); return; } i = i % L.length; dessiner(); return; }
     if (t.dataset.phdel && CAN() && confirm("Supprimer définitivement cette photo ?")) { const pid = t.dataset.phdel; await S.db.doc("photos/" + pid).delete(); await S.db.doc("photosHD/" + pid).delete().catch(() => {}); journal("Activité", "Photo supprimée de la photothèque."); L.splice(i, 1); if (!L.length) { v.remove(); return; } i = i % L.length; dessiner(); } };
@@ -3375,10 +3397,34 @@ const nbPart = a => (+a.hommes || 0) + (+a.femmes || 0);
 const phrase1 = s => { const t = String(s || "").trim(); if (!t) return ""; const m = /^(.{40,220}?[.!?])(\s|$)/.exec(t); return m ? m[1] : t.length > 220 ? t.slice(0, 217).replace(/\s+\S*$/, "") + "…" : t; };
 const chapo = a => [maj1(dateLongue(a)), a.lieu, piloteActivite(a) ? "sous le pilotage de la " + modLabel(piloteActivite(a)).replace(/^Commission/, "commission") : ""].filter(Boolean).join(" · ");
 const legendePh = (p, a) => p.legende || (a ? `${a.titre || a.type} · ${dateCourte(a)}` : "");
+
+const DATE_FR = iso => iso ? new Date(dayOf(iso) + "T00:00:00").toLocaleDateString("fr-FR", { day:"numeric", month:"long", year:"numeric" }).replace(/^1 /, "1er ") : "";
+const laCom = k => modLabel(k).replace(/^Commission/, "commission");
+const attribDe = k => { if (!k || typeof BUREAU_DATA === "undefined") return null; const L = modLabel(k), a = (BUREAU_DATA.attrib || []).find(x => x.titre === L || x.titre.startsWith(L));
+  return a ? { titre:L, mission:a.mission || "", attrib:(a.attrib || []).filter(z => !/veille/i.test(z)).map(z => z.replace(/\s*[;.]\s*$/, "")) } : null; };
+const motsCles = a => { const t = `${a.titre || ""} ${a.type || ""}`.toLowerCase(), L = t.split(/[^a-zàâçéèêëîïôûùüÿœ]+/).filter(w => w.length > 5 && !["opération","activité","village","assomlan","édition","autres"].includes(w));
+  if (/balai|propre|nettoy|salubr/.test(t)) L.push("nettoyage", "propre"); if (/noël|enfant/.test(t)) L.push("enfants"); if (/tournoi|match|sport|maracana/.test(t)) L.push("tournoi"); if (/don|solidar/.test(t)) L.push("volontariat", "aide"); if (/investiture/.test(t)) L.push("représenter"); return L; };
+const phraseCommission = a => { const k = piloteActivite(a), c = attribDe(k); if (!c) return ""; const K = motsCles(a), at = c.attrib.find(z => K.some(w => z.toLowerCase().includes(w)));
+  return `Cette action relève de la ${laCom(k)}.${c.mission ? " " + c.mission.replace(/^Elle /, "Cette commission ").replace(/^Il /, "Il ") : ""}${at ? ` Parmi ses attributions : ${at}.` : ""}`; };
+const serieMag = a => { const deb = debutMandat(), L = M("activites").filter(actVisible).filter(b => b.id !== a.id && b.type === a.type && (a.type !== "Autre activité" || (b.titre || "") === (a.titre || "")) && dayOf(b.date) < dayOf(a.date) && (!deb || dayOf(b.date) >= deb)).sort((x, y) => dayOf(x.date).localeCompare(dayOf(y.date)));
+  if (!L.length) return ""; const n = L.length + 1; return `C'est la ${n === 2 ? "deuxième" : n === 3 ? "troisième" : n + "e"} action de ce type depuis l'élection du bureau, après ${L.map(b => `celle du ${DATE_FR(b.date)}`).join(", ")}.`; };
+const corpsMag = (a, avenir) => { const P = [];
+  if (a.compteRendu) P.push(...String(a.compteRendu).split(/\n+/).map(z => z.trim()).filter(Boolean));
+  else if (!avenir) P.push(`${maj1(dateLongue(a))}, « ${a.titre || a.type} » a eu lieu${a.lieu ? ` à ${a.lieu}` : ""}${piloteActivite(a) ? `, sous le pilotage de la ${laCom(piloteActivite(a))}` : ""}.`);
+  if (!avenir && nbPart(a)) P.push(`${fmtN(nbPart(a))} participants ont été comptés${+a.femmes ? `, dont ${fmtN(+a.femmes)} filles et femmes` : ""}.`);
+  if (!avenir && a.quantite && a.unite && !(a.chiffresCles || []).length) P.push(`Résultat : ${fmtN(a.quantite)} ${a.unite}.`);
+  if (a.decisions) P.push("Décisions et suites : " + a.decisions);
+  if (!avenir) { const sr = serieMag(a); if (sr) P.push(sr); }
+  const c = phraseCommission(a); if (c) P.push(c); return P; };
+const mandatMag = () => { const t = today(), deb = debutMandat(), inst = S.config.installation, fin = finMandat(), P = [];
+  if (deb) P.push(`Le bureau de la jeunesse a été élu le ${DATE_FR(deb)}${fin ? `, pour un mandat qui s'achèvera le ${DATE_FR(fin)}` : ""}.`);
+  if (inst) { const j = Math.round((new Date(inst + "T00:00:00") - new Date(t + "T00:00:00")) / 864e5); P.push(j > 0 ? `L'investiture du Président aura lieu le ${DATE_FR(inst)}, dans ${plural(j, "jour")}. Le plan d'actions du bureau démarre à cette date.` : j === 0 ? "L'investiture du Président a lieu aujourd'hui." : `Le Président a été investi le ${DATE_FR(inst)}.`); }
+  const A = actions(), R = A.filter(a => a.realiseLe); if (A.length) P.push(`Le programme du mandat compte ${plural(A.length, "action")} ; ${R.length ? `${plural(R.length, "action")} ${R.length > 1 ? "sont réalisées" : "est réalisée"} à ce jour` : "aucune n'est encore marquée comme réalisée"}.`);
+  return P; };
 function donneesMag(m){
   const d1 = m + "-01", d2 = finMois(m), t = today(), A = M("activites").filter(actVisible);
   const faites = A.filter(a => dayOf(a.date) >= d1 && dayOf(a.date) <= d2 && dayOf(a.date) <= t).sort((x, y) => dayOf(x.date).localeCompare(dayOf(y.date)));
-  const finAVenir = finMois(moisPlus(m, 1)), debut = d2 < t ? moisPlus(m, 1) + "-01" : t;
+  const finAVenir = finMois(moisPlus(m, 2)), debut = d2 < t ? moisPlus(m, 1) + "-01" : t;
   const avenir = A.filter(a => { const d = dayOf(a.date); return d >= debut && d <= finAVenir && !faites.includes(a) && !(d2 >= t && d <= t); }).sort((x, y) => (dayOf(x.date) + (x.heure || "")).localeCompare(dayOf(y.date) + (y.heure || "")));
   const realisees = actions().filter(a => a.realiseLe && dayOf(a.realiseLe) >= d1 && dayOf(a.realiseLe) <= d2);
   const phDe = a => photosDe(a.id).filter(p => !p.affiche);
@@ -3396,14 +3442,18 @@ function donneesMag(m){
   const manque = [];
   faites.forEach(a => { const n = a.titre || a.type; if (!a.compteRendu) manque.push(`le compte rendu de « ${n} »`); if (!nbPart(a)) manque.push(`le nombre de participants de « ${n} »`); if (!phDe(a).length) manque.push(`des photos de « ${n} »`); });
   avenir.forEach(a => { const n = a.titre || a.type; if (!afficheDe(a.id)) manque.push(`l'affiche de « ${n} »`); if (!a.lieu || a.lieu === "Assomlan") manque.push(`le lieu précis de « ${n} »`); });
-  const sommaire = [une && ["reportage", "Grand reportage", une.titre || une.type], chiffres.length && ["chiffres", "Le mois en chiffres", ""], articles.length && ["actus", "Actualités des commissions", articles.map(a => a.titre || a.type).join(" · ")], (breves.length || realisees.length) && ["breves", "En bref", ""], avenir.length && ["agenda", "Agenda", avenir.map(a => a.titre || a.type).join(" · ")], galerie.length && ["images", "Le mois en images", ""]].filter(Boolean);
+  const sommaire = [une && ["reportage", "Grand reportage", une.titre || une.type], chiffres.length && ["chiffres", "Le mois en chiffres", ""], articles.length && ["actus", "Actualités des commissions", articles.map(a => a.titre || a.type).join(" · ")], (breves.length || realisees.length) && ["breves", "En bref", ""], avenir.length && ["agenda", "Agenda", avenir.map(a => a.titre || a.type).join(" · ")], m === MAG_DEBUT && debutMandat() && A.some(a => dayOf(a.date) >= debutMandat() && dayOf(a.date) < d1) && ["depuis", "Depuis l'élection", ""], [...new Set([...faites, ...avenir].map(a => piloteActivite(a)).filter(Boolean))].length && ["coms", "Les commissions en action", ""], ["mandat", "Le mandat en bref", ""], galerie.length && ["images", "Le mois en images", ""]].filter(Boolean);
   const court = l => String(l).replace(/\s*\(.*$/, "");
   const ucl = une ? (une.chiffresCles || []).filter(c => +c[0] > 0) : [];
   const badge = ucl[0] ? { n:ucl[0][0], l:court(ucl[0][1]) } : null;
   const couvTitre = une ? une.titre || une.type : avenir.length ? "Ce mois-ci, l'agenda de la jeunesse" : "Le mois de la jeunesse";
   const couvAcc = une ? (ucl.length ? `${ucl.map(c => `${fmtN(c[0])} ${court(c[1])}`).join(", ").replace(/, ([^,]*)$/, " et $1")} : retour sur la journée du ${new Date(dayOf(une.date) + "T00:00:00").toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" })}.` : phrase1(une.compteRendu) || chapo(une)) : avenir.length ? `${plural(avenir.length, "rendez-vous")} à noter : ${avenir.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(", ")}.` : "";
   const couvLignes = [...articles.map(a => [rubrique(piloteActivite(a)), a.titre || a.type]), ...avenir.slice(0, 2).map(a => ["Agenda", `${a.titre || a.type}, ${dateCourte(a)}`]), ...(galerie.length ? [["En images", `${plural(galerie.length, "photo")} du mois`]] : [])].slice(0, 3);
-  return { couvTitre, couvAcc, couvLignes, badge, d1, d2, faites, avenir, realisees, une, articles, breves, repPh, artPh, galerie, couv, parMod:[...parMod].sort((x, y) => y[1] - x[1]), chiffres, manque, sommaire, phDe };
+  const deb = debutMandat(), depuis = m === MAG_DEBUT && deb ? A.filter(a => dayOf(a.date) >= deb && dayOf(a.date) < d1).sort((x, y) => dayOf(x.date).localeCompare(dayOf(y.date))) : [];
+  const finEch = finMois(moisPlus(m, 2)), echeances = actions().filter(a => !/F CFA|caisse|reçu|cotis|plateforme|budget|trésor/i.test(a.action || "") && !a.realiseLe && echeanceAction(a) && echeanceAction(a) >= (t > d1 ? t : d1) && echeanceAction(a) <= finEch).sort((x, y) => echeanceAction(x).localeCompare(echeanceAction(y)));
+  const mods = [...new Set([...faites, ...avenir].map(a => piloteActivite(a)).filter(Boolean))].map(k => ({ k, c:attribDe(k), faits:faites.filter(a => piloteActivite(a) === k), avenir:avenir.filter(a => piloteActivite(a) === k) }));
+  const mandat = mandatMag(), avPh = new Map(avenir.map(a => [a.id, photosDe(a.id).filter(p => !p.affiche)]));
+  return { depuis, echeances, mods, mandat, avPh, couvTitre, couvAcc, couvLignes, badge, d1, d2, faites, avenir, realisees, une, articles, breves, repPh, artPh, galerie, couv, parMod:[...parMod].sort((x, y) => y[1] - x[1]), chiffres, manque, sommaire, phDe };
 }
 function vMagazine(){
   ecouterPhotos();
@@ -3425,14 +3475,17 @@ function vMagazine(){
   ${x.sommaire.length > 1 ? `<nav class="mg-som" aria-label="Sommaire"><b>Sommaire</b>${x.sommaire.map(([id, t, d]) => `<a href="#mg-${id}" data-mgjump="${id}"><span>${esc(t)}</span>${d ? `<small>${esc(d)}</small>` : ""}</a>`).join("")}</nav>` : ""}
   ${U ? `${sec("reportage", "Grand reportage")}<div class="mg-art grand"><span class="mg-kicker">${esc(rubrique(piloteActivite(U)))}</span><h3>${esc(U.titre || U.type)}</h3><p class="mg-chapo">${esc(chapo(U))}</p>
     <aside class="mg-fiche"><b>L'essentiel</b><dl><dt>Date</dt><dd>${esc(maj1(dateLongue(U)))}</dd>${U.lieu ? `<dt>Lieu</dt><dd>${esc(U.lieu)}</dd>` : ""}${piloteActivite(U) ? `<dt>Pilote</dt><dd>${esc(modLabel(piloteActivite(U)))}</dd>` : ""}${nbPart(U) ? `<dt>Participants</dt><dd>${fmtN(nbPart(U))}${+U.femmes ? `, dont ${fmtN(+U.femmes)} filles et femmes` : ""}</dd>` : ""}${(U.chiffresCles || []).map(c => `<dt>Bilan</dt><dd>${fmtN(c[0])} ${esc(c[1])}</dd>`).join("")}${x.phDe(U).length ? `<dt>Photos</dt><dd>${x.phDe(U).length}</dd>` : ""}</dl></aside>
-    ${U.compteRendu ? `<p class="mg-corps">${esc(U.compteRendu)}</p>` : ""}${U.decisions ? `<p class="mg-corps"><b>Décisions et suites : </b>${esc(U.decisions)}</p>` : ""}
+    ${corpsMag(U).map(p => `<p class="mg-corps">${esc(p)}</p>`).join("")}
     ${x.repPh.length ? `<div class="mg-photos n${Math.min(x.repPh.length, 5)}">${x.repPh.map(p => fig(p, U)).join("")}</div>` : ""}</div>` : ""}
   ${x.chiffres.length ? `${sec("chiffres", "Le mois en chiffres")}<div class="mg-chiffres">${x.chiffres.map(([n, l]) => `<div><b>${fmtN(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : ""}
-  ${x.articles.length ? `${sec("actus", "Actualités des commissions")}${x.articles.map(a => `<div class="mg-art"><span class="mg-kicker">${esc(rubrique(piloteActivite(a)))}</span><h4>${esc(a.titre || a.type)}</h4><p class="mg-chapo">${esc(chapo(a))}</p>${a.compteRendu ? `<p class="mg-corps">${esc(a.compteRendu)}</p>` : ""}${nbPart(a) ? `<p class="mg-corps">${fmtN(nbPart(a))} participants.</p>` : ""}
+  ${x.articles.length ? `${sec("actus", "Actualités des commissions")}${x.articles.map(a => `<div class="mg-art"><span class="mg-kicker">${esc(rubrique(piloteActivite(a)))}</span><h4>${esc(a.titre || a.type)}</h4><p class="mg-chapo">${esc(chapo(a))}</p>${corpsMag(a).map(p => `<p class="mg-corps">${esc(p)}</p>`).join("")}
     ${(x.artPh.get(a.id) || []).length ? `<div class="mg-photos n${Math.min(3, x.artPh.get(a.id).length)}">${x.artPh.get(a.id).map(p => fig(p, a)).join("")}</div>` : ""}</div>`).join("")}` : ""}
   ${x.breves.length || x.realisees.length ? `${sec("breves", "En bref")}<div class="mg-breves">${x.breves.map(a => `<p><b>${esc(dateCourte(a))}</b> — <span>${esc(a.titre || a.type)}</span>${a.lieu ? `, ${esc(a.lieu)}` : ""}${piloteActivite(a) ? ` <small>(${esc(rubrique(piloteActivite(a)))})</small>` : ""}.</p>`).join("")}
     ${x.realisees.map(a => `<p><b>Programme</b> — <span>${esc(a.action)}</span> : action réalisée le ${fmtDate(a.realiseLe)}${piloteAction(a) ? ` <small>(${esc(rubrique(piloteAction(a)))})</small>` : ""}.</p>`).join("")}</div>` : ""}
-  ${x.avenir.length ? `${sec("agenda", "Agenda")}<div class="mg-agenda">${x.avenir.map(a => { const d = new Date(dayOf(a.date) + "T00:00:00"), af = afficheDe(a.id); return `<div class="mg-rdv"><div class="mg-jour"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString("fr-FR", { month:"short" }))}</span></div><div class="mg-rdv-t"><span class="mg-kicker">${esc(rubrique(piloteActivite(a)))}</span><h4>${esc(a.titre || a.type)}</h4><p>${esc([maj1(d.toLocaleDateString("fr-FR", { weekday:"long" })) + (a.heure ? ` à ${a.heure.replace(":", "h")}` : ""), a.lieu].filter(Boolean).join(" · "))}</p>${a.compteRendu ? `<p class="sub2">${esc(phrase1(a.compteRendu))}</p>` : ""}</div>${af ? fig(af, a, "mg-fig aff") : ""}</div>`; }).join("")}</div>` : ""}
+  ${x.avenir.length ? `${sec("agenda", "Agenda")}<div class="mg-agenda">${x.avenir.map(a => { const d = new Date(dayOf(a.date) + "T00:00:00"), af = afficheDe(a.id); return `<div class="mg-rdv"><div class="mg-jour"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString("fr-FR", { month:"short" }))}</span></div><div class="mg-rdv-t"><span class="mg-kicker">${esc(rubrique(piloteActivite(a)))}</span><h4>${esc(a.titre || a.type)}</h4><p>${esc([maj1(d.toLocaleDateString("fr-FR", { weekday:"long" })) + (a.heure ? ` à ${a.heure.replace(":", "h")}` : ""), a.lieu].filter(Boolean).join(" · "))}</p>${corpsMag(a, true).map(p => `<p class="mg-corps" style="margin:6px 0">${esc(p)}</p>`).join("")}${(x.avPh.get(a.id) || []).length ? `<div class="mg-photos n${Math.min(3, x.avPh.get(a.id).length)}" style="max-width:420px">${x.avPh.get(a.id).map(p => fig(p, a)).join("")}</div>` : ""}</div>${af ? fig(af, a, "mg-fig aff") : ""}</div>`; }).join("")}</div>` : ""}
+  ${x.depuis.length ? `${sec("depuis", "Depuis l'élection")}<div class="mg-breves"><p class="mg-corps" style="border:0;padding:0">Avant ce premier numéro, la jeunesse avait déjà agi :</p>${x.depuis.map(a => `<p><b>${esc(DATE_FR(a.date))}</b> — <span>${esc(a.titre || a.type)}</span>${a.lieu ? `, ${esc(a.lieu)}` : ""}${piloteActivite(a) ? ` <small>(${esc(rubrique(piloteActivite(a)))})</small>` : ""}.${a.compteRendu ? ` ${esc(a.compteRendu)}` : ""}</p>`).join("")}</div>` : ""}
+  ${x.mods.length ? `${sec("coms", "Les commissions en action")}<div class="mg-coms">${x.mods.map(o => `<div class="mg-com"><h4>${esc(modLabel(o.k))}</h4>${o.c && o.c.mission ? `<p class="mg-corps">${esc(o.c.mission)}</p>` : ""}${o.faits.length ? `<p><b>Ce mois-ci :</b> ${esc(o.faits.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; "))}.</p>` : ""}${o.avenir.length ? `<p><b>À venir :</b> ${esc(o.avenir.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; "))}.</p>` : ""}</div>`).join("")}</div>` : ""}
+  ${sec("mandat", "Le mandat en bref")}${x.mandat.map(p => `<p class="mg-corps">${esc(p)}</p>`).join("")}${x.echeances.length ? `<p class="mg-corps"><b>Prochaines échéances du programme :</b></p><ul class="mg-list">${x.echeances.slice(0, 8).map(a => `<li>${esc(a.action)} <span class="sub2">· ${fmtDate(echeanceAction(a))}${piloteAction(a) ? " · " + esc(rubrique(piloteAction(a))) : ""}</span></li>`).join("")}${x.echeances.length > 8 ? `<li class="sub2">et ${x.echeances.length - 8} autres.</li>` : ""}</ul>` : ""}
   ${x.galerie.length ? `${sec("images", "Le mois en images")}<div class="mg-galerie">${x.galerie.map(({ p, a }) => fig(p, a)).join("")}</div>` : ""}
   ${!x.faites.length && !x.avenir.length ? `<div class="empty-state"><span>Aucune activité ni aucun événement enregistrés pour ce mois. Le numéro se remplira dès que les activités seront saisies.</span></div>` : ""}
   <footer class="mg-ours"><b>${MAG_TITRE}</b> · Le magazine de la jeunesse ${esc(de(v) + v)}, N° ${numeroMag(m)}, ${esc(moisLib(m))}. Édité par la Jeunesse ${esc(de(v) + v)} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.</footer>
@@ -3485,14 +3538,14 @@ async function genererMagazine(m){
       const fiche = [["Date", maj1(dateLongue(U))], U.lieu && ["Lieu", U.lieu], piloteActivite(U) && ["Pilote", modLabel(piloteActivite(U))], nbPart(U) && ["Participants", fmtN(nbPart(U)) + (+U.femmes ? `, dont ${fmtN(+U.femmes)} filles et femmes` : "")], ...(U.chiffresCles || []).map(c => ["Bilan", `${fmtN(c[0])} ${c[1]}`]), x.phDe(U).length && ["Photos", String(x.phDe(U).length)]].filter(Boolean);
       place(fiche.length * 6 + 12); doc.setFillColor(...PALE); doc.rect(MG, y - 2, CW, fiche.length * 6 + 9, "F"); doc.setFillColor(...OCRE); doc.rect(MG, y - 2, 1.4, fiche.length * 6 + 9, "F");
       F("helvetica", "bold", 8, NAVY); doc.text("L'ESSENTIEL", MG + 5, y + 3.5); fiche.forEach(([k, t], i) => { F("helvetica", "bold", 8.8, MUTED); doc.text(k, MG + 5, y + 9.5 + i * 6); F("helvetica", "normal", 8.8, INK); doc.text(doc.splitTextToSize(t, CW - 40)[0], MG + 34, y + 9.5 + i * 6); }); y += fiche.length * 6 + 12;
-      if (U.compteRendu) bloc(U.compteRendu, { s:10.5, after:3 }); if (U.decisions) bloc("Décisions et suites : " + U.decisions, { s:10.5, after:3 });
+      corpsMag(U).forEach(p => bloc(p, { s:10.5, after:3 }));
       if (x.repPh.length) { const [p0, ...reste] = x.repPh; place(100); const h = await img(p0, MG, y, CW, 95, PALE); F("helvetica", "italic", 7.5, MUTED); doc.text(legendePh(p0, U), MG, y + h + 4); y += h + 9; if (reste.length) await grille(reste.map(p => ({ p, a:U })), Math.min(4, reste.length), 52); }
     }
     if (x.chiffres.length) { rub("chiffres", "Le mois en chiffres"); const n = Math.min(4, x.chiffres.length), cw = (CW - (n - 1) * 4) / n;
       for (let i = 0; i < x.chiffres.length; i += n) { place(24); x.chiffres.slice(i, i + n).forEach(([v2, l], j) => { const X = MG + j * (cw + 4); doc.setFillColor(...PALE); doc.rect(X, y - 2, cw, 20, "F"); F("times", "bold", 20, LAG); doc.text(fmtN(v2), X + 4, y + 8); F("helvetica", "normal", 7.5, MUTED); doc.text(doc.splitTextToSize(l, cw - 8).slice(0, 2), X + 4, y + 13.5); }); y += 24; } }
     if (x.articles.length) { rub("actus", "Actualités des commissions", 60);
       for (const a of x.articles) { place(30); kick(rubrique(piloteActivite(a))); bloc(a.titre || a.type, { fam:"times", st:"bold", s:16, c:NAVY, lh:1.1, after:1.5 }); bloc(chapo(a), { st:"bold", s:9.5, c:MUTED, after:3 });
-        if (a.compteRendu) bloc(a.compteRendu, { s:10.2, after:3 }); if (nbPart(a)) bloc(`${fmtN(nbPart(a))} participants.`, { s:10.2, after:3 });
+        corpsMag(a).forEach(p => bloc(p, { s:10.2, after:3 }));
         const P = x.artPh.get(a.id) || []; if (P.length === 1) { place(80); const h = await img(P[0], MG, y, CW, 80, PALE); F("helvetica", "italic", 7.5, MUTED); doc.text(legendePh(P[0], a), MG, y + h + 4); y += h + 9; } else if (P.length) await grille(P.map(p => ({ p, a })), P.length, 55);
         y += 3; } }
     if (x.breves.length || x.realisees.length) { rub("breves", "En bref");
@@ -3503,9 +3556,19 @@ async function genererMagazine(m){
         doc.setFillColor(...NAVY); doc.rect(MG, y - 2, 22, 22, "F"); F("times", "bold", 20, [255, 255, 255]); doc.text(String(d.getDate()), MG + 11, y + 9, { align:"center" }); F("helvetica", "bold", 7.5, [242, 197, 138]); doc.text(d.toLocaleDateString("fr-FR", { month:"short" }).toUpperCase(), MG + 11, y + 15.5, { align:"center" });
         const X = MG + 27, wT = CW - 27 - (af ? 50 : 0), y0 = y; F("helvetica", "bold", 7.8, OCRE); doc.text(rubrique(piloteActivite(a)).toUpperCase(), X, y + 1); y += 6;
         bloc(a.titre || a.type, { x:X, w:wT, fam:"times", st:"bold", s:14, c:NAVY, lh:1.1, after:1 }); bloc([maj1(d.toLocaleDateString("fr-FR", { weekday:"long" })) + (a.heure ? ` à ${a.heure.replace(":", "h")}` : ""), a.lieu].filter(Boolean).join(" · "), { x:X, w:wT, s:9.5, c:MUTED, after:1.5 });
-        if (a.compteRendu) bloc(phrase1(a.compteRendu), { x:X, w:wT, s:9, after:1 });
-        if (af) await img(af, W - MG - 46, y0 - 2, 46, 60);
-        y = Math.max(y, y0 + bh) + 4; } }
+        const p0 = doc.getNumberOfPages(); corpsMag(a, true).forEach(p => bloc(p, { x:X, w:wT, s:9.4, after:1.5 }));
+        if (af) { if (doc.getNumberOfPages() !== p0) doc.setPage(p0); await img(af, W - MG - 46, y0 - 2, 46, 60); doc.setPage(doc.getNumberOfPages()); }
+        y = doc.getNumberOfPages() !== p0 ? y : Math.max(y, y0 + bh); y += 2;
+        const AP = x.avPh.get(a.id) || []; for (const p of AP) { place(70); const h = await img(p, X, y, 70, 60, PALE); F("helvetica", "italic", 7.5, MUTED); doc.text(doc.splitTextToSize(legendePh(p, a), 70), X, y + h + 3.5); y += h + 10; }
+        y += 3; } }
+    if (x.depuis.length) { rub("depuis", "Depuis l'élection", 40); bloc("Avant ce premier numéro, la jeunesse avait déjà agi :", { s:10, after:2.5 });
+      x.depuis.forEach(a => bloc(`${DATE_FR(a.date)} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.${a.compteRendu ? " " + a.compteRendu : ""}`, { s:10, after:2.5 })); }
+    if (x.mods.length) { rub("coms", "Les commissions en action", 50);
+      for (const o of x.mods) { place(24); bloc(modLabel(o.k), { fam:"times", st:"bold", s:13, c:NAVY, lh:1.1, after:1 }); if (o.c && o.c.mission) bloc(o.c.mission, { s:9.8, c:MUTED, after:1.5 });
+        if (o.faits.length) bloc("Ce mois-ci : " + o.faits.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; ") + ".", { s:9.8, after:1.5 });
+        if (o.avenir.length) bloc("À venir : " + o.avenir.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; ") + ".", { s:9.8, after:1.5 }); y += 3; } }
+    rub("mandat", "Le mandat en bref", 40); x.mandat.forEach(p => bloc(p, { s:10.2, after:2.5 }));
+    if (x.echeances.length) { bloc("Prochaines échéances du programme :", { st:"bold", s:10, after:1.5 }); x.echeances.slice(0, 8).forEach(a => bloc(`•  ${a.action} — ${fmtDate(echeanceAction(a))}${piloteAction(a) ? " (" + rubrique(piloteAction(a)) + ")" : ""}`, { s:9.5, after:1.2 })); if (x.echeances.length > 8) bloc(`et ${x.echeances.length - 8} autres.`, { s:9.5, c:MUTED }); }
     if (x.galerie.length) { rub("images", "Le mois en images", 70); await grille(x.galerie, 3, 48); }
     place(18); y += 4; doc.setDrawColor(...NAVY); doc.setLineWidth(.3); doc.line(MG, y, W - MG, y); y += 5;
     bloc(`Assomlan Diblimon Israel News — le magazine de la jeunesse ${de(v)}${v}, N° ${numeroMag(m)}, ${moisLib(m)}. Édité par la Jeunesse ${de(v)}${v} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.`, { s:7.8, c:MUTED });
