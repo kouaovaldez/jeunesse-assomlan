@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Mon CV — Jeunesse d'Assomlan</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 :root{--lagune:#0D5C63;--nuit:#16324A;--ocre:#E6A04A;--bg:#F3F6F5;--card:#fff;--fg:#13252B;--mut:#5A6B70;--line:#D3DEDD;--ok:#1E7A4A;--okbg:#DDF1E5;--bad:#A3261A;--badbg:#F8DEDA}
 @media(prefers-color-scheme:dark){:root{--bg:#0F1E26;--card:#16303B;--fg:#EAF2F1;--mut:#A8BBBF;--line:#2A4652;--ok:#5ED394;--okbg:#18392A;--bad:#FF9C8F;--badbg:#45221D}}
@@ -13,7 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
 header{background:var(--lagune);color:#fff;padding:20px 16px 56px}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+h1,h2{font-family:"Roboto",system-ui,sans-serif;margin:0;line-height:1.1}
 h1{font-size:clamp(26px,6vw,36px)}
 header p{margin:4px 0 0;color:#CFE6E4}
 .w{max-width:640px;margin:0 auto}
@@ -26,7 +26,7 @@ button.l{background:transparent;color:inherit;border:1px solid currentColor}
 button:disabled{opacity:.55}
 :focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
 .msg{font-weight:600;margin:8px 0 0;color:var(--bad)}
-.big{font-family:"Bricolage Grotesque",system-ui;font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05;margin:4px 0}
+.big{font-family:"Roboto",system-ui;font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05;margin:4px 0}
 .st{border-radius:14px;padding:16px 18px;margin:12px 0}
 .st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}
 .st p{margin:0;color:var(--fg)}
@@ -49,14 +49,23 @@ fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0
 .bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
 .ok{color:var(--ok);font-weight:600}
 @media(max-width:480px){.row .two{grid-template-columns:1fr}}
+/* charte institutionnelle */
+header{background:#0F2B45;border-bottom:3px solid var(--lagune)}
+header h1{font-weight:700;letter-spacing:-.01em}
+.kick{display:block;color:#F2C58A;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.card{border-radius:6px}fieldset{border-radius:6px}.row{border-radius:6px}
+input,textarea{border-radius:3px}button{border-radius:3px;letter-spacing:.02em}
+legend{font-family:"Roboto",system-ui,sans-serif}
+footer.sf{background:#0F2B45;color:#C9D6E2;text-align:center;font-size:13px;padding:18px 16px;margin-top:8px}footer.sf b{color:#fff}
 </style>
 </head>
 <body>
-<header><div class="w"><div><h1>Mon CV</h1><p>Mon curriculum vitae, gardé par la jeunesse d'Assomlan</p></div><a href="ma-situation.html" style="color:#fff">Ma situation</a></div></header>
+<header><div class="w"><div><span class="kick">Jeunesse d'Assomlan · Travail — Honneur — Unité</span><h1>Mon CV</h1><p>Mon curriculum vitae, gardé par la jeunesse d'Assomlan</p></div><a href="ma-situation.html" style="color:#fff">Ma situation</a></div></header>
 <main class="w">
 <div id="v"><section class="card"><p>Chargement…</p></section></div>
 <p class="note" style="text-align:center">Votre CV n'est visible que par vous et par le bureau de la jeunesse. Il n'est jamais publié.</p>
 </main>
+<footer class="sf"><b>Jeunesse d'Assomlan</b> · Assomlan, Côte d'Ivoire<br>Votre CV n'est jamais publié.</footer>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>

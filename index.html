@@ -282,8 +282,10 @@ input,select,textarea{border-radius:3px!important}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--lagune);outline-offset:0;border-color:var(--lagune)!important}
 .sheet{border-radius:var(--radius)!important}
 .sheet header{border-bottom:3px solid var(--lagune)}
-.subtabs button{border-radius:0!important}
-.subtabs button.on{box-shadow:inset 0 -3px 0 var(--lagune)}
+.subtabs{border-radius:0!important;box-shadow:none!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:0!important;gap:4px!important;width:100%}
+.subtabs button{border-radius:0!important;background:transparent!important;color:var(--muted)!important;font-weight:600;padding:10px 14px!important}
+.subtabs button.on{color:var(--lagune)!important;box-shadow:inset 0 -3px 0 var(--lagune)!important}
+.kpis{overflow:hidden}.kpi{margin:0 -1px -1px 0}
 .chip{border-radius:3px}
 /* pied de page */
 .site-foot{margin-top:40px;background:var(--inst);color:#C9D6E2;font-size:.88rem}
