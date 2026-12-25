@@ -1,4 +1,34 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="modulesCss">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
+.jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
+.jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
+.jrow.fb-btn:focus-visible{outline:2px solid var(--lagune,#0D5C63)}
+.jrow.fb-btn .fb-go{color:var(--lagune,#0D5C63);font-weight:700;font-size:1.05rem;line-height:1}
+.jrow.fb-btn time{grid-column:2}
+button.kpi.fb-btn{display:grid;gap:2px;text-align:left}
+button.kpi.fb-btn:hover{background:rgba(13,92,99,.06)!important}
+button.kpi.fb-btn:focus-visible{outline:2px solid var(--lagune,#0D5C63);outline-offset:-2px}
+.fb-voir{color:var(--lagune,#0D5C63);font-weight:600;font-size:.8rem;margin-top:4px}
+.fb-nb{all:unset;cursor:pointer;color:var(--lagune,#0D5C63);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px 8px;border-radius:4px}
+.fb-nb:hover,.fb-nb:focus-visible{background:rgba(13,92,99,.08)}
+tr.rowlink[data-bfa]{cursor:pointer}
+tr.rowlink[data-bfa]:hover td{background:rgba(13,92,99,.05)}
+.fb-sheet .form-body{padding:18px 22px}
+.fb-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.fb-head h3{margin:0;font-size:1.12rem;line-height:1.35}
+.fb-x{all:unset;cursor:pointer;font-size:1.5rem;line-height:1;padding:2px 8px;border-radius:4px;color:var(--muted,#5b6b73)}
+.fb-x:hover{background:var(--line)}
+.fb-meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 18px;margin:14px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fb-meta div{display:grid;gap:2px;font-size:.92rem}
+.fb-meta .lab{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5b6b73);font-weight:600}
+.fb-sec{margin:16px 0 0}
+.fb-sec h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lagune,#0D5C63)}
+.fb-sec p{margin:0 0 8px;line-height:1.55}
+.fb-sheet footer{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.fb-sheet footer .fb-back{margin-right:auto}
+.fb-list{display:grid;gap:0}
+@media (max-width:680px){.fb-sheet .form-body{padding:14px 14px}.fb-meta{grid-template-columns:1fr 1fr}.fb-sheet footer .btn{flex:1 1 auto}}
+</style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
 .mod-tile:hover,.mod-tile:focus-visible{border-color:var(--lagune);box-shadow:0 2px 10px rgba(13,92,99,.12)}
@@ -3244,7 +3274,7 @@ function vBilan(){
     const ac = c.acts.filter(a => piloteActivite(a) === m.k).length;
     const om = c.ops.filter(o => o.pilote === m.k);
     return { m, f, cu, n:L.length, ac, j:modAffectes(m).length, rec:om.filter(o => o.sens === "recette").reduce((s, o) => s + +o.montant, 0), dep:om.filter(o => o.sens === "depense").reduce((s, o) => s + +o.montant, 0) }; });
-  const faits = [...c.acts.map(a => [dayOf(a.date), "Activité", `${a.type}${a.titre ? " — " + a.titre : ""}`]), ...c.faites.map(a => [dayOf(a.realiseLe), "Action réalisée", `${labelPorteur(a.porteur)} : ${a.action}`]),
+  const faits = [...c.acts.map(a => [dayOf(a.date), "Activité", `${a.type}${a.titre ? " — " + a.titre : ""}`, "v", a.id]), ...c.faites.map(a => [dayOf(a.realiseLe), "Action réalisée", `${labelPorteur(a.porteur)} : ${a.action}`, "a", a.id]),
     ...(fin ? c.ops.map(o => [dayOf(o.date), o.sens === "recette" ? "Recette" : "Dépense", `${o.libelle} · ${fmtF(o.montant)}`]) : []), ...c.rec2.map(j => [dayOf(j.cree), "Recensement", full(j)])].sort((x, y) => y[0].localeCompare(x[0]));
   const kpi = (cls, lab, v, h) => `<div class="kpi ${cls}"><span class="lab">${lab}</span><span class="val num">${v}</span><span class="hint">${h}</span></div>`;
   return `<section class="view">
@@ -3259,9 +3289,9 @@ function vBilan(){
   <div class="toolbar"><select id="bmod" class="field" style="width:auto;max-width:100%" aria-label="Commission ou poste">${[["", "Toutes les commissions et tous les postes"]].map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}${[["Commissions", "Commission"], ["Postes stratégiques", "Poste stratégique"], ["Bureau exécutif", "Bureau exécutif"], ["Organe de contrôle", "Organe de contrôle"]].map(([g, ty]) => `<optgroup label="${g}">${MODULES.filter(m => m.type === ty).map(m => `<option value="${esc(m.k)}" ${mb && mb.k === m.k ? "selected" : ""}>${esc(m.l)}</option>`).join("")}</optgroup>`).join("")}</select></div>
   <p class="sub2" style="margin:0 0 12px">${mb ? `<b>${esc(modLabel(mb.k))}</b> · ` : ""}${esc(p.l)} : ${d1 === d2 ? `le ${fmtDate(d1)}` : `du ${fmtDate(d1)} au ${fmtDate(d2)}`}${p.manque ? " · dates du mandat à saisir" : ""}</p>
   ${mb ? corpsBilanModule(mb, p, c, fin) : `<div class="kpis">
-    ${kpi("lag", "Actions réalisées", c.faites.length, `${c.cumul}/${c.A.length} au total · ${pct(c.cumul, c.A.length)} du plan`)}
+    ${kpiL("faites", "lag", "Actions réalisées", c.faites.length, `${c.cumul}/${c.A.length} au total · ${pct(c.cumul, c.A.length)} du plan`)}
     ${kpi("", "Échéances tenues", c.dues.length ? `${c.duesTenues.length}/${c.dues.length}` : "—", c.retard ? `<b style="color:var(--bad)">${c.retard} action(s) en retard</b>` : "aucune action en retard")}
-    ${kpi("ocre", "Activités menées", c.acts.length, `${fmtN(c.part)} participations · ${fmtN(c.fem)} filles`)}
+    ${kpiL("acts", "ocre", "Activités menées", c.acts.length, `${fmtN(c.part)} participations · ${fmtN(c.fem)} filles`)}
     ${kpi("nuit", "Jeunes recensés", c.rec2.length, `${S.jeunes.size} au total`)}
   </div>
   <div class="grid2">
@@ -3274,12 +3304,12 @@ function vBilan(){
       <div class="panel"><h3>Jeunes et accompagnement</h3><div class="bilan">
         <div><span class="lab">Accompagnements ouverts</span><b class="num">${c.accO.length}</b></div><div><span class="lab">Réussites</span><b class="num">${c.accR.length}</b></div>
         <div><span class="lab">Binômes formés</span><b class="num">${c.binF.length}</b></div><div><span class="lab">Rencontres de mentorat</span><b class="num">${c.renc}</b></div></div></div>
-      <div class="panel"><h3>Fil de la période</h3>${faits.length ? `<div class="jlist">${faits.slice(0, 40).map(([d, k, x]) => `<div class="jrow"><span class="chip ${k === "Dépense" ? "warn" : k === "Recette" ? "ok" : k === "Action réalisée" ? "info" : "full"}">${esc(k)}</span><span>${esc(x)}</span><time>${fmtDate(d)}</time></div>`).join("")}</div>${faits.length > 40 ? `<p class="sub2" style="margin:8px 0 0">… et ${faits.length - 40} autres éléments (voir le rapport PDF).</p>` : ""}` : `<p class="muted-p">Rien n'a été enregistré sur cette période.</p>`}</div>
+      <div class="panel"><h3>Fil de la période</h3>${faits.length ? `<div class="jlist">${faits.slice(0, 40).map(([d, k, x, ty, id]) => ty ? `<button type="button" class="jrow fb-btn" data-bf${ty}="${esc(id)}"><span class="chip ${k === "Action réalisée" ? "info" : "full"}">${esc(k)}</span><span>${esc(x)}</span><span class="fb-go" aria-hidden="true">›</span><time>${fmtDate(d)}</time></button>` : `<div class="jrow"><span class="chip ${k === "Dépense" ? "warn" : k === "Recette" ? "ok" : "full"}">${esc(k)}</span><span>${esc(x)}</span><time>${fmtDate(d)}</time></div>`).join("")}</div>${faits.length > 40 ? `<p class="sub2" style="margin:8px 0 0">… et ${faits.length - 40} autres éléments (voir le rapport PDF).</p>` : ""}` : `<p class="muted-p">Rien n'a été enregistré sur cette période.</p>`}</div>
     </div>
     <div style="display:grid;gap:16px;align-content:start">
       <div class="panel"><h3>Commissions et postes stratégiques</h3><div class="table-wrap"><table><thead><tr><th>Module</th><th>Actions sur la période</th><th>Plan cumulé</th><th>Activités</th>${fin ? "<th>Recettes</th><th>Dépenses</th>" : ""}<th>Jeunes</th></tr></thead><tbody>
-        ${lignesMod.map(r => `<tr><td><button class="btn ghost" data-bmod="${esc(r.m.k)}" style="min-height:30px;padding:3px 8px;font-size:.84rem;text-align:left">${esc(r.m.l)}</button></td><td class="num">${r.f}</td>
-          <td style="min-width:120px"><div style="display:flex;gap:6px;align-items:center">${bar(r.n ? r.cu / r.n : 0)}<span class="num" style="font-size:.8rem">${r.cu}/${r.n}</span></div></td><td class="num">${r.ac}</td>${fin ? `<td class="num">${fmtN(r.rec)}</td><td class="num">${fmtN(r.dep)}</td>` : ""}<td class="num">${avecAffectation(r.m) ? r.j : "—"}</td></tr>`).join("")}</tbody></table></div>
+        ${lignesMod.map(r => `<tr><td><button class="btn ghost" data-bmod="${esc(r.m.k)}" style="min-height:30px;padding:3px 8px;font-size:.84rem;text-align:left">${esc(r.m.l)}</button></td><td class="num">${r.f ? `<button type="button" class="fb-nb" data-bfl="mf:${esc(r.m.k)}" aria-label="Voir les ${r.f} actions réalisées">${r.f}</button>` : 0}</td>
+          <td style="min-width:120px"><div style="display:flex;gap:6px;align-items:center">${bar(r.n ? r.cu / r.n : 0)}<span class="num" style="font-size:.8rem">${r.cu}/${r.n}</span></div></td><td class="num">${r.ac ? `<button type="button" class="fb-nb" data-bfl="mv:${esc(r.m.k)}" aria-label="Voir les ${r.ac} activités">${r.ac}</button>` : 0}</td>${fin ? `<td class="num">${fmtN(r.rec)}</td><td class="num">${fmtN(r.dep)}</td>` : ""}<td class="num">${avecAffectation(r.m) ? r.j : "—"}</td></tr>`).join("")}</tbody></table></div>
         ${fin && c.ops.some(o => !o.pilote) ? `<p class="sub2" style="margin:8px 0 0">${plural(c.ops.filter(o => !o.pilote).length, "opération")} de la période sans commission ni poste : rattachez-les depuis le bilan d'une commission.</p>` : ""}</div>
     </div>
   </div>`}</section>`;
@@ -3296,6 +3326,62 @@ function openMandat(){
 document.addEventListener("change", e => { const id = e.target && e.target.id; if (id === "bd1" || id === "bd2") { S.filters[id] = e.target.value; render(); } });
 
 /* ---------- bilan d'une commission ou d'un poste sur la periode ---------- */
+
+/* ---------- bilan : fiches consultables ---------- */
+const fbPara = t => String(t || "").split(/\n+/).map(z => z.trim()).filter(Boolean).map(z => `<p>${esc(z)}</p>`).join("");
+const fbMeta = L => `<div class="fb-meta">${L.filter(x => x && x[1] != null && x[1] !== "").map(([l, v]) => `<div><span class="lab">${esc(l)}</span><span>${v}</span></div>`).join("")}</div>`;
+function fbOuvrir(titre, corps, pied){
+  $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="sheet wide fb-sheet"><div class="form-body">
+    <div class="fb-head"><h3 id="fbT">${titre}</h3><button type="button" class="fb-x" data-bfclose="1" aria-label="Fermer">×</button></div>${corps}</div>
+    <footer>${pied || ""}<button type="button" class="btn" data-bfclose="1">Retour au bilan</button></footer></div></div>`;
+  const o = $("#layer .overlay"); o.onclick = e => { if (e.target === o) closeLayer(); };
+  const f = $("#layer .fb-x"); if (f) f.focus();
+}
+function ficheActiviteBilan(id, retour){
+  const a = S.mod.activites.get(id); if (!a) return toast("Cette activité n'existe plus.");
+  const h = +a.hommes || 0, f = +a.femmes || 0, P = photosDe(a.id).filter(p => !p.affiche), pil = piloteActivite(a);
+  const corps = `<p style="margin:8px 0 0"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span>${dayOf(a.date) > today() ? ` <span class="chip info">À venir</span>` : ""}</p>`
+    + fbMeta([["Date", `${fmtDate(a.date)}${a.heure ? " à " + esc(a.heure) : ""}`], ["Lieu", esc(a.lieu || "")], ["Format", esc(a.mode || "")],
+      ["Commission ou poste", esc(pil ? modLabel(pil) : "")], ["Responsable", esc(a.responsable || "")],
+      ["Participants", h + f ? `${fmtN(h + f)} <span class="sub2">(${fmtN(h)} garçons · ${fmtN(f)} filles)</span>` : "Non renseigné"],
+      ["Résultat", a.quantite != null && a.quantite !== "" ? `${fmtN(a.quantite)} ${esc(a.unite || "")}` : ""], ["Autorité saisie", esc(a.autorite || "")]])
+    + (a.chiffresCles ? `<div class="fb-sec"><h4>Chiffres clés</h4>${fbPara(a.chiffresCles)}</div>` : "")
+    + `<div class="fb-sec"><h4>Compte rendu</h4>${a.compteRendu ? fbPara(a.compteRendu) : `<p class="muted-p">Aucun compte rendu enregistré.</p>`}</div>`
+    + (a.decisions ? `<div class="fb-sec"><h4>Décisions prises</h4>${fbPara(a.decisions)}</div>` : "")
+    + (P.length ? `<div class="fb-sec"><h4>Photos (${P.length})</h4><div class="ph-grid">${P.map(p => `<button type="button" class="ph-mini" data-phid="${esc(p.id)}" data-phact="${esc(a.id)}" aria-label="Agrandir la photo"><img src="${p.mini}" alt="${esc(p.legende || a.titre || "Photo")}" loading="lazy"></button>`).join("")}</div></div>` : "");
+  const pied = (retour ? `<button type="button" class="btn ghost fb-back" data-bfl="${esc(retour)}">← Retour à la liste</button>` : "")
+    + (canAct("activite") && (!maComm() || actDeMaComm(a)) ? `<button type="button" class="btn" data-act="${esc(a.id)}">Modifier</button>` : "");
+  fbOuvrir(esc(a.titre || a.type), corps, pied);
+}
+function ficheActionBilan(id, retour){
+  const a = S.mod.actions.get(id); if (!a) return toast("Cette action n'existe plus.");
+  const et = etatAction(a), pil = piloteAction(a), e = echeanceAction(a);
+  const corps = `<p style="margin:8px 0 0"><span class="chip ${et === "En retard" ? "bad" : ASTAT_CHIP[et] || "full"}">${esc(et)}</span>${a.realiseLe ? ` <span class="sub2">le ${fmtDate(a.realiseLe)}</span>` : ""}</p>`
+    + fbMeta([["Porteur", esc(labelPorteur(a.porteur) || "")], ["Commission ou poste pilote", esc(pil ? modLabel(pil) : "")], ["Responsable", esc(a.responsable || "")],
+      ["Échéance", `${esc(a.echeanceLib || "")}${e ? ` (${fmtDate(e)})` : ""}`], ["Réalisée le", a.realiseLe ? fmtDate(a.realiseLe) : ""], ["Appui", esc(a.appui || "")]])
+    + (a.objectif ? `<div class="fb-sec"><h4>Objectif</h4>${fbPara(a.objectif)}</div>` : "")
+    + `<div class="fb-sec"><h4>Livrable attendu</h4>${fbPara(a.livrable || "—")}</div>`
+    + (a.indicateur ? `<div class="fb-sec"><h4>Indicateur</h4>${fbPara(a.indicateur)}</div>` : "")
+    + `<div class="fb-sec"><h4>Commentaire ou référence du livrable</h4>${a.commentaire ? fbPara(a.commentaire) : `<p class="muted-p">Aucun commentaire.</p>`}</div>`
+    + (a.majPar ? `<p class="sub2" style="margin:12px 0 0">Mise à jour par ${esc(a.majPar)}${a.majLe ? " le " + fmtDate(a.majLe) : ""}.</p>` : "");
+  const pied = (retour ? `<button type="button" class="btn ghost fb-back" data-bfl="${esc(retour)}">← Retour à la liste</button>` : "")
+    + (canPact(a) ? `<button type="button" class="btn" data-pact="${esc(a.id)}">Mettre à jour</button>` : "");
+  fbOuvrir(esc(a.action), corps, pied);
+}
+function listeBilan(cle){
+  const p = periodeBilan(), c = chiffresBilan(p.d1, p.d2), k = cle.split(":")[0], mk = cle.slice(k.length + 1), m = mk ? MODK[mk] : null;
+  let A = [], V = [];
+  if (k === "faites") A = c.faites; else if (k === "acts") V = c.acts;
+  else if (k === "mf" && m) A = modActions(m).filter(a => a.statut === "Réalisée" && c.inP(a.realiseLe));
+  else if (k === "mv" && m) V = c.acts.filter(a => piloteActivite(a) === mk);
+  A = A.slice().sort((x, y) => dayOf(y.realiseLe).localeCompare(dayOf(x.realiseLe))); V = V.slice().sort((x, y) => dayOf(y.date).localeCompare(dayOf(x.date)));
+  const per = p.d1 === p.d2 ? `le ${fmtDate(p.d1)}` : `du ${fmtDate(p.d1)} au ${fmtDate(p.d2)}`;
+  const titre = `${A.length || k === "faites" || k === "mf" ? "Actions réalisées" : "Activités menées"}${m ? " · " + esc(modLabel(mk)) : ""}`;
+  const rows = [...A.map(a => `<button type="button" class="jrow fb-btn" data-bfa="${esc(a.id)}" data-bfr="${esc(cle)}"><span class="chip info">Action</span><span>${esc(m ? a.action : `${labelPorteur(a.porteur)} : ${a.action}`)}</span><span class="fb-go" aria-hidden="true">›</span><time>${fmtDate(a.realiseLe)}</time></button>`),
+    ...V.map(a => `<button type="button" class="jrow fb-btn" data-bfv="${esc(a.id)}" data-bfr="${esc(cle)}"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span><span>${esc(a.titre || a.type)}${photosDe(a.id).some(x => !x.affiche) ? " 📷" : ""}</span><span class="fb-go" aria-hidden="true">›</span><time>${fmtDate(a.date)}</time></button>`)];
+  fbOuvrir(titre, `<p class="sub2" style="margin:6px 0 12px">${esc(p.l)} : ${per} · ${rows.length} élément${rows.length > 1 ? "s" : ""}. Touchez une ligne pour voir sa fiche.</p>${rows.length ? `<div class="fb-list">${rows.join("")}</div>` : `<p class="muted-p">Rien sur cette période.</p>`}`);
+}
+const kpiL = (cle, cls, lab, v, h) => +v ? `<button type="button" class="kpi ${cls} fb-btn" data-bfl="${esc(cle)}" aria-label="${esc(lab)} : voir la liste"><span class="lab">${lab}</span><span class="val num">${v}</span><span class="hint">${h}</span><span class="fb-voir">Voir la liste ›</span></button>` : `<div class="kpi ${cls}"><span class="lab">${lab}</span><span class="val num">${v}</span><span class="hint">${h}</span></div>`;
 function donneesBilanModule(m, d1, d2, c){
   const L = modActions(m), inP = c.inP;
   const faites = L.filter(a => a.statut === "Réalisée" && inP(a.realiseLe)), dues = L.filter(a => inP(echeanceAction(a)));
@@ -3310,11 +3396,11 @@ function donneesBilanModule(m, d1, d2, c){
 function corpsBilanModule(m, p, c, fin){
   const x = donneesBilanModule(m, p.d1, p.d2, c), kpi = (cls, lab, v, h) => `<div class="kpi ${cls}"><span class="lab">${lab}</span><span class="val num">${v}</span><span class="hint">${h}</span></div>`;
   const sansPil = fin ? c.ops.filter(o => !o.pilote) : [];
-  const ligneA = a => `<tr><td style="min-width:220px;font-size:.88rem">${esc(a.action)}</td><td style="white-space:nowrap" class="num">${echeanceAction(a) ? fmtDate(echeanceAction(a)) : esc(a.echeanceLib || "")}</td><td><span class="chip ${enRetard(a) ? "bad" : ASTAT_CHIP[a.statut || "À faire"]}">${esc(etatAction(a))}</span>${a.realiseLe ? `<div class="sub2 num">${fmtDate(a.realiseLe)}</div>` : ""}</td></tr>`;
+  const ligneA = a => `<tr class="rowlink" data-bfa="${esc(a.id)}" tabindex="0"><td style="min-width:220px;font-size:.88rem">${esc(a.action)} <span class="fb-go" style="color:var(--lagune,#0D5C63);font-weight:700">›</span></td><td style="white-space:nowrap" class="num">${echeanceAction(a) ? fmtDate(echeanceAction(a)) : esc(a.echeanceLib || "")}</td><td><span class="chip ${enRetard(a) ? "bad" : ASTAT_CHIP[a.statut || "À faire"]}">${esc(etatAction(a))}</span>${a.realiseLe ? `<div class="sub2 num">${fmtDate(a.realiseLe)}</div>` : ""}</td></tr>`;
   return `<div class="kpis">
-    ${kpi("lag", "Actions réalisées", x.faites.length, `${x.cumul}/${x.L.length} du plan du module`)}
+    ${kpiL("mf:" + m.k, "lag", "Actions réalisées", x.faites.length, `${x.cumul}/${x.L.length} du plan du module`)}
     ${kpi("", "Échéances tenues", x.dues.length ? `${x.tenues.length}/${x.dues.length}` : "—", x.retard.length ? `<b style="color:var(--bad)">${x.retard.length} en retard</b>` : "aucune en retard")}
-    ${kpi("ocre", "Activités menées", x.acts.length, `${fmtN(x.part)} participations · ${fmtN(x.fem)} filles`)}
+    ${kpiL("mv:" + m.k, "ocre", "Activités menées", x.acts.length, `${fmtN(x.part)} participations · ${fmtN(x.fem)} filles`)}
     ${fin ? kpi("nuit", "Recettes − dépenses", fmtN(x.rec - x.dep), `${fmtF(x.rec)} reçus · ${fmtF(x.dep)} dépensés`) : kpi("nuit", "Équipe", `${x.D.filter(b => !b.vacant).length}/${x.D.length}`, "postes pourvus")}
   </div>
   <div class="grid2"><div style="display:grid;gap:16px;align-content:start">
@@ -3322,7 +3408,7 @@ function corpsBilanModule(m, p, c, fin){
     <div class="panel"><h3>Actions en retard</h3>${x.retard.length ? `<div class="table-wrap"><table><thead><tr><th>Action</th><th>Échéance</th><th>État</th></tr></thead><tbody>${x.retard.map(ligneA).join("")}</tbody></table></div>` : `<p class="muted-p">Aucune action en retard${S.config.installation ? "" : " (date d'installation à saisir)"}.</p>`}</div>
     <div class="panel"><h3>Prochaines échéances</h3>${x.aVenir.length ? `<div class="table-wrap"><table><tbody>${x.aVenir.map(ligneA).join("")}</tbody></table></div>` : `<p class="muted-p">Aucune échéance à venir.</p>`}</div>
   </div><div style="display:grid;gap:16px;align-content:start">
-    <div class="panel"><h3>Activités de la période</h3>${x.acts.length ? `<div class="jlist">${x.acts.map(a => `<div class="jrow"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span><span>${esc(a.titre || "")}${(+a.hommes || 0) + (+a.femmes || 0) ? ` · ${(+a.hommes || 0) + (+a.femmes || 0)} participants` : ""}</span><time>${fmtDate(a.date)}</time></div>`).join("")}</div>` : `<p class="muted-p">Aucune activité sur la période.</p>`}</div>
+    <div class="panel"><h3>Activités de la période</h3>${x.acts.length ? `<div class="jlist">${x.acts.map(a => `<button type="button" class="jrow fb-btn" data-bfv="${esc(a.id)}"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span><span>${esc(a.titre || "")}${(+a.hommes || 0) + (+a.femmes || 0) ? ` · ${(+a.hommes || 0) + (+a.femmes || 0)} participants` : ""}</span><span class="fb-go" aria-hidden="true">›</span><time>${fmtDate(a.date)}</time></button>`).join("")}</div>` : `<p class="muted-p">Aucune activité sur la période.</p>`}</div>
     ${fin ? `<div class="panel"><h3>Recettes et dépenses rattachées</h3>${x.ops.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Montant</th></tr></thead><tbody>${x.ops.map(o => `<tr><td class="num">${fmtDate(o.date)}</td><td style="font-size:.88rem">${esc(o.libelle)}${CAN() ? ` <button class="btn ghost" data-oppil="${esc(o.id)}" style="min-height:26px;padding:2px 6px;font-size:.78rem">Changer</button>` : ""}</td><td class="num" style="color:${o.sens === "recette" ? "var(--ok)" : "var(--bad)"}">${o.sens === "recette" ? "+" : "−"}${fmtN(o.montant)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted-p">Aucune opération rattachée sur la période.</p>`}
       ${CAN() && sansPil.length ? `<details style="margin-top:10px"><summary class="sub2" style="cursor:pointer">${plural(sansPil.length, "opération")} de la période sans commission ni poste</summary><div class="table-wrap" style="margin-top:6px"><table><tbody>${sansPil.map(o => `<tr><td class="num">${fmtDate(o.date)}</td><td style="font-size:.88rem">${esc(o.libelle)}</td><td class="num">${o.sens === "recette" ? "+" : "−"}${fmtN(o.montant)}</td><td><button class="btn ghost" data-oppil="${esc(o.id)}" data-oppilv="${esc(m.k)}">Rattacher ici</button></td></tr>`).join("")}</tbody></table></div></details>` : ""}</div>` : ""}
     <div class="panel"><h3>Équipe</h3><div class="table-wrap"><table><tbody>${x.D.map(b => `<tr><td style="font-size:.88rem">${esc(b.poste)}</td><td style="font-size:.88rem"><b style="font-weight:600">${nomOuVacant(b.nom)}</b></td></tr>`).join("")}</tbody></table></div>${avecAffectation(m) ? `<p class="sub2" style="margin:8px 0 0">${plural(x.J.length, "jeune")} affecté${x.J.length > 1 ? "s" : ""} au module.</p>` : ""}</div>
@@ -5971,6 +6057,10 @@ document.addEventListener("click", e => {
   if (t.dataset.sign) { signerOperation(t.dataset.sign); return; }
   if (t.dataset.annul) { annulerOperation(t.dataset.annul); return; }
   if (t.id === "newAct" && canAct("activite")) { openActivite(); return; }
+  if (t.dataset.bfclose) { closeLayer(); return; }
+  if (t.dataset.bfa) { ficheActionBilan(t.dataset.bfa, t.dataset.bfr || ""); return; }
+  if (t.dataset.bfv) { ficheActiviteBilan(t.dataset.bfv, t.dataset.bfr || ""); return; }
+  if (t.dataset.bfl) { listeBilan(t.dataset.bfl); return; }
   if (t.dataset.act) { openActivite(t.dataset.act); return; }
   if (t.id === "newAcc" && CAN()) { openAccomp(); return; }
   if (t.dataset.newacc && CAN()) { openAccomp(null, t.dataset.newacc); return; }
