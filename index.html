@@ -45,6 +45,7 @@ tr.rowlink[data-bfa]:hover td{background:rgba(13,92,99,.05)}
 .tm-outils{margin:0 0 16px}
 .tm-bar{display:flex;gap:10px;align-items:center;margin:0 0 6px}
 @media (max-width:680px){.tm-row{grid-template-columns:minmax(0,1fr) auto}.tm-row .tm-s{grid-column:1;grid-row:2;text-align:left}.tm-row .btn{grid-column:2;grid-row:1 / span 2}}
+.sou-al a.btn,.sou-al #btnExa{min-height:34px;padding:4px 12px;text-decoration:none;color:var(--lagune,#0D5C63);background:var(--surface,#fff);border:1px solid var(--line);border-radius:3px;font-weight:600;font-size:.86rem;display:inline-flex;align-items:center;white-space:nowrap;cursor:pointer}.sou-al a.btn:hover,.sou-al #btnExa:hover{background:rgba(13,92,99,.07)}
 </style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
@@ -2604,12 +2605,12 @@ const noteChip = v => v == null ? `<span class="sub2">—</span>` : `<span class
 const potentiels = () => all().filter(j => NIV_VOLONTAIRE.includes(j.niveau) && age(j.naissance) !== "" && age(j.naissance) >= 18 && !volontaires().some(v => v.jeuneId === j.id));
 
 /* =========================== VUES =========================== */
-const STABS = [["ensemble", "Vue d'ensemble"], ["eleves", "Élèves par classe"], ["volontaires", "Volontaires"], ["repartition", "Répartition des cours"], ["seances", "Séances et présences"], ["evaluations", "Évaluations et notes"]];
+const STABS = [["ensemble", "Vue d'ensemble"], ["alertes", "Veille et alertes"], ["eleves", "Élèves par classe"], ["volontaires", "Volontaires"], ["repartition", "Répartition des cours"], ["seances", "Séances et présences"], ["evaluations", "Évaluations et notes"]];
 function vSoutien(){
   const F = S.filters, tab = STABS.some(t => t[0] === F.stab) ? F.stab : "ensemble";
   const E = eleves(), V = volActifs(), mois = today().slice(0, 7), sm = M("seances").filter(s => s.date.startsWith(mois));
   const pres = moyenne(E.map(presence).filter(v => v != null)), prog = moyenne(E.map(progression).filter(v => v != null));
-  const body = { ensemble:souEnsemble, eleves:souEleves, volontaires:souVolontaires, repartition:souRepartition, seances:souSeances, evaluations:souEvaluations }[tab]();
+  const body = { alertes:souAlertes, ensemble:souEnsemble, eleves:souEleves, volontaires:souVolontaires, repartition:souRepartition, seances:souSeances, evaluations:souEvaluations }[tab]();
   return `<section class="view">
   <div class="view-head"><div><h2>Soutien scolaire aux classes d'examen</h2><p>Renforcer les élèves du village en CM2, en 3ème et en Terminale A, C et D dans chacune des matières évaluées au CEPE, au BEPC et au baccalauréat, grâce aux jeunes volontaires.</p></div>
     <div class="actions">${canDownload() && E.length ? `<button class="btn" id="pdfEleves">${ICON.pdf} Listes des élèves par classe</button>` : ""}${CAN() ? `<button class="btn primary" data-neweleve="">${ICON.plus} Inscrire un élève</button>` : ""}</div></div>
@@ -2623,6 +2624,53 @@ function vSoutien(){
   ${body}</section>`;
 }
 
+
+/* ---------- veille et alertes : élèves à risque, examens, tutorat entre élèves ---------- */
+const telWa = t => { let d = String(t || "").replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); if (d.length === 10) d = "225" + d; return d.length >= 11 ? d : ""; };
+function risqueEleve(e){
+  const R = [], S2 = seances(e.classe).filter(s => s.date >= dayOf(e.inscrit || "0000")), p = presence(e), m = moyEleve(e), g = progression(e);
+  if (S2.length >= 3 && p != null && p < 0.6) R.push(["bad", `présence ${Math.round(p * 100)} %`]);
+  if (S2.length >= 2 && S2.slice(0, 2).every(s => !(s.presents || []).includes(e.id))) R.push(["warn", "absent aux 2 dernières séances"]);
+  if (m != null && m < 8) R.push(["bad", `moyenne ${fmt1(m)}/20`]); else if (m != null && m < 10) R.push(["warn", `moyenne ${fmt1(m)}/20`]);
+  if (g != null && g < 0) R.push(["warn", `en baisse (${fmt1(g)} pt)`]);
+  return R;
+}
+const msgParent = (e, R) => `Bonjour ${e.parentNom || ""}, ici le soutien scolaire de la jeunesse d'Assomlan. Nous suivons ${e.prenoms || ""} ${e.nom || ""} (${e.classe}) et souhaitons faire le point avec vous : ${R.map(r => r[1]).join(", ")}. Pouvons-nous en parler ? Merci.`;
+function tutorats(cl){
+  const E = eleves(cl), P = [];
+  (MATIERES[cl] || []).forEach(mat => {
+    const moy = e => moyenne(notesDe(e).filter(n => n.matiere === mat).map(n => n.note));
+    const forts = E.map(e => [e, moy(e)]).filter(([, v]) => v != null && v >= 13).sort((a, b) => b[1] - a[1]);
+    const faibles = E.map(e => [e, moy(e)]).filter(([, v]) => v != null && v < 10).sort((a, b) => a[1] - b[1]);
+    faibles.slice(0, forts.length).forEach(([f, vf], i) => P.push({ mat, fort:forts[i][0], vfort:forts[i][1], faible:f, vfaible:vf }));
+  });
+  return P;
+}
+function openExamens(){
+  if (!CAN()) return; const X = S.config.examens || {};
+  const err = sheet("fExa", "Dates des examens", `<p class="sub2 full" style="margin:0">Indiquez la date officielle de chaque examen quand elle est connue : le site affiche le compte à rebours et le nombre de séances à prévoir.</p>`
+    + CLASSES.map((c, i) => fld(`${c} (${EXAMEN[c]})`, inp("ex" + i, X[c] || "", "date"))).join(""));
+  $("#fExa").onsubmit = async ev => { ev.preventDefault(); const ex = {}; CLASSES.forEach((c, i) => { const v = val("ex" + i); if (v) ex[c] = v; });
+    try { await Store.putConfig({ ...S.config, examens:ex }); S.config = { ...S.config, examens:ex }; journal("Soutien scolaire", "Dates des examens mises à jour."); closeLayer(); toast("Enregistré."); render(); } catch(x) { err(errText(x)); } };
+}
+function souAlertes(){
+  const X = S.config.examens || {}, t = today();
+  const risques = eleves().map(e => [e, risqueEleve(e)]).filter(([, R]) => R.length).sort((a, b) => b[1].filter(r => r[0] === "bad").length - a[1].filter(r => r[0] === "bad").length);
+  const T = CLASSES.flatMap(c => tutorats(c).map(x => ({ ...x, cl:c })));
+  return `<div class="sou-al"><div class="panel"><h3 style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">Compte à rebours des examens ${CAN() ? `<button class="btn ghost" id="btnExa">Régler les dates</button>` : ""}</h3>
+    <div class="class-grid">${CLASSES.map(c => { const d = X[c], j = d ? Math.round((new Date(d) - new Date(t)) / 864e5) : null, sem = j != null && j > 0 ? Math.ceil(j / 7) : 0, sc = seances(c).length;
+      return `<article class="class-card"><header><span class="exam">${esc(EXAMEN[c])}</span><h3>${esc(c)}</h3></header>
+        ${d ? `<div class="class-stats"><div><b class="num" style="color:${j <= 30 ? "var(--bad)" : j <= 90 ? "var(--ocre)" : "var(--lagune)"}">${j > 0 ? "J-" + j : j === 0 ? "Jour J" : "Passé"}</b><span>${fmtDate(d)}</span></div><div><b class="num">${sem}</b><span>semaine(s) restante(s)</span></div><div><b class="num">${sc}</b><span>séance(s) tenue(s)</span></div></div>`
+          : `<p class="sub2" style="margin:6px 0 0">Date de l'examen non renseignée.</p>`}</article>`; }).join("")}</div></div>
+  <div class="panel"><h3>Élèves à accompagner en priorité</h3><p class="sub2" style="margin:-4px 0 10px">Repérés automatiquement : présence sous 60 %, absence aux deux dernières séances, moyenne sous 10, ou notes en baisse. Le bouton WhatsApp prépare un message au parent ; vous le relisez avant de l'envoyer.</p>
+    ${risques.length ? `<div class="table-wrap"><table><thead><tr><th>Élève</th><th>Classe</th><th>Signaux</th><th>Parent</th><th></th></tr></thead><tbody>${risques.map(([e, R]) => { const w = telWa(e.parentTel);
+      return `<tr><td><b style="font-weight:600">${esc(e.nom)} ${esc(e.prenoms)}</b></td><td><span class="chip ${CLASSE_CHIP[e.classe]}">${esc(e.classe)}</span></td><td>${R.map(([c, l]) => `<span class="chip ${c}" style="margin:1px">${esc(l)}</span>`).join("")}</td>
+        <td style="font-size:.86rem">${esc(e.parentNom || "—")}<div class="sub2">${esc(e.parentTel || "")}</div></td><td>${w && CAN() ? `<a class="btn ghost" href="https://wa.me/${w}?text=${encodeURIComponent(msgParent(e, R))}" target="_blank" rel="noopener">Prévenir le parent</a>` : ""}</td></tr>`; }).join("")}</tbody></table></div>`
+      : `<p class="muted-p">Aucun signal pour l'instant${M("seances").length ? "" : " : les alertes apparaîtront dès les premières séances et notes"}.</p>`}</div>
+  <div class="panel"><h3>Tutorat entre élèves</h3><p class="sub2" style="margin:-4px 0 10px">Le site propose d'associer, dans une même classe et une même matière, un élève qui réussit (13/20 et plus) à un camarade en difficulté (moins de 10/20). Expliquer aide aussi celui qui explique. À proposer aux élèves et aux parents, jamais à imposer.</p>
+    ${T.length ? `<div class="table-wrap"><table><thead><tr><th>Classe</th><th>Matière</th><th>Élève tuteur</th><th>Élève accompagné</th></tr></thead><tbody>${T.map(x => `<tr><td><span class="chip ${CLASSE_CHIP[x.cl]}">${esc(x.cl)}</span></td><td>${esc(x.mat)}</td><td>${esc(x.fort.nom)} ${esc(x.fort.prenoms)} <span class="sub2">${fmt1(x.vfort)}/20</span></td><td>${esc(x.faible.nom)} ${esc(x.faible.prenoms)} <span class="sub2">${fmt1(x.vfaible)}/20</span></td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="muted-p">Aucune proposition : il faut des notes dans une même matière pour des élèves forts et des élèves en difficulté.</p>`}</div></div>`;
+}
 function souEnsemble(){
   return `<div class="class-grid">${CLASSES.map(c => { const E = eleves(c), cv = couverture(c), sc = seances(c), ev = evaluations(c), res = E.filter(e => e.resultat);
     const pres = moyenne(E.map(presence).filter(v => v != null)), moy = moyenne(E.map(moyEleve).filter(v => v != null));
@@ -2656,15 +2704,69 @@ function souEleves(){
   : `<div class="panel"><div class="empty-state"><h3>Aucun élève inscrit</h3><span>Inscrivez les élèves du village en CM2, en 3ème et en Terminale A, C ou D, avec l'accord de leurs parents.</span>${CAN() ? `<button class="btn primary" data-neweleve="">${ICON.plus} Inscrire le premier élève</button>` : ""}</div></div>`}`;
 }
 
+
+/* ---------- accès professeur (comptes hors bureau : profs/{uid}, sans membres/) ---------- */
+const profRoster = v => { const C = v.classes || []; return { nom:nomVol(v), classes:C, matieres:v.matieres || [],
+  eleves:eleves().filter(e => C.includes(e.classe)).map(e => ({ id:e.id, nom:e.nom || "", prenoms:e.prenoms || "", classe:e.classe, difficultes:(e.difficultes || []).join(", ") })) }; };
+const profHash = o => { const t = JSON.stringify(o); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h); };
+const profPossible = () => S.mode === "db" && !!window.firebase && !!window.FIREBASE_CONFIG && typeof firebase.firestore === "function";
+const lienProf = () => lienSite() + "professeur.html";
+const slugProf = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, ".").replace(/^\.|\.$/g, "").slice(0, 30);
+const mdpProf = () => { const a = "abcdefghjkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint8Array(10)); return [...r].map(x => a[x % a.length]).join(""); };
+function openAccesProf(vid){
+  const v = S.mod.volontaires.get(vid); if (!v || !CAN()) return;
+  if (!profPossible()) return toast("L'accès professeur se crée sur le site en ligne.");
+  if (!(v.classes || []).length || !(v.matieres || []).length) return toast("Indiquez d'abord les classes et les matières de ce volontaire.");
+  const deja = !!v.profUid, pwd = mdpProf();
+  const err = sheet("fProf", deja ? "Accès professeur" : "Créer l'accès professeur",
+    `<div class="full"><p style="margin:0 0 6px"><b>${esc(nomVol(v))}</b> · ${(v.classes || []).map(esc).join(", ")} · ${(v.matieres || []).map(esc).join(", ")}</p>
+      <p class="sub2" style="margin:0">Le professeur se connecte sur <b>${esc(lienProf())}</b>. Il y voit seulement ses classes, la liste de ses élèves (nom, prénoms, matières à renforcer), ses cours et ses séances. Il n'a accès à rien d'autre : ni recensement, ni parents, ni finances.</p>
+      ${deja ? `<p style="margin:10px 0 0">Accès actuel : identifiant <b>${esc(v.profIdent)}</b> · ${v.profActif === false ? `<span class="chip bad">suspendu</span>` : `<span class="chip ok">actif</span>`}</p>` : ""}</div>`
+    + (deja ? "" : fld("Identifiant", inp("pId", slugProf((v.prenoms || "").split(" ")[0] + " " + (v.nom || "")), "text", `maxlength="30" autocapitalize="none"`)) + fld("Mot de passe provisoire", inp("pPw", pwd, "text", `minlength="8" maxlength="40"`))
+      + `<p class="sub2 full" style="margin:0">Notez l'identifiant et le mot de passe, puis remettez-les au professeur en main propre ou par message privé.</p>`),
+    deja ? `<button type="button" class="btn ${v.profActif === false ? "" : "danger"}" id="pSusp" style="margin-right:auto">${v.profActif === false ? "Réactiver" : "Suspendre"}</button><button type="button" class="btn" id="pNew">Nouvel accès</button>` : "");
+  const majProf = async (uid, d) => { await firebase.firestore().doc("profs/" + uid).set(d, { merge:true }); };
+  if ($("#pSusp")) $("#pSusp").onclick = async () => { const on = v.profActif === false;
+    try { await majProf(v.profUid, { actif:on }); await Store.putDoc("volontaires", { ...v, profActif:on }, true); journal("Soutien scolaire", `Accès professeur de ${nomVol(v)} ${on ? "réactivé" : "suspendu"}.`); closeLayer(); toast(on ? "Accès réactivé." : "Accès suspendu."); } catch(x) { err(errText(x)); } };
+  if ($("#pNew")) $("#pNew").onclick = async () => { try { await majProf(v.profUid, { actif:false }); } catch(x) {} await Store.putDoc("volontaires", { ...v, profUid:"", profIdent:"", profActif:false, profSync:"" }, true); closeLayer(); openAccesProf(vid); };
+  if (deja) { const sv = $("#fProfSave"); if (sv) sv.hidden = true; }
+  $("#fProf").onsubmit = async ev => { ev.preventDefault(); if (deja) return;
+    const id = slugProf(val("pId")), pw = val("pPw");
+    if (!id || id.length < 3) return err("Identifiant d'au moins 3 lettres ou chiffres.");
+    if (pw.length < 8) return err("Mot de passe d'au moins 8 caractères.");
+    const sv = $("#fProfSave"); if (sv) sv.disabled = true;
+    try {
+      const a2 = (firebase.apps.find(x => x.name === "creationProf") || firebase.initializeApp(window.FIREBASE_CONFIG, "creationProf")).auth();
+      const email = `prof.${id}@jeunesse-assomlan.app`; let cred;
+      try { cred = await a2.createUserWithEmailAndPassword(email, pw); } catch(x) { if (x && x.code === "auth/email-already-in-use") throw { message:"Cet identifiant est déjà pris : choisissez-en un autre." }; throw x; }
+      const uid = cred.user.uid; await a2.signOut();
+      const R = profRoster(v);
+      await firebase.firestore().doc("profs/" + uid).set({ ...R, identifiant:id, volontaireId:v.id, actif:true, creeLe:new Date().toISOString(), creePar:moi().nom });
+      await firebase.firestore().doc("annuaire/prof." + id).set({ email });
+      await Store.putDoc("volontaires", { ...v, profUid:uid, profIdent:id, profActif:true, profSync:profHash(R) }, true);
+      journal("Soutien scolaire", `Accès professeur créé pour ${nomVol(v)} (identifiant ${id}).`);
+      closeLayer(); confirmBox("Accès professeur créé", `<p style="margin:0 0 8px">Remettez ces informations à <b>${esc(nomVol(v))}</b> :</p><p style="margin:0">Adresse : <b>${esc(lienProf())}</b><br>Identifiant : <b>${esc(id)}</b><br>Mot de passe : <b>${esc(pw)}</b></p><p class="sub2" style="margin:10px 0 0">Ce mot de passe ne sera plus affiché.</p>`, "J'ai noté", () => {});
+    } catch(x) { if (sv) sv.disabled = false; err(errText(x)); } };
+}
+/* La liste des élèves d'un professeur suit les inscriptions (écrite par un compte du bureau). */
+async function syncProfs(){
+  for (const v of volontaires().filter(v => v.profUid && v.profActif !== false)) {
+    const R = profRoster(v), h = profHash(R); if (h === v.profSync) continue;
+    await firebase.firestore().doc("profs/" + v.profUid).set(R, { merge:true });
+    await Store.putDoc("volontaires", { ...v, profSync:h }, true);
+  }
+}
 function souVolontaires(){
   const V = volontaires(), P = potentiels();
   const heures = v => M("seances").filter(s => s.volontaireId === v.id).reduce((s, x) => s + (+x.duree || 0), 0);
-  return `<div class="panel"><h3 style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">Volontaires recensés ${CAN() ? `<button class="btn primary" data-newvol="">${ICON.plus} Recenser un volontaire</button>` : ""}</h3>
+  return `<div class="panel" style="border-left:4px solid var(--lagune)"><h3>Espace professeur et cours en ligne</h3><p style="margin:0 0 6px">Chaque volontaire peut recevoir un accès à son <b>espace professeur</b> : ses classes, ses élèves, la programmation de ses cours en vidéo (salle Jitsi Meet, jusqu'à 100 élèves, entrée par code d'accès) et l'appel après chaque cours, qui s'ajoute ici aux séances.</p>
+    <p class="sub2" style="margin:0">Adresse de l'espace : <b>${esc(lienProf())}</b>${CAN() ? " · Créez l'accès avec le bouton « Créer l'accès prof. » du volontaire." : ""}</p></div>
+  <div class="panel"><h3 style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">Volontaires recensés ${CAN() ? `<button class="btn primary" data-newvol="">${ICON.plus} Recenser un volontaire</button>` : ""}</h3>
     ${V.length ? `<div class="table-wrap"><table><thead><tr><th>Volontaire</th><th>Niveau</th><th>Matières</th><th>Classes</th><th>Disponibilités</th><th>Séances</th><th></th></tr></thead><tbody>
       ${V.map(v => { const j = S.jeunes.get(v.jeuneId); return `<tr><td><div class="who">${j ? avatar(j) : `<span class="av s act">${esc(((v.prenoms || " ")[0] + (v.nom || " ")[0]).toUpperCase())}</span>`}<div><b>${esc(nomVol(v))}</b><span>${esc(v.tel || "")}${v.actif === false ? " · inactif" : ""}</span></div></div></td>
         <td style="font-size:.86rem">${esc(v.niveau || "—")}<div class="sub2">${esc(v.diplome || "")}</div></td><td style="font-size:.84rem;min-width:170px">${(v.matieres || []).map(esc).join(", ")}</td>
         <td>${(v.classes || []).map(c => `<span class="chip ${CLASSE_CHIP[c]}" style="margin:1px">${esc(c)}</span>`).join("")}</td><td style="font-size:.84rem">${esc(v.disponibilites || "—")}<div class="sub2">${esc(v.mode || "")}</div></td>
-        <td class="num">${M("seances").filter(s => s.volontaireId === v.id).length}<div class="sub2">${fmt1(heures(v))} h</div></td><td>${CAN() ? `<button class="btn ghost" data-vol="${esc(v.id)}">Modifier</button>` : ""}</td></tr>`; }).join("")}
+        <td class="num">${M("seances").filter(s => s.volontaireId === v.id).length}<div class="sub2">${fmt1(heures(v))} h</div></td><td style="white-space:nowrap">${CAN() ? `<button class="btn ghost" data-vol="${esc(v.id)}">Modifier</button><button class="btn ghost" data-profacc="${esc(v.id)}">${v.profUid ? (v.profActif === false ? "Accès suspendu" : "Accès prof. ✓") : "Créer l'accès prof."}</button>` : ""}</td></tr>`; }).join("")}
     </tbody></table></div>` : `<div class="empty-state"><h3>Aucun volontaire recensé</h3><span>Recensez les jeunes disposés à donner des cours : choisissez-les dans le recensement ou saisissez une personne extérieure.</span></div>`}</div>
   <div class="panel"><h3>Jeunes diplômés à solliciter</h3><p class="sub2" style="margin:-4px 0 10px">Jeunes recensés titulaires au moins du baccalauréat et âgés d'au moins 18 ans, qui ne sont pas encore volontaires.</p>
     ${P.length ? `<div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Niveau</th><th>Diplôme et spécialité</th><th>Situation</th><th>Téléphone</th><th></th></tr></thead><tbody>
@@ -2688,7 +2790,7 @@ function souSeances(){
       <span class="pick"><select id="sclSel" class="field" style="width:auto" aria-label="Classe"><option value="">Toutes les classes</option>${CLASSES.map(c => `<option ${cl === c ? "selected" : ""}>${c}</option>`).join("")}</select>${canAct("soutien") ? `<button class="btn primary" data-newseance="">${ICON.plus} Enregistrer une séance</button>` : ""}</span></h3>
     ${L.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Classe</th><th>Matière et thème</th><th>Volontaire</th><th>Durée</th><th>Présents</th><th></th></tr></thead><tbody>
       ${L.map(s => { const n = eleves(s.classe).filter(e => e.inscrit == null || dayOf(e.inscrit) <= s.date).length; return `<tr><td class="num">${fmtDate(s.date)}</td><td><span class="chip ${CLASSE_CHIP[s.classe]}">${esc(s.classe)}</span></td>
-        <td><b style="font-weight:600">${esc(s.matiere)}</b><div class="sub2">${esc(s.theme || "")}</div></td><td style="font-size:.86rem">${esc(nomVol(S.mod.volontaires.get(s.volontaireId)) || "—")}</td>
+        <td><b style="font-weight:600">${esc(s.matiere)}</b>${s.enLigne ? ` <span class="chip info">En ligne</span>` : ""}<div class="sub2">${esc(s.theme || "")}</div>${s.devoirs ? `<div class="sub2">Devoirs : ${esc(s.devoirs)}</div>` : ""}</td><td style="font-size:.86rem">${esc(nomVol(S.mod.volontaires.get(s.volontaireId)) || "—")}</td>
         <td class="num">${fmt1(+s.duree || 0)} h</td><td class="num">${(s.presents || []).length}/${n}</td><td><button class="btn ghost" data-seance="${esc(s.id)}">${canAct("soutien") ? "Ouvrir" : "Détail"}</button></td></tr>`; }).join("")}
     </tbody></table></div>` : `<div class="empty-state"><h3>Aucune séance enregistrée</h3><span>Après chaque cours, enregistrez la matière, le volontaire, la durée et les élèves présents.</span></div>`}</div>`;
 }
@@ -4378,6 +4480,7 @@ function render(){
   if (S.session && CAN() && S.canWrite && S.config.reprise2026c && !S.config.reprise2026d && !S.repriseD && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.repriseD = true; repriseComplements().catch(() => { S.repriseD = false; }); }
   if (S.session && CAN() && S.canWrite && S.config.reprise2026 && !S.config.reprise2026f && !S.repriseE && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites && S.modLoaded.actions && S.modLoaded.engagements)) && S.mod.actions.has("ACT-001") && M("engagements").some(x => x.libelle === "Première visite au Chef du village et à ses notables")) { S.repriseE = true; repriseVisite().catch(() => { S.repriseE = false; }); }
   if (S.session && CAN() && S.canWrite && !S.retraitAlc && (S.mode !== "db" || (S.modLoaded && S.modLoaded.objectifs && S.modLoaded.actions)) && (M("objectifs").some(o => o.auto === "zeroAlcool") || M("actions").some(a => /sans alcool/.test(a.objectif || "")))) { S.retraitAlc = true; retraitObjAlcool().catch(() => { S.retraitAlc = false; }); }
+  if (S.session && CAN() && S.canWrite && profPossible() && !S.profSyncEnCours && S.modLoaded && S.modLoaded.volontaires && S.modLoaded.eleves && volontaires().some(v => v.profUid && v.profActif !== false && profHash(profRoster(v)) !== v.profSync)) { S.profSyncEnCours = true; syncProfs().catch(() => {}).finally(() => { S.profSyncEnCours = false; }); }
   if (S.session && CAN() && S.canWrite && !S.paysNorm && S.loaded.jeunes) { S.paysNorm = true; normaliserPays().catch(() => {}); }
   if (!S.session) { $("#appTitle").textContent = `Jeunesse ${de(v)}${v}`; renderAuth(); return; }
   document.body.classList.remove("locked"); S.authShown = null;
@@ -6199,6 +6302,8 @@ document.addEventListener("click", e => {
   if (t.dataset.sign) { signerOperation(t.dataset.sign); return; }
   if (t.dataset.annul) { annulerOperation(t.dataset.annul); return; }
   if (t.id === "newAct" && canAct("activite")) { openActivite(); return; }
+  if (t.id === "btnExa") { openExamens(); return; }
+  if (t.dataset.profacc) { openAccesProf(t.dataset.profacc); return; }
   if (t.dataset.tm) { openTacheMod(t.dataset.tmm, t.dataset.tm); return; }
   if (t.dataset.tmadd) { openTacheMod(t.dataset.tmadd, ""); return; }
   if (t.dataset.bfclose) { closeLayer(); return; }
