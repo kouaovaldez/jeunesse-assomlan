@@ -1002,9 +1002,26 @@ const AGE_MIN = 15, AGE_MAX = 45;
 const SECTEURS = ["Administration publique","Agriculture","Pêche et aquaculture","Commerce","Éducation et formation","Santé","Transport et logistique","Bâtiment et travaux publics","Artisanat","Banque, assurance et finance","Informatique et numérique","Hôtellerie et restauration","Industrie","Communication et médias","Sport et culture","Autre"];
 const NIVEAUX = ["Sans diplôme","Primaire","CEPE","BEPC","CAP / BT","BAC","BTS / DUT","Licence","Master","Doctorat","Autre"];
 const STATUTS = ["Actif","Suspendu","Terminé"];
-const SITUATIONS = [["actif","En activité"],["chomage","Au chômage"],["etudiant","Élève / étudiant"],["formation","Apprentissage / formation"],["autre","Autre situation"]];
-const SIT = Object.fromEntries(SITUATIONS);
-const SIT_CHIP = { actif:"info", chomage:"warn", etudiant:"ok", formation:"ok", autre:"full" };
+const SITUATIONS = [["actif","En activité"],["chomage","Au chômage"],["eleve","Élève"],["etu","Étudiant"],["formation","Apprentissage / formation"],["autre","Autre situation"]];
+const SIT = { ...Object.fromEntries(SITUATIONS), etudiant:"Élève ou étudiant (à préciser)" };
+const SIT_CHIP = { actif:"info", chomage:"warn", eleve:"ok", etu:"ok", etudiant:"warn", formation:"ok", autre:"full" };
+/* ancienne valeur commune « etudiant » : gardée tant que le bureau ne l'a pas précisée */
+const SITS = () => [...S.jeunes.values()].some(j => j.categorie === "etudiant") ? [...SITUATIONS, ["etudiant", SIT.etudiant]] : SITUATIONS;
+function sitDeduite(j){
+  const n = j.niveau || "", e = String(j.etablissement || "");
+  if (["Sans diplôme","Primaire","CEPE","BEPC"].includes(n)) return "eleve";
+  if (["BTS / DUT","Licence","Master","Doctorat"].includes(n)) return "etu";
+  if (/\b(lyc[ée]e|coll[èe]ge|EPP|[ée]cole primaire)\b/i.test(e) && !/universit|sup[ée]rieur/i.test(e)) return "eleve";
+  if (/universit|\bUFR\b|\bINP|grande [ée]cole|enseignement sup[ée]rieur|institut sup[ée]rieur/i.test(e)) return "etu";
+  return "";
+}
+async function repriseEleves(){
+  const L = [...S.jeunes.values()].filter(j => j.categorie === "etudiant"); let a = 0, b = 0;
+  for (const j of L) { const c = sitDeduite(j); if (c) { await Store.putJeune({ ...j, categorie:c, modifie:new Date().toISOString() }); c === "eleve" ? a++ : b++; } }
+  const cfg = { ...S.config, reprise2026g:true }; await Store.putConfig(cfg); S.config = { ...S.config, reprise2026g:true };
+  if (L.length) journal("Recensement", `Situation « Élève / étudiant » séparée : ${a} reclassé(s) élève(s), ${b} étudiant(s) d'après le niveau d'études ; ${L.length - a - b} à préciser par le bureau.`);
+  if (S.mode === "local") await Local.save();
+}
 const LOCAL_KEY = "mentorat-assomlan-v2";
 
 /* Schema unique : il pilote le formulaire, la fiche, l'export CSV et le fichier Excel. */
@@ -2535,8 +2552,8 @@ async function genererRapport(d1, d2, libelle){
     // 8. Recensement et organisation
     section(8, "Recensement et organisation");
     const J = all(), sx = (arr, s) => arr.filter(j => j.sexe === s).length;
-    table(["Situation", "Hommes", "Femmes", "Total"], [...SITUATIONS.map(([k, l]) => { const a = list(k); return [l, String(sx(a, "M")), String(sx(a, "F")), String(a.length)]; }), ["Total", String(sx(J, "M")), String(sx(J, "F")), String(J.length)]],
-      { cols:{ 1:{ halign:"right" }, 2:{ halign:"right" }, 3:{ halign:"right" } }, parse:c => { if (c.section === "body" && c.row.index === SITUATIONS.length) c.cell.styles.fontStyle = "bold"; } });
+    table(["Situation", "Hommes", "Femmes", "Total"], [...SITS().map(([k, l]) => { const a = list(k); return [l, String(sx(a, "M")), String(sx(a, "F")), String(a.length)]; }), ["Total", String(sx(J, "M")), String(sx(J, "F")), String(J.length)]],
+      { cols:{ 1:{ halign:"right" }, 2:{ halign:"right" }, 3:{ halign:"right" } }, parse:c => { if (c.section === "body" && c.row.index === SITS().length) c.cell.styles.fontStyle = "bold"; } });
     const BM = M("bureau");
     if (BM.length) table(["Instance", "Nom", "Poste", "Commission"], INSTANCES.flatMap(i => membres(i).map(m => [i, m.nom + (m.opposition ? " (camp adverse)" : ""), m.poste, m.commission || ""])), { color:NAVY });
 
@@ -4341,7 +4358,7 @@ function vCV(){
   ${J.length ? `<div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Jeunes recensés</span><b>${J.length}</b></div><div class="kpi"><span>CV complets</span><b>${complets}</b></div><div class="kpi"><span>Remplis par le jeune</span><b>${parJeune}</b></div></div>
   <div class="toolbar">
     <input type="search" id="q-cvq" placeholder="Nom, métier, compétence, ville…" value="${esc(F.cvq || "")}" aria-label="Rechercher un CV">
-    <select id="cvsit" class="field" aria-label="Situation"><option value="">Toutes situations</option>${SITUATIONS.map(([k, l]) => `<option value="${k}" ${F.cvsit === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <select id="cvsit" class="field" aria-label="Situation"><option value="">Toutes situations</option>${SITS().map(([k, l]) => `<option value="${k}" ${F.cvsit === k ? "selected" : ""}>${l}</option>`).join("")}</select>
     <select id="cvst" class="field" aria-label="État du CV"><option value="">Tous les CV</option>${[["incomplet", "À compléter"], ["complet", "Complets"], ["jeune", "Remplis par le jeune"], ["fichier", "Avec un fichier joint"]].map(([k, l]) => `<option value="${k}" ${F.cvst === k ? "selected" : ""}>${l}</option>`).join("")}</select>
     <span class="num" style="color:var(--muted);font-size:.88rem">${rows.length} sur ${J.length}</span></div>
   <div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Situation</th><th>Titre du CV</th><th>Avancement</th><th>Mis à jour</th><th></th></tr></thead><tbody>
@@ -4553,6 +4570,7 @@ function render(){
   if (S.session && CAN() && S.canWrite && S.config.reprise2026b && !S.config.reprise2026c && !S.repriseC && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.repriseC = true; repriseNoelChiffres().catch(() => { S.repriseC = false; }); }
   if (S.session && CAN() && S.canWrite && S.config.reprise2026c && !S.config.reprise2026d && !S.repriseD && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.repriseD = true; repriseComplements().catch(() => { S.repriseD = false; }); }
   if (S.session && CAN() && S.canWrite && S.config.reprise2026 && !S.config.reprise2026f && !S.repriseE && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites && S.modLoaded.actions && S.modLoaded.engagements)) && S.mod.actions.has("ACT-001") && M("engagements").some(x => x.libelle === "Première visite au Chef du village et à ses notables")) { S.repriseE = true; repriseVisite().catch(() => { S.repriseE = false; }); }
+  if (S.session && CAN() && S.canWrite && !S.config.reprise2026g && !S.repriseG && S.loaded.jeunes && S.config.reprise2026) { S.repriseG = true; repriseEleves().catch(() => { S.repriseG = false; }); }
   if (S.session && CAN() && S.canWrite && !S.retraitAlc && (S.mode !== "db" || (S.modLoaded && S.modLoaded.objectifs && S.modLoaded.actions)) && (M("objectifs").some(o => o.auto === "zeroAlcool") || M("actions").some(a => /sans alcool/.test(a.objectif || "")))) { S.retraitAlc = true; retraitObjAlcool().catch(() => { S.retraitAlc = false; }); }
   if (S.session && CAN() && S.canWrite && profPossible() && !S.profSyncEnCours && S.modLoaded && S.modLoaded.volontaires && S.modLoaded.eleves && volontaires().some(v => v.profUid && v.profActif !== false && profHash(profRoster(v)) !== v.profSync)) { S.profSyncEnCours = true; syncProfs().catch(() => {}).finally(() => { S.profSyncEnCours = false; }); }
   if (S.session && CAN() && S.canWrite && !S.paysNorm && S.loaded.jeunes) { S.paysNorm = true; normaliserPays().catch(() => {}); }
@@ -4683,7 +4701,7 @@ function vTableau(){
         : `<div class="empty-state"><h3>Aucun binôme pour l'instant</h3><span>Recensez les jeunes, puis lancez le premier tirage.</span></div>`}</div>
       ${allowed("historique") ? `<div class="panel"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">Dernières opérations <button class="btn ghost" data-go="historique" style="min-height:30px;padding:4px 8px;font-size:.85rem">Tout l'historique</button></h3>
         ${S.journal.length ? `<div class="jlist">${S.journal.slice(0, 5).map(e => `<div class="jrow"><span class="chip ${JTYPES[e.type] || "full"}">${esc(e.type)}</span><span>${esc(e.texte)}</span><time>${esc(fmtDT(e.t))} · ${esc(auteur(e))}</time></div>`).join("")}</div>` : `<p class="muted-p">Aucune opération enregistrée pour l'instant.</p>`}</div>` : ""}
-      <div class="panel"><h3>Jeunes recensés par situation</h3>${J.length ? bars(SITUATIONS.map(([k, l]) => [l, list(k).length]), "var(--lagune)") : `<p class="muted-p">Aucun jeune recensé.</p>`}
+      <div class="panel"><h3>Jeunes recensés par situation</h3>${J.length ? bars(SITS().map(([k, l]) => [l, list(k).length]), "var(--lagune)") : `<p class="muted-p">Aucun jeune recensé.</p>`}
         <h3 style="margin-top:20px">Par tranche d'âge</h3>${J.length ? bars(TRANCHES.map(t => [t, J.filter(j => tranche(age(j.naissance)) === t).length]), "var(--ocre)") : `<p class="muted-p">Aucun jeune recensé.</p>`}</div>
     </div>
     <div style="display:grid;gap:16px;align-content:start">
@@ -4713,9 +4731,10 @@ function vRecensement(){
   return `<section class="view">
   <div class="view-head"><div><h2>Recensement de la jeunesse</h2><p>Tous les jeunes du village âgés de ${AGE_MIN} à ${AGE_MAX} ans, quelle que soit leur situation. Cliquez sur un jeune pour ouvrir sa fiche complète.</p></div>
     <div class="actions">${canDownload() && J.length ? `<button class="btn" data-export="recensement">${ICON.dl} Exporter (CSV)</button><button class="btn" data-pdf="1">${ICON.pdf} Liste PDF des jeunes</button><button class="btn" data-badges="1" title="Badges des jeunes affichés (selon la recherche et les filtres)">${ICON.pdf} Badges (PDF)</button>` : ""}${CAN() ? `<button class="btn primary" data-new="">${ICON.plus} Recenser un jeune</button>` : ""}</div></div>
+  ${(() => { const n = J.filter(j => j.categorie === "etudiant").length; return n && CAN() ? `<div class="panel" style="border-left:4px solid var(--ocre)"><h3 style="margin-bottom:4px">${plural(n, "fiche")} à préciser : élève ou étudiant ?</h3><p class="sub2" style="margin:0 0 10px">La situation « Élève / étudiant » est désormais séparée en deux. Ces fiches ne disaient pas clairement le niveau d'études : ouvrez chacune et choisissez « Élève » ou « Étudiant ».</p><button class="btn" data-sitprec="1">Afficher ces fiches</button></div>` : ""; })()}
   ${J.length ? panneauDiaspora(J) : ""}${J.length ? `<div class="toolbar">
     <input type="search" id="rq" placeholder="Nom, identifiant, téléphone, quartier, parent…" value="${esc(F.rq || "")}" aria-label="Rechercher">
-    <select id="rsit" class="field" aria-label="Situation"><option value="">Toutes situations</option>${SITUATIONS.map(([k, l]) => `<option value="${k}" ${F.rsit === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <select id="rsit" class="field" aria-label="Situation"><option value="">Toutes situations</option>${SITS().map(([k, l]) => `<option value="${k}" ${F.rsit === k ? "selected" : ""}>${l}</option>`).join("")}</select>
     <select id="rsexe" class="field" aria-label="Sexe"><option value="">Les deux sexes</option><option value="M" ${F.rsexe === "M" ? "selected" : ""}>Hommes</option><option value="F" ${F.rsexe === "F" ? "selected" : ""}>Femmes</option></select>
     <select id="rtr" class="field" aria-label="Tranche d'âge"><option value="">Tous âges</option>${[...TRANCHES, "Plus de 45 ans"].map(t => `<option ${F.rtr === t ? "selected" : ""}>${t}</option>`).join("")}</select>
     <select id="rdia" class="field" aria-label="Diaspora"><option value="">Diaspora et résidents</option><option value="diaspora" ${F.rdia === "diaspora" ? "selected" : ""}>Diaspora (hors Côte d'Ivoire)</option><option value="ci" ${F.rdia === "ci" ? "selected" : ""}>En Côte d'Ivoire</option><option value="nr" ${F.rdia === "nr" ? "selected" : ""}>Pays non renseigné ou à vérifier</option></select>
@@ -4956,7 +4975,7 @@ function fieldHtml(f, j, cat){
   const id = "fm-" + f.k, req = f.req ? ` <span class="req" aria-hidden="true">*</span>` : "";
   const lock = f.k === "categorie" && j && linked(j);
   let ctl;
-  if (f.t === "select") ctl = `<select id="${id}" ${f.req ? "required" : ""} ${lock ? "disabled" : ""}><option value="">—</option>${v !== "" && !f.o.some(o => (Array.isArray(o) ? o[0] : o) === String(v)) ? `<option value="${esc(v)}" selected>${esc(v)} (à vérifier)</option>` : ""}${f.o.map(o => { const [k, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(k)}" ${String(v) === k ? "selected" : ""}>${esc(l)}</option>`; }).join("")}</select>`;
+  if (f.t === "select") ctl = `<select id="${id}" ${f.req ? "required" : ""} ${lock ? "disabled" : ""}><option value="">—</option>${v !== "" && !(f.k === "categorie" && v === "etudiant") && !f.o.some(o => (Array.isArray(o) ? o[0] : o) === String(v)) ? `<option value="${esc(v)}" selected>${esc(v)} (à vérifier)</option>` : ""}${f.o.map(o => { const [k, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(k)}" ${String(v) === k ? "selected" : ""}>${esc(l)}</option>`; }).join("")}</select>`;
   else if (f.t === "textarea") ctl = `<textarea id="${id}" rows="2" maxlength="600">${esc(v)}</textarea>`;
   else if (f.t === "date") ctl = `<input type="date" id="${id}" value="${esc(v)}" ${f.req ? "required" : ""} min="${new Date().getFullYear() - 60}-01-01" max="${today()}">`;
   else if (f.t === "number") ctl = `<input type="number" id="${id}" value="${esc(v)}" min="0" max="${f.k === "enfants" ? 20 : new Date().getFullYear()}" inputmode="numeric">`;
@@ -5228,7 +5247,7 @@ async function genererPDF(){
     const cw = (W - 2 * M - 9) / 4;
     cards.forEach(([l, n], i) => { const x = M + i * (cw + 3); doc.setFillColor(...GREY); doc.roundedRect(x, 40, cw, 20, 2, 2, "F");
       txt(l.toUpperCase(), x + 4, 46, { s:7, b:true, c:MUTED }); txt(n, x + 4, 56, { s:16, b:true, c:i === 1 ? NUIT : i === 2 ? LAG : i === 3 ? OCRE : NAVY }); });
-    const sitLine = SITUATIONS.map(([k, l]) => `${l} : ${list(k).length}`).join("   ·   ");
+    const sitLine = SITS().map(([k, l]) => `${l} : ${list(k).length}`).join("   ·   ");
     const sexLine = `Hommes : ${J.filter(j => j.sexe === "M").length}   ·   Femmes : ${J.filter(j => j.sexe === "F").length}   ·   ` + TRANCHES.map(t => `${t} : ${J.filter(j => tranche(age(j.naissance)) === t).length}`).join("   ·   ");
     txt(sitLine, M, 67, { s:8, c:MUTED }); txt(sexLine, M, 72, { s:8, c:MUTED });
     txt("LISTING GÉNÉRAL", M, 81, { s:10, b:true, c:NAVY });
@@ -5464,7 +5483,7 @@ async function construireClasseur(prog, opts = {}){
     const recAge = colL(3 + FIELDS.length), recTr = colL(4 + FIELDS.length);
     const rR = c => `${REC}!$${c}$6:$${c}$${5 + nJ}`;
     const rA = c => `${ACT}!$${c}$5:$${c}$${4 + nA}`, rC = c => `${CHO}!$${c}$5:$${c}$${4 + nC}`, rB = c => `${BIN}!$${c}$5:$${c}$${4 + nB}`;
-    const SITL = { actif:"En activité", chomage:"Au chômage", etudiant:"Élève / étudiant", formation:"Apprentissage / formation", autre:"Autre situation" };
+    const SITL = SIT;
     const elig = act.filter(inRange);
     const cs = charges(), sx = (arr, s) => arr.filter(j => j.sexe === s).length;
     const accomp = cho.filter(j => binOfFilleul(j.id)).length;
@@ -5533,7 +5552,7 @@ async function construireClasseur(prog, opts = {}){
         ["B","C","D","E","F"].forEach(c => td.getCell(`${c}${rl}`).border = { bottom:thin }); rl++; });
       rl++;
     };
-    smallTable("JEUNES RECENSÉS PAR SITUATION", SITUATIONS.map(([k, l]) => [l, list(k).length]), rR(recCol("categorie")));
+    smallTable("JEUNES RECENSÉS PAR SITUATION", SITS().map(([k, l]) => [l, list(k).length]), rR(recCol("categorie")));
     smallTable("JEUNES RECENSÉS PAR TRANCHE D'ÂGE", TRANCHES.map(t => [t, J.filter(j => tranche(age(j.naissance)) === t).length]), rR(recTr));
     // Regles
     band(td, "H13:L13", "RÈGLES DU PROGRAMME", C.navy, { s:10 });
@@ -6377,6 +6396,7 @@ document.addEventListener("click", e => {
   if (t.dataset.annul) { annulerOperation(t.dataset.annul); return; }
   if (t.id === "newAct" && canAct("activite")) { openActivite(); return; }
   if (t.id === "btnExa") { openExamens(); return; }
+  if (t.dataset.sitprec) { S.filters.rsit = "etudiant"; render(); return; }
   if (t.dataset.profacc) { openAccesProf(t.dataset.profacc); return; }
   if (t.dataset.tm) { openTacheMod(t.dataset.tmm, t.dataset.tm); return; }
   if (t.dataset.tmadd) { openTacheMod(t.dataset.tmadd, ""); return; }
