@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mon CV — Jeunesse d'Assomlan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--lagune:#0D5C63;--nuit:#16324A;--ocre:#E6A04A;--bg:#F3F6F5;--card:#fff;--fg:#13252B;--mut:#5A6B70;--line:#D3DEDD;--ok:#1E7A4A;--okbg:#DDF1E5;--bad:#A3261A;--badbg:#F8DEDA}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1E26;--card:#16303B;--fg:#EAF2F1;--mut:#A8BBBF;--line:#2A4652;--ok:#5ED394;--okbg:#18392A;--bad:#FF9C8F;--badbg:#45221D}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+header{background:var(--lagune);color:#fff;padding:20px 16px 56px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,6vw,36px)}
+header p{margin:4px 0 0;color:#CFE6E4}
+.w{max-width:640px;margin:0 auto}
+main{padding:0 16px 32px;margin-top:-40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:grid;gap:6px;font-weight:600;margin-bottom:12px}
+input{font:16px "Source Sans 3",system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--card);color:var(--fg)}
+button{font:700 16px "Source Sans 3",system-ui;min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:var(--lagune);color:#fff;cursor:pointer}
+button.l{background:transparent;color:inherit;border:1px solid currentColor}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.msg{font-weight:600;margin:8px 0 0;color:var(--bad)}
+.big{font-family:"Bricolage Grotesque",system-ui;font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05;margin:4px 0}
+.st{border-radius:14px;padding:16px 18px;margin:12px 0}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}
+.st p{margin:0;color:var(--fg)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.kv b{display:block;font-size:20px}.kv span{font-size:14px;color:var(--mut)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}
+.months span{text-align:center;padding:8px 2px;border-radius:8px;font-size:14px;font-weight:600}
+.months .p{background:var(--okbg);color:var(--ok)}.months .d{background:var(--badbg);color:var(--bad)}.months .f{border:1px dashed var(--line);color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}th{font-size:14px;color:var(--mut)}td:last-child,th:last-child{text-align:right}
+.note{font-size:14px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:420px){.kv{grid-template-columns:1fr 1fr}}
+
+textarea{font:16px "Source Sans 3",system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);min-height:88px;resize:vertical}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}legend{font-weight:700;padding:0 6px}
+.row{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.row .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.small{font-size:14px;min-height:36px;padding:4px 12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.ok{color:var(--ok);font-weight:600}
+@media(max-width:480px){.row .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w"><div><h1>Mon CV</h1><p>Mon curriculum vitae, gardé par la jeunesse d'Assomlan</p></div><a href="ma-situation.html" style="color:#fff">Ma situation</a></div></header>
+<main class="w">
+<div id="v"><section class="card"><p>Chargement…</p></section></div>
+<p class="note" style="text-align:center">Votre CV n'est visible que par vous et par le bureau de la jeunesse. Il n'est jamais publié.</p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+/* Les mêmes limites que la règle Firestore (regle-cvjeune.txt) : un dépassement serait refusé. */
+const LIM = { titre:120, profil:1500, tel:40, email:120, adresse:200, formations:6000, experiences:9000, competences:1500, langues:400, informatique:400, interets:400, references:800 };
+const txt = v => typeof v === "string" ? v : "";
+const liste = s => { try { const a = JSON.parse(s || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x === "object").slice(0, 15).map(x => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, txt(v)]))) : []; } catch(e) { return []; } };
+const V = $("v"), carte = h => V.innerHTML = `<section class="card">${h}</section>`;
+if (!window.FIREBASE_CONFIG || !window.firebase) carte("<p>Le service est momentanément indisponible.</p>");
+else {
+const app = firebase.initializeApp(window.FIREBASE_CONFIG), auth = app.auth(), fs = app.firestore();
+let E = null, JID = "", cv = {}, n = 0;
+auth.onAuthStateChanged(async u => {
+  if (!u) { carte(`<h2>Connectez-vous d'abord</h2><p>Ouvrez « Ma situation » avec votre numéro et le code reçu du bureau, puis revenez ici avec le bouton « Mon CV ».</p><p><a href="ma-situation.html"><button type="button">Aller à Ma situation</button></a></p>`); return; }
+  try { const s = await fs.doc("espace/" + u.uid).get(); E = s.exists ? s.data() : null; }
+  catch(e) { carte(`<h2>Code expiré</h2><p>Ce code a expiré ou n'est plus valable. Demandez un nouveau code au bureau, puis reconnectez-vous dans « Ma situation ».</p><p><a href="ma-situation.html"><button type="button">Ma situation</button></a></p>`); return; }
+  if (!E || !E.jeuneId) { carte(`<h2>Pas encore de CV</h2><p>Le bureau n'a pas encore relié votre accès à votre fiche de recensement. Réessayez plus tard ou demandez-le au bureau.</p>`); return; }
+  JID = String(E.jeuneId);
+  try { const s = await fs.doc("cvjeune/" + JID).get(); let d = s.exists ? s.data() : {};
+    if (d && typeof d._j === "string") { try { d = JSON.parse(d._j) || {}; } catch(x) { d = {}; } }
+    cv = d || {};
+  } catch(e) { carte(`<h2>Code expiré</h2><p>Ce code a expiré. Demandez un nouveau code au bureau, puis reconnectez-vous dans « Ma situation ».</p>`); return; }
+  formulaire();
+});
+const champ = (id, lab, v, max, type = "text", aide = "") => `<label>${lab}<input id="${id}" type="${type}" maxlength="${max}" value="${esc(v)}">${aide ? `<span class="note" style="font-weight:400">${aide}</span>` : ""}</label>`;
+const zone = (id, lab, v, max, aide = "") => `<label>${lab}<textarea id="${id}" maxlength="${max}">${esc(v)}</textarea>${aide ? `<span class="note" style="font-weight:400">${aide}</span>` : ""}</label>`;
+const ligneF = f => { const i = n++; return `<div class="row" data-r="f"><label>Diplôme ou formation<input maxlength="160" value="${esc(f.diplome)}"></label><label>Établissement<input maxlength="160" value="${esc(f.etab)}"></label><div class="two"><label>Période<input maxlength="40" placeholder="2019-2022" value="${esc(f.periode)}"></label><label>Lieu<input maxlength="80" value="${esc(f.lieu)}"></label></div><button type="button" class="l small" data-del="${i}">Retirer</button></div>`; };
+const ligneE = e => { const i = n++; return `<div class="row" data-r="e"><label>Poste ou activité<input maxlength="160" value="${esc(e.poste)}"></label><label>Structure ou employeur<input maxlength="160" value="${esc(e.structure)}"></label><div class="two"><label>Période<input maxlength="40" placeholder="2021-2023" value="${esc(e.periode)}"></label><label>Lieu<input maxlength="80" value="${esc(e.lieu)}"></label></div><label>Tâches et réalisations<textarea maxlength="600">${esc(e.taches)}</textarea></label><button type="button" class="l small" data-del="${i}">Retirer</button></div>`; };
+function formulaire(){
+  const F = liste(cv.formations), X = liste(cv.experiences), fin = +E.codeExpire || 0, h = Math.max(0, Math.floor((fin * 1000 - Date.now()) / 36e5));
+  V.innerHTML = `<section class="card"><p class="note" style="margin:0">CV de</p><div class="big" style="font-size:28px">${esc(E.nom || "")}</div>
+    <p class="note">Remplissez ce que vous pouvez, puis appuyez sur « Enregistrer ». Le bureau voit votre CV et peut vous aider à le compléter. ${fin ? `Vous pouvez le modifier encore ${h > 1 ? `environ ${h} heures` : "pendant moins d'une heure"} avec ce code ; ensuite, demandez un nouveau code au bureau.` : ""}</p>
+    ${cv.majLe ? `<p class="note">Dernière mise à jour : ${esc(String(cv.majLe).slice(0, 10).split("-").reverse().join("/"))}.</p>` : ""}</section>
+  <form id="f" class="card" novalidate>
+    <fieldset><legend>En-tête</legend>${champ("titre", "Titre du CV", txt(cv.titre), LIM.titre, "text", "Votre métier, votre filière ou le poste que vous cherchez.")}
+      ${champ("tel", "Téléphone", txt(cv.tel), LIM.tel, "tel")}${champ("email", "E-mail", txt(cv.email), LIM.email, "email")}
+      ${champ("adresse", "Résidence", txt(cv.adresse), LIM.adresse, "text", "Quartier ou commune, ville, pays.")}
+      ${zone("profil", "Profil", txt(cv.profil), LIM.profil, "En quelques lignes : qui vous êtes, ce que vous savez faire, ce que vous cherchez.")}</fieldset>
+    <fieldset><legend>Formations</legend><div id="lf">${(F.length ? F : [{}]).map(ligneF).join("")}</div><button type="button" class="l small" data-add="f">+ Ajouter une formation</button></fieldset>
+    <fieldset><legend>Expériences</legend><p class="note" style="margin-top:0">Emplois, stages, apprentissage, petits boulots, bénévolat…</p><div id="le">${(X.length ? X : [{}]).map(ligneE).join("")}</div><button type="button" class="l small" data-add="e">+ Ajouter une expérience</button></fieldset>
+    <fieldset><legend>Compétences et langues</legend>${zone("competences", "Compétences et savoir-faire", txt(cv.competences), LIM.competences)}
+      ${champ("langues", "Langues", txt(cv.langues), LIM.langues, "text", "Par exemple : français courant, anglais moyen, agni.")}
+      ${champ("informatique", "Informatique", txt(cv.informatique), LIM.informatique)}
+      ${champ("interets", "Centres d'intérêt et engagement", txt(cv.interets), LIM.interets)}
+      ${zone("references", "Références", txt(cv.references), LIM.references, "Des personnes qui peuvent parler de vous, avec leur accord.")}</fieldset>
+    <div class="bar"><button id="go">Enregistrer</button><button type="button" class="l" id="pdf">Télécharger en PDF</button></div>
+    <p class="msg" id="msg" role="status"></p>
+  </form>`;
+  const f = $("f");
+  f.addEventListener("click", e => { const b = e.target.closest("[data-add],[data-del]"); if (!b) return;
+    if (b.dataset.del !== undefined) { b.closest(".row").remove(); return; }
+    const box = $(b.dataset.add === "f" ? "lf" : "le"); if (box.children.length >= 15) return;
+    box.insertAdjacentHTML("beforeend", b.dataset.add === "f" ? ligneF({}) : ligneE({})); });
+  f.addEventListener("submit", enregistrer);
+  $("pdf").onclick = () => pdf().catch(() => { $("msg").textContent = "Le PDF n'a pas pu être créé. Vérifiez la connexion Internet."; });
+}
+const lignes = r => [...document.querySelectorAll(`.row[data-r="${r}"]`)].map(x => { const v = [...x.querySelectorAll("input, textarea")].map(i => i.value.trim());
+  return r === "f" ? { diplome:v[0], etab:v[1], periode:v[2], lieu:v[3] } : { poste:v[0], structure:v[1], periode:v[2], lieu:v[3], taches:v[4] }; }).filter(o => Object.values(o).some(Boolean));
+function lire(){
+  const d = {}; ["titre", "tel", "email", "adresse", "profil", "competences", "langues", "informatique", "interets", "references"].forEach(k => d[k] = $(k).value.trim());
+  d.formations = JSON.stringify(lignes("f")); d.experiences = JSON.stringify(lignes("e")); return d;
+}
+async function enregistrer(e){
+  e.preventDefault(); const m = $("msg"), b = $("go"); m.className = "msg"; m.textContent = "";
+  const d = lire(), trop = Object.keys(LIM).find(k => d[k].length > LIM[k]);
+  if (trop) { m.textContent = trop === "experiences" || trop === "formations" ? "Trop de texte dans vos " + trop + " : raccourcissez quelques lignes." : "Un champ est trop long."; return; }
+  d.majLe = new Date().toISOString(); d.majPar = "jeune";
+  b.disabled = true;
+  try { await fs.doc("cvjeune/" + JID).set(d); cv = d; m.className = "msg ok"; m.textContent = "CV enregistré. Le bureau le verra dans la rubrique « CV des jeunes »."; }
+  catch(x) { m.textContent = "Enregistrement refusé : votre code a sans doute expiré. Demandez un nouveau code au bureau, puis reconnectez-vous dans « Ma situation »."; }
+  b.disabled = false;
+}
+const charger = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+async function pdf(){
+  if (!window.jspdf) await charger("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const c = lire(), FO = JSON.parse(c.formations), EX = JSON.parse(c.experiences), doc = new window.jspdf.jsPDF({ unit:"mm", format:"a4" });
+  const W = 210, H = 297, SW = 64, X = SW + 10, CW = W - X - 12, INK = [30, 36, 44], LAG = [13, 92, 99], MUT = [95, 105, 115];
+  const side = () => { doc.setFillColor(22, 50, 74); doc.rect(0, 0, SW, H, "F"); doc.setFillColor(230, 160, 74); doc.rect(SW, 0, 1.2, H, "F"); };
+  side(); let ys = 18;
+  doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(255, 255, 255); const nm = doc.splitTextToSize(String(E.nom || "").toUpperCase(), SW - 14); doc.text(nm, 8, ys); ys += nm.length * 6 + 2;
+  if (c.titre) { doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(242, 197, 138); const t = doc.splitTextToSize(c.titre, SW - 14); doc.text(t, 8, ys); ys += t.length * 4.6 + 4; }
+  const sb = (l, v) => { if (!v || ys > H - 20) return; doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(242, 197, 138); doc.text(l.toUpperCase(), 8, ys + 4);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.6); doc.setTextColor(255, 255, 255); const t = doc.splitTextToSize(v, SW - 14).slice(0, 8); doc.text(t, 8, ys + 8.5); ys += 7 + t.length * 3.9; };
+  sb("Téléphone", c.tel); sb("E-mail", c.email); sb("Résidence", c.adresse); sb("Langues", c.langues); sb("Informatique", c.informatique); sb("Centres d'intérêt", c.interets);
+  let y = 18; const page = k => { if (y + k > H - 16) { doc.addPage(); side(); y = 18; } };
+  const ti = s => { page(14); doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(...LAG); doc.text(s.toUpperCase(), X, y); doc.setDrawColor(230, 160, 74); doc.setLineWidth(0.6); doc.line(X, y + 1.8, X + 14, y + 1.8); y += 7.5; };
+  const pa = (s, sz = 9.5, col = INK) => { doc.setFont("helvetica", "normal"); doc.setFontSize(sz); doc.splitTextToSize(s, CW).forEach(l => { page(5); doc.setTextColor(...col); doc.text(l, X, y); y += sz * 0.43; }); };
+  const en = (h, sous, q, det) => { page(14); doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...MUT); if (q) doc.text(q, W - 12, y, { align:"right" });
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...INK); const t = doc.splitTextToSize(h, CW - 34); doc.text(t, X, y); y += t.length * 4.4; if (sous) pa(sous, 9, LAG); if (det) pa(det, 9); y += 3.5; };
+  doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(...MUT); doc.text("CURRICULUM VITAE", X, y); y += 9;
+  if (c.profil) { ti("Profil"); pa(c.profil); y += 4; }
+  if (EX.length) { ti("Expériences"); EX.forEach(e => en(e.poste || "Expérience", [e.structure, e.lieu].filter(Boolean).join(" · "), e.periode, e.taches)); }
+  if (FO.length) { ti("Formations"); FO.forEach(f => en(f.diplome || "Formation", [f.etab, f.lieu].filter(Boolean).join(" · "), f.periode)); }
+  if (c.competences) { ti("Compétences"); pa(c.competences); y += 4; }
+  if (c.references) { ti("Références"); pa(c.references); }
+  doc.save("CV-" + String(E.nom || "jeune").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-") + ".pdf");
+}
+}
+}
+</script>
+</body>
+</html>

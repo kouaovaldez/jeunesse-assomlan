@@ -148,6 +148,15 @@
 @media (max-width:760px){.mg-rub{margin-left:-14px;margin-right:-14px;padding-left:14px}.mg-rdv{grid-template-columns:58px minmax(0,1fr)}.mg-rdv .mg-fig.aff{grid-column:1/-1;max-width:none}.mg-chiffres{grid-template-columns:1fr 1fr}}
 .mg-manque summary{cursor:pointer}.mg-manque ul{margin:8px 0;padding-left:20px}
 @media (max-width:760px){.mg-une{grid-template-columns:1fr}.mg-une h3{font-size:1.6rem}.mg-mast b{font-size:1.5rem}.mg > :not(.mg-mast):not(.mg-une):not(.mg-cov){margin-left:14px;margin-right:14px}.mg-fiche{float:none;width:auto;margin:0 0 10px}.mg-rdv{grid-template-columns:54px minmax(0,1fr)}.mg-rdv .mg-fig.aff{grid-column:2;max-width:160px}.mg-som a span{min-width:0}.mg-fig.une img{min-height:220px}}
+.cv-bar{height:6px;border-radius:4px;background:var(--line,#e3e8ea);overflow:hidden;margin-bottom:3px}.cv-bar i{display:block;height:100%;background:var(--lagune,#0D5C63)}
+.cv-doc{display:grid;grid-template-columns:220px minmax(0,1fr);border:1px solid var(--line,#e3e8ea);border-radius:12px;overflow:hidden;background:#fff}
+.cv-side{background:#16324A;color:#fff;padding:16px;display:grid;gap:6px;align-content:start;border-right:3px solid #E6A04A}.cv-side img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid #E6A04A}
+.cv-nom{font-size:1.15rem;text-transform:uppercase;line-height:1.2}.cv-side span{color:#F2C58A}.cv-side dl{margin:6px 0 0;display:grid;gap:2px}.cv-side dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#F2C58A;margin-top:6px}.cv-side dd{margin:0;overflow-wrap:anywhere}
+.cv-side h5{margin:8px 0 0;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#F2C58A}.cv-side p{margin:0;overflow-wrap:anywhere}
+.cv-main{padding:16px 18px;display:grid;gap:4px;align-content:start;overflow-wrap:anywhere}.cv-h{margin:10px 0 2px;color:#0D5C63;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em;border-bottom:2px solid #E6A04A;justify-self:start;padding-bottom:2px}
+.cv-l{margin:0;padding-left:18px;display:grid;gap:6px}
+.cv-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;padding:10px;border:1px dashed var(--line,#cfd8dc);border-radius:10px;margin-bottom:8px}.cv-row .full{grid-column:1/-1}.cv-del{justify-self:start}
+@media (max-width:760px){.cv-doc{grid-template-columns:1fr}.cv-side{border-right:0;border-bottom:3px solid #E6A04A}}
 </style>
 </head><body>
 <title>Jeunesse d'Assomlan</title>
@@ -695,6 +704,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
       <a href="#tableau" data-v="tableau"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="lbl">Tableau de bord</span></a>
       <span class="tab-sep">Jeunesse</span>
       <a href="#recensement" data-v="recensement"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg><span class="lbl">Recensement</span> <span class="count" id="cRec">0</span></a>
+      <a href="#cv" data-v="cv"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><circle cx="10" cy="12" r="2"/><path d="M7 17c.5-1.6 1.6-2.4 3-2.4s2.5.8 3 2.4M15 12h2M15 15h2"/></svg><span class="lbl">CV des jeunes</span></a>
       <a href="#actifs" data-v="actifs"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span class="lbl">Jeunes actifs</span> <span class="count" id="cAct">0</span></a>
       <a href="#chomage" data-v="chomage"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span class="lbl">Jeunes au chômage</span> <span class="count" id="cCho">0</span></a>
       <a href="#accompagnements" data-v="accompagnements"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg><span class="lbl">Accompagnements</span></a>
@@ -768,7 +778,10 @@ const FIELDS = [
   { sec:"Coordonnées", k:"tel2", l:"Autre numéro / WhatsApp", t:"tel", w:15 },
   { sec:"Coordonnées", k:"email", l:"Adresse e-mail", t:"email", w:22 },
   { sec:"Coordonnées", k:"quartier", l:"Quartier ou famille au village", t:"text", w:16 },
-  { sec:"Coordonnées", k:"residence", l:"Lieu de résidence actuel", t:"text", w:16, hint:"Si le jeune vit hors d'Assomlan (Adiaké, Abidjan…)" },
+  { sec:"Coordonnées", k:"paysRes", l:"Pays de résidence", t:"text", w:14, def:"Côte d'Ivoire" },
+  { sec:"Coordonnées", k:"villeRes", l:"Ville de résidence", t:"text", w:14, hint:"Par exemple Assomlan, Adiaké, Abidjan" },
+  { sec:"Coordonnées", k:"communeRes", l:"Quartier ou commune de résidence", t:"text", w:18, hint:"Par exemple Yopougon, Cocody, ou le quartier du village" },
+  { sec:"Coordonnées", k:"residence", l:"Précisions sur la résidence", t:"text", w:16, hint:"Facultatif : adresse, repère…" },
   { sec:"Famille et contact d'urgence", k:"pere", l:"Nom du père", t:"text", w:18 },
   { sec:"Famille et contact d'urgence", k:"mere", l:"Nom de la mère", t:"text", w:18 },
   { sec:"Famille et contact d'urgence", k:"urgenceNom", l:"Personne à prévenir", t:"text", w:18 },
@@ -801,7 +814,7 @@ const optLabel = (f, v) => Array.isArray(f.o && f.o[0]) ? ((f.o.find(o => o[0] =
 const S = {
   mode:"init", canWrite:true, assets:null, downloads:null, db:null,
   jeunes:new Map(), binomes:new Map(), config:{ village:"Assomlan", animation:true },
-  mod:{ engagements:new Map(), objectifs:new Map(), operations:new Map(), activites:new Map(), accompagnements:new Map(), bureau:new Map(), patrimoine:new Map(), rapprochements:new Map(), budgets:new Map(), actions:new Map(), eleves:new Map(), volontaires:new Map(), seances:new Map(), evaluations:new Map() },
+  mod:{ cvjeune:new Map(), cvpj:new Map(), engagements:new Map(), objectifs:new Map(), operations:new Map(), activites:new Map(), accompagnements:new Map(), bureau:new Map(), patrimoine:new Map(), rapprochements:new Map(), budgets:new Map(), actions:new Map(), eleves:new Map(), volontaires:new Map(), seances:new Map(), evaluations:new Map() },
   loaded:{ jeunes:false, binomes:false, comptes:false }, journal:[], comptes:new Map(), session:null, authShown:null, lastAct:0, jLimit:300, jUnsub:null, uid:null, user:null, names:{}, view:"tableau", shown:null, drawing:false, preview:null, lastMsg:null, filters:{}
 };
 
@@ -869,10 +882,10 @@ const SESSION_KEY = "mentorat-assomlan-session", SESSION_MAX_MIN = 30;
 /* Fonctions au sein du bureau : seules celles marquees « delivre » permettent, avec le statut d'administrateur, de delivrer les statuts. */
 const FONCTIONS = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Secrétaire général", "Secrétaire général adjoint", "Trésorier", "Trésorier adjoint", "Commissaire aux comptes", "Porte-parole", "Responsable de commission", "Adjoint au responsable de commission", "Membre de la jeunesse"];
 const FONCTIONS_DELIVRANTES = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Vice-président", "Secrétaire général"];
-const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","soutien","historique","parametres","administration"];
+const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","soutien","historique","parametres","administration"];
 /* Fonctionnalites secondaires attribuables, une a une, aux utilisateurs. */
 const PERMS = [
-  ["recensement", "Consulter le recensement et les fiches des jeunes", ["recensement", "actifs", "chomage"]],
+  ["recensement", "Consulter le recensement, les fiches et les CV des jeunes", ["recensement", "actifs", "chomage", "cv"]],
   ["mentorat", "Consulter le tirage au sort et les binômes", ["tirage", "binomes"]],
   ["programme", "Consulter le programme et les activités", ["programme", "activites"]],
   ["accompagnements", "Consulter les accompagnements des jeunes", ["accompagnements"]],
@@ -888,7 +901,7 @@ const PERM = Object.fromEntries(PERMS.map(([k, l, v]) => [k, { l, v }]));
 const PERMS_DEFAUT = ["recensement", "programme"];
 const PERM_DEP = { saisieActivites:"programme", saisieRencontres:"mentorat", saisieSoutien:"soutien" };
 const VIEWS_ROLE = {
-  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","soutien","historique"],
+  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","soutien","historique"],
   admin:TOUTES_VUES, president:TOUTES_VUES
 };
 const role = () => S.session ? S.session.role : null;
@@ -900,8 +913,8 @@ const permsDe = c => !c ? [] : Array.isArray(c.perms) ? c.perms : PERMS_DEFAUT;
 const aPerm = p => role() === "utilisateur" && permsDe(monCompte()).includes(p);
 /* Membres de commission : menus de leur commission et informations generales seulement. */
 const VUES_GENERALES = ["tableau", "programme", "bureau"], VUES_COMMISSION = ["activites", "modules", "taches"];
-const COMM_VUES = { "Éducation et Soutien scolaire":["soutien"], "Mentorat et Insertion":["actifs", "chomage", "tirage", "binomes"],
-  "Emploi-Formation et Entrepreneuriat":["chomage", "accompagnements"], "Organisation et Relation avec la chefferie":["recensement", "actifs", "chomage"] };
+const COMM_VUES = { "Éducation et Soutien scolaire":["soutien"], "Mentorat et Insertion":["actifs", "chomage", "tirage", "binomes", "cv"],
+  "Emploi-Formation et Entrepreneuriat":["chomage", "accompagnements", "cv"], "Organisation et Relation avec la chefferie":["recensement", "actifs", "chomage", "cv"] };
 const commAcces = () => [...COMMISSIONS, "Discipline et Civisme"];
 const maComm = () => role() === "commission" ? ((monCompte() || {}).commission || "") : "";
 const porteurComm = c => "Commission " + c;
@@ -3676,7 +3689,198 @@ function imageCouv(url, ratio, mode){ /* recadre au centre (un peu vers le haut)
     try { ok(c.toDataURL("image/jpeg", .86)); } catch(e) { ok(null); } }; im.onerror = () => ok(null); im.src = url; });
 }
 
-const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","soutien","historique","parametres","administration"];
+/* ---------------- CV des jeunes ----------------
+   Un CV par jeune recensé, quel que soit son statut. Collection cvjeune/{id du jeune}.
+   Tous les champs sont des textes (formations et expériences en JSON) pour que la règle Firestore
+   puisse borner ce qu'un jeune écrit lui-même depuis mon-cv.html. Le fichier joint (bureau seulement)
+   est gardé à part : cvfichier/{id} (contenu, lu à la demande) et cvpj/{id} (nom, taille). */
+const CV_LIM = { titre:120, profil:1500, tel:40, email:120, adresse:200, formations:6000, experiences:9000, competences:1500, langues:400, informatique:400, interets:400, references:800 };
+const CV_FICHIER_MAX = 600 * 1024;
+const cvTxt = v => typeof v === "string" ? v : v == null ? "" : String(v);
+const cvListe = s => { try { const a = JSON.parse(s || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x === "object").slice(0, 15).map(x => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, cvTxt(v)]))) : []; } catch(e) { return []; } };
+const residenceDe = j => [j.communeRes, j.villeRes, j.paysRes].filter(Boolean).join(", ") || j.residence || "";
+const cvBrut = j => (S.mod.cvjeune && j) ? S.mod.cvjeune.get(j.id) || null : null;
+function cvDe(j){ /* CV enregistré ; à défaut, ce que dit la fiche de recensement */
+  const c = cvBrut(j) || {}, has = k => typeof c[k] === "string" && c[k] !== "";
+  const forP = (j.diplome || j.specialite || j.etablissement || (j.niveau && j.niveau !== "Sans diplôme")) ? [{ periode:"", diplome:[j.diplome || j.niveau, j.specialite].filter(Boolean).join(" – "), etab:j.etablissement || "", lieu:"" }] : [];
+  const expP = j.categorie === "actif" && (j.activite || j.employeur) ? [{ periode:j.debutActivite ? `Depuis ${j.debutActivite}` : "", poste:j.activite || "", structure:j.employeur || "", lieu:j.lieu || "", taches:"" }] : [];
+  return {
+    titre:has("titre") ? c.titre : (j.categorie === "actif" ? j.activite || "" : j.specialite || ""),
+    profil:has("profil") ? c.profil : (j.projet || ""),
+    tel:has("tel") ? c.tel : [j.tel, j.tel2].filter(Boolean).join(" / "),
+    email:has("email") ? c.email : (j.email || ""),
+    adresse:has("adresse") ? c.adresse : residenceDe(j),
+    formations:has("formations") ? cvListe(c.formations) : forP,
+    experiences:has("experiences") ? cvListe(c.experiences) : expP,
+    competences:has("competences") ? c.competences : (j.competences || ""),
+    langues:has("langues") ? c.langues : (j.langues || ""),
+    informatique:has("informatique") ? c.informatique : "",
+    interets:has("interets") ? c.interets : [j.interets, j.engagement].filter(Boolean).join(" ; "),
+    references:has("references") ? c.references : "",
+    majLe:cvTxt(c.majLe), majPar:cvTxt(c.majPar), fichier:(S.mod.cvpj && S.mod.cvpj.get(j.id)) || null, existe:!!cvBrut(j)
+  };
+}
+function cvScore(cv){ const p = [cv.titre, cv.profil, cv.formations.length, cv.experiences.length, cv.competences, cv.langues].filter(Boolean).length; return Math.round(p / 6 * 100); }
+const cvPeutModifier = () => CAN();
+
+function vCV(){
+  const F = S.filters, q = (F.cvq || "").toLowerCase();
+  const J = all().map(j => ({ j, cv:cvDe(j) })).map(x => ({ ...x, sc:cvScore(x.cv) }));
+  const rows = J.filter(({ j, cv, sc }) => (!q || [j.id, j.nom, j.prenoms, cv.titre, cv.competences, j.specialite, j.activite, residenceDe(j)].join(" ").toLowerCase().includes(q))
+    && (!F.cvsit || j.categorie === F.cvsit)
+    && (!F.cvst || (F.cvst === "complet" ? sc === 100 : F.cvst === "incomplet" ? sc < 100 : F.cvst === "jeune" ? cv.majPar === "jeune" : F.cvst === "fichier" ? !!cv.fichier : true)));
+  const complets = J.filter(x => x.sc === 100).length, parJeune = J.filter(x => x.cv.majPar === "jeune").length;
+  return `<section class="view">
+  <div class="view-head"><div><h2>CV des jeunes</h2><p>Un CV pour chaque jeune recensé, qu'il soit élève, étudiant, en activité ou sans emploi. Il reprend sa fiche de recensement ; le bureau le complète ici, et le jeune peut le remplir lui-même depuis « Ma situation », bouton « Mon CV ». Les CV ne sont jamais publics.</p></div></div>
+  ${J.length ? `<div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Jeunes recensés</span><b>${J.length}</b></div><div class="kpi"><span>CV complets</span><b>${complets}</b></div><div class="kpi"><span>Remplis par le jeune</span><b>${parJeune}</b></div></div>
+  <div class="toolbar">
+    <input type="search" id="q-cvq" placeholder="Nom, métier, compétence, ville…" value="${esc(F.cvq || "")}" aria-label="Rechercher un CV">
+    <select id="cvsit" class="field" aria-label="Situation"><option value="">Toutes situations</option>${SITUATIONS.map(([k, l]) => `<option value="${k}" ${F.cvsit === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <select id="cvst" class="field" aria-label="État du CV"><option value="">Tous les CV</option>${[["incomplet", "À compléter"], ["complet", "Complets"], ["jeune", "Remplis par le jeune"], ["fichier", "Avec un fichier joint"]].map(([k, l]) => `<option value="${k}" ${F.cvst === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <span class="num" style="color:var(--muted);font-size:.88rem">${rows.length} sur ${J.length}</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Situation</th><th>Titre du CV</th><th>Avancement</th><th>Mis à jour</th><th></th></tr></thead><tbody>
+  ${rows.map(({ j, cv, sc }) => `<tr class="rowlink" tabindex="0" data-cv="${esc(j.id)}"><td><div class="who">${avatar(j, "m")}<div><b>${esc(full(j))}</b><span class="mono">${esc(j.id)}</span></div></div></td>
+    <td>${sitChip(j)}</td><td>${esc(cv.titre || "—")}${residenceDe(j) ? `<div class="sub2">${esc(residenceDe(j))}</div>` : ""}</td>
+    <td style="min-width:120px"><div class="cv-bar"><i style="width:${sc}%"></i></div><span class="sub2">${sc} %${cv.fichier ? " · fichier joint" : ""}</span></td>
+    <td class="num" style="white-space:nowrap">${cv.majLe ? esc(fmtDate(cv.majLe.slice(0, 10))) + `<div class="sub2">${cv.majPar === "jeune" ? "par le jeune" : "par le bureau"}</div>` : `<span class="sub2">pas encore</span>`}</td>
+    <td><button class="btn ghost" data-cv="${esc(j.id)}">Voir le CV</button></td></tr>`).join("") || `<tr><td colspan="6"><div class="empty-state">Aucun CV ne correspond à ces critères.</div></td></tr>`}
+  </tbody></table></div>` : `<div class="panel"><div class="empty-state"><h3>Aucun jeune recensé</h3><span>Les CV se créent à partir du recensement : recensez d'abord les jeunes.</span></div></div>`}
+  </section>`;
+}
+
+/* Aperçu à l'écran : tout texte saisi (y compris par un jeune) passe par esc(). */
+function cvApercu(j, cv){
+  const bloc = (t, c) => c ? `<h4 class="cv-h">${t}</h4>${c}` : "";
+  const para = s => s ? `<p style="white-space:pre-line;margin:0">${esc(s)}</p>` : "";
+  const items = (L, f) => L.length ? `<ul class="cv-l">${L.map(f).join("")}</ul>` : "";
+  const a = age(j.naissance);
+  return `<div class="cv-doc"><div class="cv-side">${photoSrc(j) ? `<img src="${esc(photoSrc(j))}" alt="">` : ""}
+      <b class="cv-nom">${esc(full(j))}</b>${cv.titre ? `<span>${esc(cv.titre)}</span>` : ""}
+      <dl>${[["Téléphone", cv.tel], ["E-mail", cv.email], ["Résidence", cv.adresse], ["Âge", a !== "" ? a + " ans" : ""], ["Nationalité", j.nationalite], ["Permis", j.permis && j.permis !== "Aucun" ? j.permis : ""]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      ${cv.langues ? `<h5>Langues</h5><p>${esc(cv.langues)}</p>` : ""}${cv.informatique ? `<h5>Informatique</h5><p>${esc(cv.informatique)}</p>` : ""}</div>
+    <div class="cv-main">${bloc("Profil", para(cv.profil))}
+      ${bloc("Expériences", items(cv.experiences, e => `<li><b>${esc(e.poste || "Expérience")}</b>${e.structure ? ` · ${esc(e.structure)}` : ""}<div class="sub2">${esc([e.periode, e.lieu].filter(Boolean).join(" · "))}</div>${e.taches ? `<p style="white-space:pre-line;margin:2px 0 0">${esc(e.taches)}</p>` : ""}</li>`))}
+      ${bloc("Formations", items(cv.formations, f => `<li><b>${esc(f.diplome || "Formation")}</b>${f.etab ? ` · ${esc(f.etab)}` : ""}<div class="sub2">${esc([f.periode, f.lieu].filter(Boolean).join(" · "))}</div></li>`))}
+      ${bloc("Compétences", para(cv.competences))}${bloc("Centres d'intérêt", para(cv.interets))}${bloc("Références", para(cv.references))}
+      ${!cv.profil && !cv.experiences.length && !cv.formations.length && !cv.competences ? `<p class="sub2">Ce CV est encore vide. ${cvPeutModifier() ? "Cliquez sur « Compléter le CV »." : ""}</p>` : ""}</div></div>`;
+}
+function openCV(id){
+  const j = S.jeunes.get(id); if (!j) return;
+  const cv = cvDe(j), ed = cvPeutModifier() && S.canWrite;
+  $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="cvT"><div class="sheet wide">
+    <header><h3 id="cvT">CV de ${esc(full(j))}</h3></header>
+    <div class="form-body">${cv.majLe ? `<p class="sub2" style="margin:0 0 10px">Mis à jour le ${esc(fmtDate(cv.majLe.slice(0, 10)))} ${cv.majPar === "jeune" ? "par le jeune lui-même" : "par le bureau"}.</p>` : `<p class="sub2" style="margin:0 0 10px">Pas encore enregistré : l'aperçu reprend la fiche de recensement.</p>`}
+      ${cvApercu(j, cv)}
+      ${cv.fichier ? `<p style="margin:12px 0 0">Fichier joint : <b>${esc(cv.fichier.nom || "CV")}</b> (${Math.round((+cv.fichier.taille || 0) / 1024)} Ko) <button type="button" class="btn ghost" id="cvDl">Télécharger</button>${ed ? ` <button type="button" class="btn ghost" id="cvDelF">Retirer</button>` : ""}</p>` : ""}</div>
+    <footer>${canDownload() ? `<button type="button" class="btn" id="cvPdf">${ICON.pdf} CV en PDF</button>` : ""}${ed && S.mode === "db" ? `<button type="button" class="btn" id="cvJoin">Joindre un fichier</button>` : ""}<button type="button" class="btn" data-close="1">Fermer</button>${ed ? `<button type="button" class="btn primary" id="cvEdit">Compléter le CV</button>` : ""}</footer></div></div>`;
+  $("#layer [data-close]").onclick = closeLayer;
+  const on = (sel, f) => { const el = $(sel); if (el) el.onclick = f; };
+  on("#cvPdf", () => genererCV(j).catch(e => toast(e.message || "Le PDF n'a pas pu être créé.")));
+  on("#cvEdit", () => editCV(j));
+  on("#cvJoin", () => joindreCV(j));
+  on("#cvDl", () => telechargerFichierCV(j).catch(e => toast(e.message || "Téléchargement impossible.")));
+  on("#cvDelF", async () => { if (!confirm("Retirer le fichier joint à ce CV ?")) return;
+    try { await S.db.doc("cvfichier/" + j.id).delete(); await Store.delDoc("cvpj", j.id); S.mod.cvpj.delete(j.id); journal("CV", `Fichier joint retiré du CV de ${full(j)}.`, j.id); toast("Fichier retiré."); openCV(j.id); } catch(e) { toast("Le fichier n'a pas pu être retiré."); } });
+}
+const cvLigneFor = (f, i) => `<div class="cv-row" data-row="for">${fld("Diplôme ou formation", inp("cvFd" + i, f.diplome, "text", 'maxlength="160"'))}${fld("Établissement", inp("cvFe" + i, f.etab, "text", 'maxlength="160"'))}${fld("Période (ex. 2019-2022)", inp("cvFp" + i, f.periode, "text", 'maxlength="40"'))}${fld("Lieu", inp("cvFl" + i, f.lieu, "text", 'maxlength="80"'))}<button type="button" class="btn ghost cv-del" data-cvdel="1" aria-label="Retirer cette formation">Retirer</button></div>`;
+const cvLigneExp = (e, i) => `<div class="cv-row" data-row="exp">${fld("Poste ou activité", inp("cvEp" + i, e.poste, "text", 'maxlength="160"'))}${fld("Structure ou employeur", inp("cvEs" + i, e.structure, "text", 'maxlength="160"'))}${fld("Période (ex. 2021-2023)", inp("cvEd" + i, e.periode, "text", 'maxlength="40"'))}${fld("Lieu", inp("cvEl" + i, e.lieu, "text", 'maxlength="80"'))}${fld("Tâches et réalisations", `<textarea id="cvEt${i}" rows="2" maxlength="600">${esc(e.taches || "")}</textarea>`, "full")}<button type="button" class="btn ghost cv-del" data-cvdel="1" aria-label="Retirer cette expérience">Retirer</button></div>`;
+function cvLignes(form, type){
+  return [...form.querySelectorAll(`.cv-row[data-row="${type}"]`)].map(r => { const v = r.querySelectorAll("input, textarea"); const g = k => String(v[k] ? v[k].value : "").trim();
+    return type === "for" ? { diplome:g(0), etab:g(1), periode:g(2), lieu:g(3) } : { poste:g(0), structure:g(1), periode:g(2), lieu:g(3), taches:g(4) }; })
+    .filter(x => Object.values(x).some(Boolean));
+}
+function editCV(j){
+  const cv = cvDe(j); let n = 0;
+  const ta = (id, v, max, rows = 3) => `<textarea id="${id}" rows="${rows}" maxlength="${max}">${esc(v || "")}</textarea>`;
+  sheet.peut = true;
+  const err = sheet("fCV", `Compléter le CV de ${esc(full(j))}`,
+    `<fieldset class="full"><legend>En-tête</legend><div class="grid-f">${fld("Titre du CV (métier, filière ou poste recherché)", inp("cvTitre", cv.titre, "text", `maxlength="${CV_LIM.titre}"`), "full")}
+      ${fld("Téléphone", inp("cvTel", cv.tel, "tel", `maxlength="${CV_LIM.tel}"`))}${fld("E-mail", inp("cvMail", cv.email, "email", `maxlength="${CV_LIM.email}"`))}
+      ${fld("Résidence (commune ou quartier, ville, pays)", inp("cvAdr", cv.adresse, "text", `maxlength="${CV_LIM.adresse}"`), "full")}
+      ${fld("Profil : qui êtes-vous, que cherchez-vous ?", ta("cvProfil", cv.profil, CV_LIM.profil, 4), "full")}</div></fieldset>
+    <fieldset class="full"><legend>Formations</legend><div id="cvFor">${(cv.formations.length ? cv.formations : [{}]).map(f => cvLigneFor(f, n++)).join("")}</div><button type="button" class="btn ghost" data-cvadd="for">${ICON.plus} Ajouter une formation</button></fieldset>
+    <fieldset class="full"><legend>Expériences (emplois, stages, apprentissage, bénévolat)</legend><div id="cvExp">${(cv.experiences.length ? cv.experiences : [{}]).map(e => cvLigneExp(e, n++)).join("")}</div><button type="button" class="btn ghost" data-cvadd="exp">${ICON.plus} Ajouter une expérience</button></fieldset>
+    <fieldset class="full"><legend>Compétences et langues</legend><div class="grid-f">${fld("Compétences et savoir-faire", ta("cvComp", cv.competences, CV_LIM.competences), "full")}
+      ${fld("Langues (ex. français courant, anglais moyen, agni)", inp("cvLang", cv.langues, "text", `maxlength="${CV_LIM.langues}"`), "full")}
+      ${fld("Informatique (logiciels, outils)", inp("cvInfo", cv.informatique, "text", `maxlength="${CV_LIM.informatique}"`), "full")}
+      ${fld("Centres d'intérêt et engagement", inp("cvInt", cv.interets, "text", `maxlength="${CV_LIM.interets}"`), "full")}
+      ${fld("Références (personnes à contacter, avec leur accord)", ta("cvRef", cv.references, CV_LIM.references, 2), "full")}</div></fieldset>`, "", true);
+  const form = $("#fCV");
+  form.addEventListener("click", e => { const b = e.target.closest("[data-cvadd],[data-cvdel]"); if (!b) return; e.stopPropagation();
+    if (b.dataset.cvdel) { b.closest(".cv-row").remove(); return; }
+    const box = $(b.dataset.cvadd === "for" ? "#cvFor" : "#cvExp"); if (box.children.length >= 15) { toast("15 lignes au plus."); return; }
+    box.insertAdjacentHTML("beforeend", b.dataset.cvadd === "for" ? cvLigneFor({}, n++) : cvLigneExp({}, n++)); });
+  form.onsubmit = async ev => { ev.preventDefault();
+    const d = { titre:val("cvTitre"), profil:val("cvProfil"), tel:val("cvTel"), email:val("cvMail"), adresse:val("cvAdr"),
+      formations:JSON.stringify(cvLignes(form, "for")), experiences:JSON.stringify(cvLignes(form, "exp")),
+      competences:val("cvComp"), langues:val("cvLang"), informatique:val("cvInfo"), interets:val("cvInt"), references:val("cvRef") };
+    const trop = Object.keys(CV_LIM).find(k => d[k].length > CV_LIM[k]); if (trop) return err(trop === "experiences" || trop === "formations" ? "Trop de texte dans les " + trop + " : raccourcissez quelques lignes." : "Un champ est trop long.");
+    const doc = { ...d, id:j.id, majLe:new Date().toISOString(), majPar:"bureau" };
+    await Store.putDoc("cvjeune", doc); S.mod.cvjeune.set(j.id, doc);
+    journal("CV", `CV de ${full(j)} mis à jour.`, j.id); toast("CV enregistré."); openCV(j.id); };
+}
+function joindreCV(j){
+  const i = document.createElement("input"); i.type = "file"; i.accept = "application/pdf,image/jpeg,image/png";
+  i.onchange = async () => { const f = i.files && i.files[0]; if (!f) return;
+    if (!/^(application\/pdf|image\/(jpeg|png))$/.test(f.type)) { toast("Seuls les PDF et les photos (JPEG, PNG) sont acceptés."); return; }
+    if (f.size > CV_FICHIER_MAX) { toast(`Fichier trop lourd (${Math.round(f.size / 1024)} Ko) : 600 Ko au plus. Compressez-le ou photographiez la page en plus petit.`); return; }
+    const data = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(f); });
+    try { await S.db.doc("cvfichier/" + j.id).set({ id:j.id, data, type:f.type, nom:f.name.slice(0, 120) });
+      const pj = { id:j.id, nom:f.name.slice(0, 120), type:f.type, taille:f.size, le:new Date().toISOString() };
+      await Store.putDoc("cvpj", pj, true); S.mod.cvpj.set(j.id, pj);
+      journal("CV", `Fichier joint au CV de ${full(j)}.`, j.id); toast("Fichier joint."); openCV(j.id);
+    } catch(e) { toast("Le fichier n'a pas pu être enregistré."); } };
+  i.click();
+}
+async function telechargerFichierCV(j){
+  const s = await S.db.doc("cvfichier/" + j.id).get(); if (!s.exists) throw { message:"Fichier introuvable." };
+  const d = s.data(), m = /^data:([^;]+);base64,(.*)$/.exec(d.data || ""); if (!m || !/^(application\/pdf|image\/(jpeg|png))$/.test(m[1])) throw { message:"Fichier illisible." };
+  const bin = atob(m[2]), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+  const ext = m[1] === "application/pdf" ? "pdf" : m[1] === "image/png" ? "png" : "jpg";
+  await saveFile(`CV-joint-${slugify(full(j))}.${ext}`, new Blob([u], { type:m[1] }), m[1]);
+}
+
+/* PDF : colonne de gauche (identité, contacts, langues), colonne principale (profil, expériences, formations…). */
+async function genererCV(j){
+  const jsPDF = await loadPDF(), cv = cvDe(j), doc = new jsPDF({ unit:"mm", format:"a4" });
+  const W = 210, H = 297, SW = 64, X = SW + 10, CW = W - X - 12;
+  const NUIT = [22, 50, 74], LAG = [13, 92, 99], OCRE = [230, 160, 74], INK = [30, 36, 44], MUT = [95, 105, 115];
+  const t = (s, x, y, o = {}) => { doc.setFont("helvetica", o.b ? "bold" : o.i ? "italic" : "normal"); doc.setFontSize(o.s || 10); doc.setTextColor(...(o.c || INK)); doc.text(String(s), x, y, o.al ? { align:o.al } : undefined); };
+  const side = () => { doc.setFillColor(...NUIT); doc.rect(0, 0, SW, H, "F"); doc.setFillColor(...OCRE); doc.rect(SW, 0, 1.2, H, "F"); };
+  side();
+  let ys = 16;
+  const ph = photoSrc(j);
+  if (ph && /^data:image\/(jpeg|png)/.test(ph)) { try { doc.addImage(ph, /png/.test(ph) ? "PNG" : "JPEG", 14, ys, 36, 36); ys += 42; } catch(e) {} }
+  doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(255, 255, 255);
+  const nom = doc.splitTextToSize(full(j).toUpperCase(), SW - 14); doc.text(nom, 8, ys + 4); ys += nom.length * 6 + 2;
+  if (cv.titre) { doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(242, 197, 138); const tl = doc.splitTextToSize(cv.titre, SW - 14); doc.text(tl, 8, ys + 3); ys += tl.length * 4.6 + 4; }
+  const sideBloc = (lab, v) => { if (!v) return; if (ys > H - 20) return; t(lab.toUpperCase(), 8, ys + 4, { s:7, b:true, c:[242, 197, 138] });
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.6); doc.setTextColor(255, 255, 255); const l = doc.splitTextToSize(String(v), SW - 14).slice(0, 8); doc.text(l, 8, ys + 8.5); ys += 7 + l.length * 3.9; };
+  const a = age(j.naissance);
+  ys += 2; sideBloc("Téléphone", cv.tel); sideBloc("E-mail", cv.email); sideBloc("Résidence", cv.adresse); sideBloc("Âge", a !== "" ? a + " ans" : "");
+  sideBloc("Nationalité", j.nationalite); sideBloc("Permis de conduire", j.permis && j.permis !== "Aucun" ? j.permis : ""); sideBloc("Langues", cv.langues); sideBloc("Informatique", cv.informatique); sideBloc("Centres d'intérêt", cv.interets);
+  let y = 18;
+  const page = need => { if (y + need <= H - 16) return; doc.addPage(); side(); y = 18; };
+  const titre = s => { page(14); t(s.toUpperCase(), X, y, { s:10.5, b:true, c:LAG }); doc.setDrawColor(...OCRE); doc.setLineWidth(0.6); doc.line(X, y + 1.8, X + 14, y + 1.8); y += 7.5; };
+  const para = (s, o = {}) => { doc.setFont("helvetica", o.i ? "italic" : "normal"); doc.setFontSize(o.s || 9.5); const l = doc.splitTextToSize(String(s), CW - (o.dx || 0));
+    l.forEach(li => { page(5); doc.setTextColor(...(o.c || INK)); doc.text(li, X + (o.dx || 0), y); y += (o.s || 9.5) * 0.43; }); };
+  t("Curriculum vitae", X, y, { s:8, b:true, c:MUT }); y += 9;
+  if (cv.profil) { titre("Profil"); para(cv.profil); y += 4; }
+  const entree = (h, sous, quand, det) => { page(14); t(quand || "", W - 12, y, { s:8, c:MUT, al:"right" });
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...INK); const hl = doc.splitTextToSize(h, CW - 34); doc.text(hl, X, y); y += hl.length * 4.4;
+    if (sous) para(sous, { s:9, c:LAG }); if (det) { y += 0.5; para(det, { s:9 }); } y += 3.5; };
+  if (cv.experiences.length) { titre("Expériences"); cv.experiences.forEach(e => entree(e.poste || "Expérience", [e.structure, e.lieu].filter(Boolean).join(" · "), e.periode, e.taches)); y += 1; }
+  if (cv.formations.length) { titre("Formations"); cv.formations.forEach(f => entree(f.diplome || "Formation", [f.etab, f.lieu].filter(Boolean).join(" · "), f.periode)); y += 1; }
+  if (cv.competences) { titre("Compétences"); para(cv.competences); y += 4; }
+  if (cv.references) { titre("Références"); para(cv.references); y += 4; }
+  const np = doc.getNumberOfPages();
+  for (let p = 1; p <= np; p++) { doc.setPage(p); t(`Jeunesse d'Assomlan · CV mis à jour le ${fmtDate((cv.majLe || today()).slice(0, 10))}${np > 1 ? ` · ${p}/${np}` : ""}`, W - 12, H - 8, { s:7, c:MUT, al:"right" }); }
+  await saveFile(`CV-${slugify(full(j))}.pdf`, doc.output("blob"), "application/pdf");
+  journal("CV", `CV de ${full(j)} téléchargé en PDF.`, j.id);
+}
+const lieuxRes = k => [...new Set(all().map(j => (j[k] || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+
+const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","soutien","historique","parametres","administration"];
 function route(){ const h = location.hash.replace("#", ""); if (h === "modules" && S.view !== "modules") S.filters.mod = ""; S.view = VIEWS.includes(h) ? h : "tableau"; render(); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", route);
 function go(v){ if (location.hash === "#" + v) route(); else location.hash = v; }
@@ -3734,7 +3938,7 @@ function render(){
   $("#banners").innerHTML = b ? `<div style="display:grid;gap:8px;margin-bottom:16px">${b}</div>` : "";
   if (!(S.loaded.jeunes && S.loaded.binomes)) { $("#app").innerHTML = `<p class="loading">Chargement des registres…</p>`; return; }
   const ae = document.activeElement, fid = ae && ae.id, pos = ae && ae.selectionStart;
-  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, evenements:vEvenements, phototheque:vPhototheque, magazine:vMagazine, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
+  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, evenements:vEvenements, phototheque:vPhototheque, magazine:vMagazine, cv:vCV, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
   monterCarrousel();
   if (fid) { const el = document.getElementById(fid); if (el && el !== ae) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch(e) {} } }
 }
@@ -3840,8 +4044,8 @@ function vTableau(){
 
 function vRecensement(){
   const J = all(), F = S.filters, q = (F.rq || "").toLowerCase();
-  const rows = J.filter(j => (!q || [j.id, j.nom, j.prenoms, j.tel, j.tel2, j.quartier, j.residence, j.activite, j.diplome, j.specialite, j.pere, j.mere].join(" ").toLowerCase().includes(q))
-    && (!F.rsit || j.categorie === F.rsit) && (!F.rsexe || j.sexe === F.rsexe) && (!F.rtr || tranche(age(j.naissance)) === F.rtr));
+  const rows = J.filter(j => (!q || [j.id, j.nom, j.prenoms, j.tel, j.tel2, j.quartier, j.residence, j.paysRes, j.villeRes, j.communeRes, j.activite, j.diplome, j.specialite, j.pere, j.mere].join(" ").toLowerCase().includes(q))
+    && (!F.rsit || j.categorie === F.rsit) && (!F.rsexe || j.sexe === F.rsexe) && (!F.rtr || tranche(age(j.naissance)) === F.rtr) && (!F.rpays || (j.paysRes || "") === F.rpays) && (!F.rville || (j.villeRes || "") === F.rville));
   return `<section class="view">
   <div class="view-head"><div><h2>Recensement de la jeunesse</h2><p>Tous les jeunes du village âgés de ${AGE_MIN} à ${AGE_MAX} ans, quelle que soit leur situation. Cliquez sur un jeune pour ouvrir sa fiche complète.</p></div>
     <div class="actions">${canDownload() && J.length ? `<button class="btn" data-export="recensement">${ICON.dl} Exporter (CSV)</button><button class="btn" data-pdf="1">${ICON.pdf} Liste PDF des jeunes</button><button class="btn" data-badges="1" title="Badges des jeunes affichés (selon la recherche et les filtres)">${ICON.pdf} Badges (PDF)</button>` : ""}${CAN() ? `<button class="btn primary" data-new="">${ICON.plus} Recenser un jeune</button>` : ""}</div></div>
@@ -3850,6 +4054,8 @@ function vRecensement(){
     <select id="rsit" class="field" aria-label="Situation"><option value="">Toutes situations</option>${SITUATIONS.map(([k, l]) => `<option value="${k}" ${F.rsit === k ? "selected" : ""}>${l}</option>`).join("")}</select>
     <select id="rsexe" class="field" aria-label="Sexe"><option value="">Les deux sexes</option><option value="M" ${F.rsexe === "M" ? "selected" : ""}>Hommes</option><option value="F" ${F.rsexe === "F" ? "selected" : ""}>Femmes</option></select>
     <select id="rtr" class="field" aria-label="Tranche d'âge"><option value="">Tous âges</option>${[...TRANCHES, "Plus de 45 ans"].map(t => `<option ${F.rtr === t ? "selected" : ""}>${t}</option>`).join("")}</select>
+    ${lieuxRes("paysRes").length ? `<select id="rpays" class="field" aria-label="Pays de résidence"><option value="">Tous pays</option>${lieuxRes("paysRes").map(t => `<option ${F.rpays === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
+    ${lieuxRes("villeRes").length ? `<select id="rville" class="field" aria-label="Ville de résidence"><option value="">Toutes villes</option>${lieuxRes("villeRes").map(t => `<option ${F.rville === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
     <span class="num" style="color:var(--muted);font-size:.88rem">${rows.length} sur ${J.length}</span></div>
   <div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Âge</th><th>Situation</th><th>Formation</th><th>Quartier / résidence</th><th>Téléphone</th><th>Mentorat</th><th></th></tr></thead><tbody>
   ${rows.map(j => { const a = age(j.naissance);
@@ -3857,7 +4063,7 @@ function vRecensement(){
     <td class="num" style="white-space:nowrap">${a !== "" ? a + " ans" : "—"}${!inRange(j) ? `<div><span class="chip bad">Hors tranche</span></div>` : ""}</td>
     <td>${sitChip(j)}${j.categorie === "actif" && j.activite ? `<div class="sub2">${esc(j.activite)}</div>` : ""}</td>
     <td>${esc(j.niveau || "—")}${j.diplome ? `<div class="sub2">${esc(j.diplome)}</div>` : ""}</td>
-    <td>${esc(j.quartier || "—")}${j.residence ? `<div class="sub2">${esc(j.residence)}</div>` : ""}</td>
+    <td>${esc(j.quartier || "—")}${residenceDe(j) ? `<div class="sub2">${esc(residenceDe(j))}</div>` : ""}</td>
     <td class="num" style="white-space:nowrap">${esc(j.tel || "—")}</td>
     <td style="font-size:.85rem">${esc(roleOf(j) || "—")}</td>
     <td><button class="btn ghost" data-fiche="${esc(j.id)}">Fiche</button></td></tr>`; }).join("") || `<tr><td colspan="8"><div class="empty-state">Aucun jeune ne correspond à ces critères.</div></td></tr>`}
@@ -4266,8 +4472,8 @@ const slugify = v => (v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").
 /* ---------------- badges des jeunes ---------------- */
 function recensementFiltre(){
   const F = S.filters, q = (F.rq || "").toLowerCase();
-  return all().filter(j => (!q || [j.id, j.nom, j.prenoms, j.tel, j.tel2, j.quartier, j.residence, j.activite, j.diplome, j.specialite, j.pere, j.mere].join(" ").toLowerCase().includes(q))
-    && (!F.rsit || j.categorie === F.rsit) && (!F.rsexe || j.sexe === F.rsexe) && (!F.rtr || tranche(age(j.naissance)) === F.rtr));
+  return all().filter(j => (!q || [j.id, j.nom, j.prenoms, j.tel, j.tel2, j.quartier, j.residence, j.paysRes, j.villeRes, j.communeRes, j.activite, j.diplome, j.specialite, j.pere, j.mere].join(" ").toLowerCase().includes(q))
+    && (!F.rsit || j.categorie === F.rsit) && (!F.rsexe || j.sexe === F.rsexe) && (!F.rtr || tranche(age(j.naissance)) === F.rtr) && (!F.rpays || (j.paysRes || "") === F.rpays) && (!F.rville || (j.villeRes || "") === F.rville));
 }
 async function genererBadges(liste){
   const J = (liste || []).slice().sort((a, b) => `${a.nom} ${a.prenoms}`.localeCompare(`${b.nom} ${b.prenoms}`, "fr"));
@@ -4360,8 +4566,8 @@ async function genererPDF(){
     const pageHeader = (label) => { doc.setFillColor(...NAVY); doc.rect(0, 0, W, 10, "F"); txt(`${titre}  ·  ${label}`, M, 6.6, { s:8, b:true, c:[255, 255, 255] }); };
     doc.autoTable({
       startY:84, margin:{ left:M, right:M, top:16, bottom:16 },
-      head:[["N°", "Identifiant", "Nom et prénoms", "Sexe", "Âge", "Situation", "Formation", "Téléphone", "Quartier", "Mentorat"]],
-      body:J.map((j, i) => { const a = age(j.naissance); return [i + 1, j.id, full(j), j.sexe || "", a !== "" ? a : "", SIT[j.categorie] || "", [j.niveau, j.diplome].filter(Boolean).join(" · "), j.tel || "", j.quartier || "", roleOf(j) || "—"]; }),
+      head:[["N°", "Identifiant", "Nom et prénoms", "Sexe", "Âge", "Situation", "Formation", "Téléphone", "Quartier / résidence", "Mentorat"]],
+      body:J.map((j, i) => { const a = age(j.naissance); return [i + 1, j.id, full(j), j.sexe || "", a !== "" ? a : "", SIT[j.categorie] || "", [j.niveau, j.diplome].filter(Boolean).join(" · "), j.tel || "", [j.quartier, residenceDe(j)].filter(Boolean).join(" · "), roleOf(j) || "—"]; }),
       styles:{ font:"helvetica", fontSize:7.2, cellPadding:1.5, textColor:INK, lineColor:LINE, lineWidth:0.1, valign:"middle" },
       headStyles:{ fillColor:NAVY, textColor:255, fontStyle:"bold", fontSize:7.2 },
       alternateRowStyles:{ fillColor:[248, 250, 250] },
@@ -5469,6 +5675,7 @@ document.addEventListener("click", e => {
   if (t.dataset.desaff && CAN()) { retirerAffectation(t.dataset.desaff); return; }
   if (t.dataset.new !== undefined) { openForm(t.dataset.new); return; }
   if (t.dataset.fiche) { openFiche(t.dataset.fiche); return; }
+  if (t.dataset.cv) { openCV(t.dataset.cv); return; }
   if (t.dataset.show) { const b = S.binomes.get(t.dataset.show); if (b) { closeLayer(); S.shown = b; S.lastMsg = null; go("tirage"); } return; }
   if (t.dataset.export) { exporter(t.dataset.export); return; }
   if (t.dataset.xlsx && role() !== "utilisateur") { genererExcel(); return; }
@@ -5553,7 +5760,7 @@ document.addEventListener("change", async e => {
   const el = e.target, id = el.id || "";
   if (id === "restoreFile") { if (el.files[0]) restaurer(el.files[0]); el.value = ""; return; }
   if (id === "importForm") { if (el.files[0] && CAN()) importerFormulaire(el.files[0]); el.value = ""; return; }
-  if (["rsit", "rsexe", "rtr", "htype", "hdu", "hau", "paxe", "fan", "fq", "fcaisse", "fstat", "fsens", "fcpt", "fbil", "gst", "get", "agrp", "atype", "cdisp", "cst"].includes(id)) { S.filters[id] = el.value; render(); return; }
+  if (["rsit", "rsexe", "rtr", "rpays", "rville", "cvsit", "cvst", "htype", "hdu", "hau", "paxe", "fan", "fq", "fcaisse", "fstat", "fsens", "fcpt", "fbil", "gst", "get", "agrp", "atype", "cdisp", "cst"].includes(id)) { S.filters[id] = el.value; render(); return; }
   if (id === "pPort" || id === "pStat") { S.filters[id] = el.value; render(); return; }
   if (id === "sclSel") { S.filters.scl = el.value; render(); return; }
   if (id === "fq2") { S.filters.fq2 = el.checked; render(); return; }

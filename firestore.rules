@@ -22,6 +22,20 @@ service cloud.firestore {
       allow read: if membre() || (request.auth != null && request.auth.uid == uid && request.auth.token.auth_time < resource.data.codeExpire);
       allow write: if membre();
     }
+    /* CV des jeunes : le bureau lit et écrit tout ; un jeune n'écrit que son propre CV,
+       tant que son code « Ma situation » est valable, avec des champs et des tailles limités. */
+    match /cvjeune/{jid} {
+      function esp() { return get(/databases/$(db)/documents/espace/$(request.auth.uid)).data; }
+      function jeuneCV() { return request.auth != null && exists(/databases/$(db)/documents/espace/$(request.auth.uid)) && request.auth.token.auth_time < esp().codeExpire && esp().jeuneId == jid; }
+      function txt(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+      function cvOk(d) { return d.keys().hasOnly(["titre","profil","tel","email","adresse","formations","experiences","competences","langues","informatique","interets","references","majLe","majPar"])
+        && d.majPar == "jeune" && txt(d,"titre",120) && txt(d,"profil",1500) && txt(d,"tel",40) && txt(d,"email",120) && txt(d,"adresse",200)
+        && txt(d,"formations",6000) && txt(d,"experiences",9000) && txt(d,"competences",1500) && txt(d,"langues",400) && txt(d,"informatique",400)
+        && txt(d,"interets",400) && txt(d,"references",800) && txt(d,"majLe",40); }
+      allow read: if membre() || jeuneCV();
+      allow create, update: if membre() || (jeuneCV() && cvOk(request.resource.data));
+      allow delete: if membre();
+    }
     match /{col}/{doc} {
       allow read, write: if membre();
     }
