@@ -18,6 +18,10 @@ service cloud.firestore {
       allow create: if membre() || (fondateur() && request.auth.uid == uid);
       allow update, delete: if membre();
     }
+    match /espace/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || membre());
+      allow write: if membre();
+    }
     match /{col}/{doc} {
       allow read, write: if membre();
     }

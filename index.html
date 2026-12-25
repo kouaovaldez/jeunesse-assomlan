@@ -905,6 +905,7 @@ function renderAuth(){
         <p class="form-err" id="authErr" role="alert" hidden></p>
         <button class="btn primary" type="submit" id="authBtn">Se connecter</button>
         <p style="margin:0;font-size:.82rem;color:var(--muted)">Mot de passe oublié : adressez-vous au président de la jeunesse, qui peut le réinitialiser.</p>
+        <a class="btn ghost" href="ma-situation.html" style="text-align:center">Vous êtes un jeune ? Voir ma situation de cotisation</a>
       </form>`;
   $("#app").innerHTML = `<section class="auth-wrap"><div class="auth-split">
     ${DIAPO.length ? `<div class="auth-brand has-diapo" id="diapo" aria-roledescription="carrousel" aria-label="Images de la jeunesse ${esc(de(v) + v)}">${DIAPO.map((d, i) => `<figure class="sl${i === diapoIdx ? " on" : ""}" aria-hidden="${i !== diapoIdx}"><img class="amb" ${diapoAttr(i, d.mini || d.src)} alt=""><div class="pic-wrap"><img class="pic" ${diapoAttr(i, d.src)} alt="${esc(d.t)}">${d.nom ? `<figcaption class="pic-nom"><b>${esc(d.t)}</b><span>${esc(d.s)}</span></figcaption>` : ""}</div></figure>`).join("")}
@@ -1677,13 +1678,13 @@ function openObjectif(id){
 }
 
 /* =========================== FINANCES =========================== */
-const FTABS = [["journal", "Recettes et dépenses"], ["tresorerie", "Trésorerie"], ["flux", "Flux de trésorerie"], ["budget", "Budget"], ["bilan", "Bilan comptable"]];
+const FTABS = [["journal", "Recettes et dépenses"], ["tresorerie", "Trésorerie"], ["flux", "Flux de trésorerie"], ["budget", "Budget"], ["bilan", "Bilan comptable"], ["cotisations", "Cotisations des jeunes"]];
 const nf = n => `<span class="num">${fmtN(n)}</span>`;
 const neg = n => n < 0 ? ` style="color:var(--bad)"` : "";
 function vFinances(){
   const F = S.filters, tab = FTABS.some(t => t[0] === F.ftab) ? F.ftab : "journal";
   const att = enAttente(), T = soldeCompte();
-  const body = { journal:finJournal, tresorerie:finTresorerie, flux:finFlux, budget:finBudget, bilan:finBilan }[tab]();
+  const body = { journal:finJournal, tresorerie:finTresorerie, flux:finFlux, budget:finBudget, bilan:finBilan, cotisations:finCotisations }[tab]();
   return `<section class="view">
   <div class="view-head"><div><h2>Finances de la jeunesse</h2><p>« Plus personne n'aura à demander où est passé l'argent. » Toute dépense et tout virement exigent la signature de deux administrateurs distincts. Aucune opération n'est effacée : une erreur est annulée avec son motif et reste visible de tous.</p></div>
     <div class="actions">${CAN() ? `<button class="btn" id="newRec">${ICON.plus} Recette</button><button class="btn" id="newDep">${ICON.plus} Dépense</button><button class="btn" id="newVir">⇄ Virement interne</button>` : ""}</div></div>
@@ -1855,15 +1856,16 @@ function openOperation(sens){
       + fld("Fonds (affectation)", sel("pCaisse", CAISSES, CAISSES[0])) + fld(R ? "Encaissé sur le compte" : "Payé depuis le compte", sel("pCpt", COMPTES, COMPTES[0]))
       + fld("Libellé", inp("pLib", "", "text", 'maxlength="160"'), "full") + fld("Commission ou poste concerné (pour le bilan)", selPilote("pPil", ""), "full") + fld(R ? "Versé par" : "Bénéficiaire", inp("pTiers", "", "text", 'maxlength="120"'))
       + fld("N° de la pièce justificative (reçu, facture)", inp("pPiece", "", "text", 'maxlength="60"'))
-      + (R ? "" : fld("Jeune concerné (facultatif)", jeuneOptions(""), "full")) + fld("Observations", txa("pObs", "", 2), "full");
+      + (R ? `<label class="f full" id="pJeuneW" hidden><span>Jeune qui cotise</span>${jeuneOptions(S.cotisPre || "")}<small>Le versement apparaîtra dans son espace « Ma situation ».</small></label>` : fld("Jeune concerné (facultatif)", jeuneOptions(""), "full")) + fld("Observations", txa("pObs", "", 2), "full");
   const err = sheet("fOp", R ? "Enregistrer une recette" : V ? "Virement interne" : "Enregistrer une dépense", body
     + `<p class="full sub2" style="margin:0">${R ? "La recette est validée par votre signature." : "Votre signature est la première : l'opération ne sera validée qu'après la signature d'un second administrateur."}</p>`);
-  const majCat = () => { if (V) return; const c = val("pCat"), L = liens()[c];
+  const majCat = () => { if (V) return; const c = val("pCat"), L = liens()[c]; if ($("#pJeuneW")) $("#pJeuneW").hidden = c !== COTIS_CAT;
     $("#pLienW").hidden = !L; $("#pDurW").hidden = c !== CAT_D_INV[0];
     if (L) { $("#pLienL").textContent = c === "Encaissement d'une créance" ? "Créance encaissée" : c === "Remboursement d'emprunt" ? "Emprunt remboursé" : "Dette réglée";
       $("#pLien").innerHTML = L.length ? L.map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("") : `<option value="">Aucune ligne ouverte</option>`;
       $("#pLienH").textContent = L.length ? "" : c === "Encaissement d'une créance" ? "Enregistrez d'abord la créance dans Finances › Bilan comptable › Registre du patrimoine." : c === "Remboursement d'emprunt" ? "Aucun emprunt en cours : un emprunt s'enregistre comme une recette « Emprunt reçu »." : "Enregistrez d'abord la dette dans le registre du patrimoine."; } };
   if (!V) { $("#pCat").onchange = majCat; majCat(); }
+  if (R && S.cotisPre) { const j = S.jeunes.get(S.cotisPre); S.cotisPre = null; $("#pCat").value = COTIS_CAT; majCat(); $("#pMont").value = cotisMensuel(); if (j) { $("#pLib").value = "Cotisation de " + full(j); $("#pTiers").value = full(j); } $("#pMont").focus(); }
   $("#fOp").onsubmit = async ev => { ev.preventDefault(); if (!CAN()) return;
     const m = Math.round(+val("pMont")), date = val("pDate"), caisse = val("pCaisse"), cpt = val("pCpt");
     if (!date) return err("Indiquez la date."); if (!(m > 0)) return err("Indiquez un montant positif."); if (!val("pLib")) return err(V ? "Indiquez le motif du virement." : "Décrivez l'opération.");
@@ -1872,7 +1874,8 @@ function openOperation(sens){
       if (o.caisseVers === caisse && o.compteVers === cpt) return err("Le compte ou le fonds de destination doit différer de l'origine.");
       if (m > dispoCompte(cpt)) return err(`Solde insuffisant sur « ${cpt} » : ${fmtF(dispoCompte(cpt))} disponibles.`);
       if (o.caisseVers !== caisse && m > dispoFonds(caisse)) return err(`Solde insuffisant dans la ${caisse.toLowerCase()} : ${fmtF(dispoFonds(caisse))} disponibles.`); }
-    else { o.categorie = val("pCat"); o.tiers = val("pTiers"); o.pilote = val("pPil"); if (!R) o.jeuneId = val("xJeune");
+    else { o.categorie = val("pCat"); o.tiers = val("pTiers"); o.pilote = val("pPil"); if (!R || o.categorie === COTIS_CAT) o.jeuneId = val("xJeune");
+      if (R && o.categorie === COTIS_CAT && !o.jeuneId) return err("Choisissez le jeune qui cotise.");
       const L = liens()[o.categorie];
       if (L) { o.lien = val("pLien"); if (!o.lien) return err("Aucune ligne ouverte à rattacher : voir l'aide sous la liste.");
         const ligne = (o.categorie === "Encaissement d'une créance" ? creances() : dettes()).find(x => x.id === o.lien); if (ligne && m > ligne.reste + 0.5) return err(`Le montant dépasse le reste dû (${fmtF(ligne.reste)}).`); }
@@ -5179,6 +5182,9 @@ document.addEventListener("click", e => {
   if (t.dataset.obj) { openObjectif(t.dataset.obj); return; }
   if (t.id === "newRec" && CAN()) { openOperation("recette"); return; }
   if (t.id === "newVir" && CAN()) { openOperation("virement"); return; }
+  if (t.dataset.cotisPay && CAN()) { S.cotisPre = t.dataset.cotisPay; openOperation("recette"); return; }
+  if (t.dataset.cotisAcces && CAN()) { openAccesJeune(t.dataset.cotisAcces); return; }
+  if (t.id === "cotisCfg" && CAN()) { openCotisCfg(); return; }
   if (t.dataset.ftab) { S.filters.ftab = t.dataset.ftab; render(); return; }
   if (t.dataset.rappro && CAN()) { openRapprochement(t.dataset.rappro); return; }
   if (t.dataset.pat && CAN()) { openPatrimoine(t.dataset.pat, t.dataset.patid); return; }
@@ -5270,6 +5276,94 @@ document.addEventListener("submit", async e => {
   if ((old.animation !== false) !== c.animation) ch.push(`animation du tirage : ${c.animation ? "activée" : "désactivée"}`);
   if ((old.installation || "") !== c.installation) ch.push(`date d'installation du bureau : ${old.installation ? fmtDate(old.installation) : "—"} → ${c.installation ? fmtDate(c.installation) : "—"}`);
   try { await Store.putConfig(c); S.config = c; if (ch.length) journal("Paramètres", `Paramètres modifiés : ${ch.join(" ; ")}.`); toast("Paramètres enregistrés."); render(); } catch(x) { toast(errText(x)); } });
+
+/* === COTISATIONS DES JEUNES (fil registre) === */
+/* Cotisation mensuelle de chaque jeune (500 F CFA par défaut), état par jeune, accès « Ma situation »
+   et synchronisation des documents espace/{uid} que lit ma-situation.html. */
+const COTIS_CAT = "Cotisations des jeunes";
+const cotisMensuel = () => +(S.config.cotisMensuel || 500);
+const cotisDebut = () => S.config.cotisDebut || "2026-11";
+const ymNow = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
+const ymDiff = (a, b) => { const [y1, m1] = a.split("-").map(Number), [y2, m2] = b.split("-").map(Number); return (y2 - y1) * 12 + (m2 - m1); };
+const ymAdd = (ym, k) => { let [y, m] = ym.split("-").map(Number); m += k; y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; return `${y}-${String(m).padStart(2, "0")}`; };
+const MOIS_L = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const ymLbl = ym => { const [y, m] = ym.split("-"); return `${MOIS_L[+m - 1]} ${y}`; };
+function cotisDe(j){
+  const mens = cotisMensuel(), debut = cotisDebut();
+  const V = opsValides().filter(o => o.sens === "recette" && o.categorie === COTIS_CAT && o.jeuneId === j.id).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const paye = V.reduce((s, o) => s + (+o.montant || 0), 0), dus = Math.max(ymDiff(debut, ymNow()) + 1, 0), attendu = dus * mens;
+  const couverts = Math.floor(paye / mens);
+  return { V, paye, attendu, solde:paye - attendu, retard:Math.max(dus - couverts, 0), jusqua:couverts > 0 ? ymAdd(debut, couverts - 1) : "" };
+}
+function finCotisations(){
+  const F = S.filters, q = (F.cq || "").toLowerCase(), fst = F.cst || "";
+  const J = all().map(j => ({ j, c:cotisDe(j) }));
+  const rows = J.filter(({ j, c }) => (!q || full(j).toLowerCase().includes(q)) && (!fst || (fst === "retard" ? c.solde < 0 : fst === "ajour" ? c.solde >= 0 : fst === "acces" ? !(j.espace && j.espace.uid) : true)))
+    .sort((a, b) => a.c.solde - b.c.solde || full(a.j).localeCompare(full(b.j), "fr"));
+  const ajour = J.filter(x => x.c.solde >= 0).length, du = J.reduce((s, x) => s + Math.max(-x.c.solde, 0), 0), encaisse = J.reduce((s, x) => s + x.c.paye, 0), acces = J.filter(x => x.j.espace && x.j.espace.uid).length;
+  const enLigne = !!window.FB && S.mode === "db";
+  return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h3>Cotisations des jeunes</h3>
+      <p class="sub2" style="margin:-4px 0 10px">${fmtF(cotisMensuel())} par mois et par jeune, dues depuis ${esc(ymLbl(cotisDebut()))}. Un versement compte ici quand il est enregistré en recette « ${COTIS_CAT} » avec le nom du jeune. Chaque jeune qui a un accès voit sa seule situation sur la page « Ma situation ».</p></div>
+      ${CAN() ? `<button class="btn" id="cotisCfg">Montant et date de début</button>` : ""}</div>
+    <div class="kpis"><div class="kpi lag"><span class="lab">Jeunes à jour</span><span class="val num" style="font-size:1.6rem">${ajour} / ${J.length}</span></div>
+      <div class="kpi ocre"><span class="lab">Reste à encaisser</span><span class="val num" style="font-size:1.6rem">${fmtN(du)}</span><span class="hint">F CFA</span></div>
+      <div class="kpi"><span class="lab">Cotisations encaissées</span><span class="val num" style="font-size:1.6rem">${fmtN(encaisse)}</span><span class="hint">F CFA</span></div>
+      <div class="kpi nuit"><span class="lab">Accès « Ma situation »</span><span class="val num" style="font-size:1.6rem">${acces}</span><span class="hint">jeunes</span></div></div>
+    ${enLigne ? "" : `<div class="banner local" style="margin-top:10px">Les accès « Ma situation » se créent depuis le site en ligne, connecté avec un compte administrateur.</div>`}
+    <div class="toolbar" style="margin:12px 0 10px"><input type="search" id="cq" placeholder="Chercher un jeune" value="${esc(F.cq || "")}" aria-label="Chercher un jeune">
+      <select id="cst" class="field" aria-label="Filtre"><option value="">Tous les jeunes</option><option value="retard" ${fst === "retard" ? "selected" : ""}>En retard</option><option value="ajour" ${fst === "ajour" ? "selected" : ""}>À jour</option><option value="acces" ${fst === "acces" ? "selected" : ""}>Sans accès</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Payé jusqu'en</th><th>Versé</th><th>Situation</th><th>Accès</th><th></th></tr></thead><tbody>
+    ${rows.map(({ j, c }) => `<tr><td><b style="font-weight:600">${esc(full(j))}</b><div class="sub2 mono">${esc(j.id)}</div></td>
+      <td>${c.jusqua ? esc(ymLbl(c.jusqua)) : "—"}</td><td class="num">${fmtN(c.paye)}</td>
+      <td>${c.solde >= 0 ? `<span class="chip ok">À jour${c.solde >= cotisMensuel() ? ` (+${Math.floor(c.solde / cotisMensuel())} mois)` : ""}</span>` : `<span class="chip bad">Doit ${fmtF(-c.solde)}</span><div class="sub2">${plural(c.retard, "mois")} de retard</div>`}</td>
+      <td>${j.espace && j.espace.uid ? `<span class="mono">${esc(j.espace.identifiant)}</span>` : `<span class="sub2">aucun</span>`}</td>
+      <td style="white-space:nowrap">${CAN() ? `<button class="btn primary" data-cotis-pay="${esc(j.id)}">Encaisser</button>${enLigne ? ` <button class="btn ghost" data-cotis-acces="${esc(j.id)}">${j.espace && j.espace.uid ? "Nouveau mot de passe" : "Créer l'accès"}</button>` : ""}` : ""}</td></tr>`).join("")
+      || `<tr><td colspan="6"><div class="empty-state">${J.length ? "Aucun jeune ne correspond." : "Recensez d'abord les jeunes."}</div></td></tr>`}
+    </tbody></table></div></div>`;
+}
+document.addEventListener("input", e => { const t = e.target; if (t.id === "cq" || t.id === "cst") { S.filters[t.id] = t.value; render(); } });
+function openCotisCfg(){
+  const err = sheet("fCotis", "Cotisation mensuelle", fld("Montant par mois (F CFA)", inp("cMens", cotisMensuel(), "number", 'min="0" step="50" inputmode="numeric"'))
+    + fld("Due à partir du mois", inp("cDeb", cotisDebut(), "month")) + `<p class="full sub2" style="margin:0">Le changement s'applique à tous les jeunes, y compris aux mois passés.</p>`);
+  $("#fCotis").onsubmit = async ev => { ev.preventDefault(); const m = Math.round(+val("cMens")), d = val("cDeb");
+    if (!(m > 0)) return err("Indiquez un montant positif."); if (!/^\d{4}-\d{2}$/.test(d)) return err("Choisissez le mois de début.");
+    try { await Store.putConfig({ ...S.config, cotisMensuel:m, cotisDebut:d }); S.config.cotisMensuel = m; S.config.cotisDebut = d;
+      journal("Finances", `Cotisation des jeunes fixée à ${fmtF(m)} par mois, due à partir de ${ymLbl(d)}.`); closeLayer(); toast("Enregistré."); render(); } catch(x) { err(errText(x)); } };
+}
+const mdpProvisoire = () => { const c = "abcdefghjkmnpqrstuvwxyz23456789"; let s = ""; const a = new Uint32Array(8); crypto.getRandomValues(a); a.forEach(n => s += c[n % c.length]); return s; };
+const identPropose = j => `${j.prenoms || ""}.${j.nom || ""}`.split(" ")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9.]/g, "").replace(/^\.+|\.+$/g, "") || "jeune";
+function openAccesJeune(jid){
+  const j = S.jeunes.get(jid); if (!j || !window.FB) return;
+  const E = j.espace && j.espace.uid ? j.espace : null, pwd = mdpProvisoire();
+  const err = sheet("fAcces", E ? `Nouveau mot de passe pour ${esc(full(j))}` : `Accès « Ma situation » pour ${esc(full(j))}`,
+    (E ? fld("Identifiant", inp("aId", E.identifiant, "text", "readonly")) : fld("Identifiant (sans espace ni accent)", inp("aId", identPropose(j) + "." + String(j.id).slice(-3).toLowerCase(), "text", 'autocapitalize="none" spellcheck="false" maxlength="40"')))
+    + fld("Mot de passe provisoire", inp("aPw", pwd, "text", "readonly"))
+    + `<p class="full sub2" style="margin:0">Notez ces deux informations et remettez-les au jeune en main propre. Il se connecte sur la page « Ma situation » (lien sous la connexion du site) et peut changer son mot de passe. Il ne voit que ses propres cotisations.${E ? " L'ancien mot de passe ne marchera plus." : ""}</p>`);
+  $("#fAcces").onsubmit = async ev => { ev.preventDefault(); const id = val("aId").toLowerCase(), btn = $("#fAccesSave"); if (btn) btn.disabled = true;
+    try { const u = E ? await FB.reinitAccesJeune(E.identifiant, E.uid, pwd) : await FB.creerAccesJeune(id, pwd);
+      await Store.putJeune({ ...j, espace:{ uid:u, identifiant:E ? E.identifiant : id, cree:new Date().toISOString() } });
+      delete S.cotisSent[u]; planSyncEspaces();
+      journal("Comptes", `${E ? "Nouveau mot de passe" : "Accès « Ma situation » créé"} pour ${full(j)} (identifiant ${E ? E.identifiant : id}).`, j.id);
+      closeLayer(); confirmBox("Accès prêt", `<p style="margin:0">Identifiant : <b class="mono">${esc(E ? E.identifiant : id)}</b><br>Mot de passe provisoire : <b class="mono">${esc(pwd)}</b></p><p class="sub2">Notez-les maintenant : le mot de passe ne sera plus affiché.</p>`, "C'est noté", () => {});
+    } catch(x) { if (btn) btn.disabled = false; err(x && x.message ? x.message : errText(x)); } };
+}
+/* Synchronisation : chaque administrateur connecté tient à jour les documents espace/{uid} des jeunes qui ont un accès. */
+S.cotisSent = {};
+let cotisT = null;
+function planSyncEspaces(){ clearTimeout(cotisT); cotisT = setTimeout(syncEspaces, 2500); }
+async function syncEspaces(){
+  if (!window.FB || S.mode !== "db" || !S.session || !CAN() || S.canWrite === false) return;
+  if (!S.loaded.jeunes || !(S.modLoaded && S.modLoaded.operations)) return;
+  for (const j of all()) {
+    if (!j.espace || !j.espace.uid) continue;
+    const c = cotisDe(j), d = { jeuneId:j.id, nom:full(j), mensuel:cotisMensuel(), debut:cotisDebut(), paye:c.paye,
+      versements:c.V.map(o => ({ date:String(o.date).slice(0, 10), num:o.num || "", montant:+o.montant || 0 })) };
+    const k = JSON.stringify(d); if (S.cotisSent[j.espace.uid] === k) continue;
+    try { await FB.majEspace(j.espace.uid, { ...d, majLe:today() }); S.cotisSent[j.espace.uid] = k; } catch(e) {}
+  }
+}
+const renderAvantCotis = render;
+render = function(){ renderAvantCotis(); planSyncEspaces(); };
 
 route(); boot();
 })();

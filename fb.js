@@ -112,6 +112,25 @@ async function synchroCompte(c){
 /* ---- API exposee a la plateforme ---- */
 const attendre = ok => new Promise(res => { let n = 0; const t = setInterval(() => { if (ok() || ++n > 150) { clearInterval(t); res(); } }, 100); });
 window.FB = {
+  /* Espace « Ma situation » des jeunes : compte Firebase SANS document membres (aucun accès aux registres). */
+  async creerAccesJeune(ident, pwd){
+    if (!user) throw { message:"Connectez-vous d'abord." };
+    ident = String(ident || "").trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9._-]{2,40}$/.test(ident)) throw { message:"Identifiant invalide : lettres minuscules, chiffres, point ou tiret (3 caractères au moins)." };
+    const a = await fs.doc("annuaire/" + ident).get();
+    if (a.exists) throw { message:"Cet identifiant est déjà pris." };
+    const n = await creerAuth(ident, pwd);
+    await fs.doc("annuaire/" + ident).set({ email:n.email, uid:n.uid, jeune:true });
+    return n.uid;
+  },
+  async reinitAccesJeune(ident, ancienUid, pwd){ /* nouveau mot de passe = nouveau compte Firebase, l'ancien est coupé */
+    if (!user) throw { message:"Connectez-vous d'abord." };
+    const n = await creerAuth(ident, pwd);
+    await fs.doc("annuaire/" + ident).set({ email:n.email, uid:n.uid, jeune:true });
+    if (ancienUid) await fs.doc("espace/" + ancienUid).delete().catch(() => {});
+    return n.uid;
+  },
+  async majEspace(uid, d){ if (!user) return; await fs.doc("espace/" + uid).set(d); },
   noterMdp(pwd, h){ mdpEnAttente = { pwd, hash:h.hash }; },
   async login(ident, pwd, pret2){
     try {

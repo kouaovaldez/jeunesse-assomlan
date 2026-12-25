@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma situation — Jeunesse d'Assomlan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--lagune:#0D5C63;--nuit:#16324A;--ocre:#E6A04A;--bg:#F3F6F5;--card:#fff;--fg:#13252B;--mut:#5A6B70;--line:#D3DEDD;--ok:#1E7A4A;--okbg:#DDF1E5;--bad:#A3261A;--badbg:#F8DEDA}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1E26;--card:#16303B;--fg:#EAF2F1;--mut:#A8BBBF;--line:#2A4652;--ok:#5ED394;--okbg:#18392A;--bad:#FF9C8F;--badbg:#45221D}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+header{background:var(--lagune);color:#fff;padding:20px 16px 56px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,6vw,36px)}
+header p{margin:4px 0 0;color:#CFE6E4}
+.w{max-width:640px;margin:0 auto}
+main{padding:0 16px 32px;margin-top:-40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:grid;gap:6px;font-weight:600;margin-bottom:12px}
+input{font:16px "Source Sans 3",system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--card);color:var(--fg)}
+button{font:700 16px "Source Sans 3",system-ui;min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:var(--lagune);color:#fff;cursor:pointer}
+button.l{background:transparent;color:inherit;border:1px solid currentColor}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.msg{font-weight:600;margin:8px 0 0;color:var(--bad)}
+.big{font-family:"Bricolage Grotesque",system-ui;font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05;margin:4px 0}
+.st{border-radius:14px;padding:16px 18px;margin:12px 0}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}
+.st p{margin:0;color:var(--fg)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.kv b{display:block;font-size:20px}.kv span{font-size:14px;color:var(--mut)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}
+.months span{text-align:center;padding:8px 2px;border-radius:8px;font-size:14px;font-weight:600}
+.months .p{background:var(--okbg);color:var(--ok)}.months .d{background:var(--badbg);color:var(--bad)}.months .f{border:1px dashed var(--line);color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}th{font-size:14px;color:var(--mut)}td:last-child,th:last-child{text-align:right}
+.note{font-size:14px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:420px){.kv{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="w"><div><h1>Ma situation</h1><p>Mes cotisations à la jeunesse d'Assomlan</p></div><button class="l" id="out" hidden>Se déconnecter</button></div></header>
+<main class="w">
+<section class="card" id="vLogin">
+<h2 style="margin-bottom:12px">Connexion</h2>
+<p class="note" style="margin-top:0">Utilisez l'identifiant et le mot de passe que le bureau vous a remis. Vous ne verrez que votre propre situation.</p>
+<form id="fLogin">
+<label>Identifiant<input id="lid" autocomplete="username" autocapitalize="none" required></label>
+<label>Mot de passe<input id="lpw" type="password" autocomplete="current-password" required></label>
+<button id="lgo">Voir ma situation</button>
+<p class="msg" id="lmsg" role="alert"></p>
+</form>
+</section>
+<div id="vMe" hidden></div>
+<p class="note" style="text-align:center"><a href="./" style="color:inherit">Retour au site de la jeunesse</a></p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const fmtF = n => Math.round(+n || 0).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " F CFA";
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const MOISL = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const pad = n => String(n).padStart(2, "0");
+const now = new Date(), curYM = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
+const addM = (ym, k) => { let [y, m] = ym.split("-").map(Number); m += k; y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; return `${y}-${pad(m)}`; };
+const diffM = (a, b) => { const [y1, m1] = a.split("-").map(Number), [y2, m2] = b.split("-").map(Number); return (y2 - y1) * 12 + (m2 - m1); };
+const lblM = ym => { const [y, m] = ym.split("-"); return `${MOISL[+m - 1]} ${y}`; };
+const fmtD = d => { if (!d) return ""; const [y, m, j] = String(d).slice(0, 10).split("-"); return `${j}/${m}/${y}`; };
+const DOMAINE = "jeunesse-assomlan.app";
+
+if (!window.FIREBASE_CONFIG || !window.firebase) { $("lmsg").textContent = "Le service est momentanément indisponible."; $("lgo").disabled = true; }
+else {
+const app = firebase.initializeApp(window.FIREBASE_CONFIG), auth = app.auth(), fs = app.firestore();
+let off = null;
+
+$("fLogin").addEventListener("submit", async e => {
+  e.preventDefault(); $("lmsg").textContent = ""; $("lgo").disabled = true;
+  const ident = $("lid").value.trim().toLowerCase(), pw = $("lpw").value;
+  try {
+    let email = ident.includes("@") ? ident : ident + "@" + DOMAINE;
+    try { const a = await fs.doc("annuaire/" + ident).get(); if (a.exists && a.data().email) email = a.data().email; } catch (x) {}
+    await auth.signInWithEmailAndPassword(email, pw);
+    $("lpw").value = "";
+  } catch (x) { $("lmsg").textContent = "Identifiant ou mot de passe incorrect."; }
+  $("lgo").disabled = false;
+});
+$("out").addEventListener("click", () => auth.signOut());
+
+auth.onAuthStateChanged(u => {
+  if (off) { off(); off = null; }
+  $("out").hidden = !u; $("vLogin").hidden = !!u; $("vMe").hidden = !u;
+  if (!u) { $("vMe").innerHTML = ""; return; }
+  $("vMe").innerHTML = `<section class="card"><p>Chargement de votre situation…</p></section>`;
+  off = fs.doc("espace/" + u.uid).onSnapshot(s => show(s.exists ? s.data() : null), () => show(null, true));
+});
+
+function show(d, err){
+  if (!d) { $("vMe").innerHTML = `<section class="card"><h2>${err ? "Accès refusé" : "Aucune situation pour l'instant"}</h2><p>${err ? "Ce compte n'a pas d'espace personnel. Si vous êtes membre du bureau, connectez-vous sur le site principal." : "Le bureau n'a pas encore ouvert votre fiche. Rapprochez-vous du trésorier."}</p></section>`; return; }
+  const mens = +d.mensuel || 500, debut = d.debut || curYM, paye = +d.paye || 0;
+  const dus = Math.max(diffM(debut, curYM) + 1, 0), attendu = dus * mens, solde = paye - attendu;
+  const couverts = Math.floor(paye / mens), reste = paye - couverts * mens;
+  const jusqua = couverts > 0 ? addM(debut, couverts - 1) : "";
+  const retardM = Math.max(dus - couverts, 0);
+  const ok = solde >= 0;
+  const statut = ok
+    ? `<div class="st ok"><b>Vous êtes à jour.</b><p>${jusqua ? `Vos cotisations sont payées jusqu'en ${esc(lblM(jusqua))}${solde >= mens ? `, soit ${Math.floor(solde / mens)} mois d'avance` : ""}.` : "Aucune cotisation n'est encore due."}</p></div>`
+    : `<div class="st bad"><b>Il vous reste ${esc(fmtF(-solde))} à payer.</b><p>${retardM} mois de retard${jusqua ? ` : vos cotisations sont payées jusqu'en ${esc(lblM(jusqua))}` : ""}. Réglez auprès du trésorier ou du trésorier adjoint.</p></div>`;
+  // grille des 12 derniers mois dus et 2 à venir
+  const from = diffM(debut, curYM) >= 11 ? addM(curYM, -11) : debut, cells = [];
+  for (let ym = from; diffM(ym, addM(curYM, 2)) >= 0; ym = addM(ym, 1)) {
+    const k = diffM(debut, ym); if (k < 0) continue;
+    const c = k < couverts ? "p" : ym <= curYM ? "d" : "f";
+    const [y, m] = ym.split("-"); cells.push(`<span class="${c}" title="${esc(lblM(ym))}">${MOIS[+m - 1]}<br>${y.slice(2)}</span>`);
+  }
+  const V = (Array.isArray(d.versements) ? d.versements : []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $("vMe").innerHTML = `<section class="card">
+    <p class="note" style="margin:0">Bonjour</p><div class="big">${esc(d.nom || "")}</div>
+    ${statut}
+    <div class="kv"><div><b>${esc(fmtF(paye))}</b><span>versé au total</span></div><div><b>${esc(fmtF(attendu))}</b><span>dû depuis ${esc(lblM(debut))}</span></div><div><b>${esc(fmtF(mens))}</b><span>par mois</span></div></div>
+    <h2 style="font-size:20px;margin-top:20px">Mois par mois</h2>
+    <div class="months">${cells.join("")}</div>
+    <p class="note">Vert : payé. Rouge : en retard. Pointillé : à venir.${reste ? ` ${esc(fmtF(reste))} sont déjà versés sur le mois suivant.` : ""}</p>
+  </section>
+  <section class="card"><h2 style="font-size:20px;margin-bottom:8px">Mes versements</h2>
+    ${V.length ? `<table><thead><tr><th>Date</th><th>Reçu</th><th>Montant</th></tr></thead><tbody>${V.map(v => `<tr><td>${esc(fmtD(v.date))}</td><td>${esc(v.num || "")}</td><td>${esc(fmtF(v.montant))}</td></tr>`).join("")}</tbody></table>` : `<p class="note">Aucun versement enregistré.</p>`}
+    <p class="note">Mis à jour par le bureau le ${esc(fmtD(d.majLe))}. Une erreur ? Signalez-la au trésorier avec votre reçu.</p>
+  </section>
+  <section class="card"><details><summary>Changer mon mot de passe</summary>
+    <form id="fPw"><label>Nouveau mot de passe (8 caractères au moins)<input id="npw" type="password" minlength="8" autocomplete="new-password" required></label>
+    <label>Confirmer<input id="npw2" type="password" minlength="8" autocomplete="new-password" required></label>
+    <button>Enregistrer</button><p class="msg" id="pmsg" role="status"></p></form></details></section>`;
+  $("fPw").addEventListener("submit", async e => {
+    e.preventDefault(); const a = $("npw").value, b = $("npw2").value, m = $("pmsg");
+    if (a !== b) { m.textContent = "Les deux mots de passe sont différents."; return; }
+    try { await auth.currentUser.updatePassword(a); m.style.color = "var(--ok)"; m.textContent = "Mot de passe changé."; $("npw").value = $("npw2").value = ""; }
+    catch (x) { m.textContent = x.code === "auth/requires-recent-login" ? "Déconnectez-vous, reconnectez-vous puis réessayez." : "Changement impossible : " + (x.message || x); }
+  });
+}
+}
+}
+</script>
+</body>
+</html>
