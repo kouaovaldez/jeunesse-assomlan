@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261225225241"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261225231341"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -82,6 +82,16 @@ tr.rowlink[data-bfa]:hover td{background:rgba(13,92,99,.05)}
 .auth-card a[href="ma-situation.html"],form a[href="ma-situation.html"].btn{color:var(--lagune,#0D5C63)!important;text-decoration:none!important;font-weight:700;background:transparent;border:1px solid var(--line,#d6dde3);border-radius:10px;min-height:44px;padding:10px 14px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
 form a[href="ma-situation.html"].btn:hover{background:var(--surface2,#eef2f4)}
 .auth-roles span{display:block;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+
+:where(a,button,select,input,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--ocre,#E6A04A)!important;outline-offset:2px!important;border-radius:6px}
+main.wrap:focus{outline:none}
+.sidebar nav.tabs a:focus-visible{outline-offset:-3px!important;background:rgba(230,160,74,.18)}
+.table-wrap:focus-visible{outline-offset:-3px!important}
+.skip-main{position:fixed;left:12px;top:-60px;z-index:10000;background:#16324A;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip-main:focus{top:12px}
+#toTop{position:fixed;right:18px;bottom:22px;z-index:900;width:46px;height:46px;border-radius:50%;border:0;background:#16324A;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:1.3rem;cursor:pointer;display:none;align-items:center;justify-content:center}
+#toTop.on{display:flex}
+@media (max-width:820px){#toTop{bottom:84px;right:12px}}
 </style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
@@ -951,7 +961,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
 @media (max-width:680px){.porteur-head{grid-template-columns:1fr}}
 </style>
 
-<div class="shell">
+<a class="skip-main" href="#contenu" data-skip="1">Aller au contenu</a><div class="shell">
 <aside class="sidebar">
   <div class="brand">
     <img class="logo-img" src="logo/logo-192.png" width="38" height="38" alt="Logo de la jeunesse d'Assomlan">
@@ -995,7 +1005,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
     <div class="crumb"><span id="crumbGrp"></span><b id="crumbTitle">Tableau de bord</b></div>
     <div class="hdr-actions"><span id="modeChip"></span><span id="hdrSync"></span><span id="hdrXls"></span><span id="hdrUser" class="hdr-user"></span></div>
   </div></header>
-  <main class="wrap">
+  <main class="wrap" id="contenu" tabindex="-1">
     <div id="banners"></div>
     <div id="app"><p class="loading">Chargement des registres…</p></div>
   </main>
@@ -6992,7 +7002,53 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261225225241";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261225231341";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
-setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script></body></html>
+setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
+var CHAMP="input,select,textarea,[contenteditable],[contenteditable=true]";
+function champ(t){return t&&t.closest&&t.closest(CHAMP)&&!(t.matches&&t.matches("input[type=checkbox],input[type=radio],input[type=button],input[type=submit]"))}
+function visibles(box,sel){return [].filter.call(box.querySelectorAll(sel),function(a){return a.offsetParent!==null&&!a.disabled})}
+var main=function(){return document.getElementById("contenu")};
+/* 1. Après le choix d'une rubrique (clic ou Entrée dans le menu), le contenu reçoit le focus : les flèches le font défiler tout de suite. */
+var depuisMenu=false;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".sidebar nav.tabs a,#v2bar a,.tiles a");if(!a)return;depuisMenu=true;if(a.getAttribute("href")===location.hash)setTimeout(function(){depuisMenu=false;var m=main();if(m)m.focus({preventScroll:true})},0)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-skip]");if(a){e.preventDefault();var m=main();if(m){m.focus({preventScroll:true});m.scrollIntoView({block:"start"})}}},true);
+window.addEventListener("hashchange",function(){if(location.hash==="#contenu")return;var a=document.activeElement;var viaMenu=depuisMenu||(a&&a.closest&&a.closest(".sidebar,#v2bar,.tiles"));depuisMenu=false;if(!viaMenu)return;setTimeout(function(){var m=main();if(!m||document.body.classList.contains("locked"))return;var f=document.activeElement;if(f&&f!==document.body&&!(f.closest&&f.closest(".sidebar,#v2bar,.tiles")))return;m.focus({preventScroll:true})},0)});
+/* conteneur défilant horizontalement sous le dernier clic (tableau large, galerie) */
+var dernier=null;
+function defilH(el){while(el&&el!==document.body){if(el.scrollWidth>el.clientWidth+4){var o=getComputedStyle(el).overflowX;if(o==="auto"||o==="scroll")return el}el=el.parentElement}return null}
+document.addEventListener("mousedown",function(e){dernier=defilH(e.target)},true);
+document.addEventListener("keydown",function(e){
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  var t=e.target,k=e.key;if(champ(t))return;
+  if(document.querySelector("#layer:not(:empty),#phView")&&!(t.closest&&t.closest("#layer")))return;
+  /* 2. Menu : flèches haut/bas d'une rubrique à l'autre, Début/Fin, Entrée ouvre */
+  var nav=t.closest&&t.closest(".sidebar nav.tabs,#v2bar");
+  if(nav&&t.matches("a")&&/^(ArrowDown|ArrowUp|Home|End)$/.test(k)){
+    var L=visibles(nav,"a[href]"),i=L.indexOf(t);if(i<0)return;e.preventDefault();
+    var j=k==="ArrowDown"?Math.min(i+1,L.length-1):k==="ArrowUp"?Math.max(i-1,0):k==="Home"?0:L.length-1;
+    L[j].focus();L[j].scrollIntoView({block:"nearest"});return}
+  /* 3. Onglets (volets) : flèches gauche/droite */
+  var sub=t.closest&&t.closest("nav.subtabs,[role=tablist]");
+  if(sub&&/^(ArrowRight|ArrowLeft|Home|End)$/.test(k)){
+    var B=visibles(sub,"button,a[href],[role=tab]"),n=B.indexOf(t.closest("button,a,[role=tab]"));if(n<0)return;e.preventDefault();
+    var m2=k==="ArrowRight"?(n+1)%B.length:k==="ArrowLeft"?(n-1+B.length)%B.length:k==="Home"?0:B.length-1;
+    var lab=sub.getAttribute("aria-label");B[m2].click();
+    setTimeout(function(){var s2=lab?document.querySelector('nav.subtabs[aria-label="'+lab+'"],[role=tablist][aria-label="'+lab+'"]'):null;var C=s2?visibles(s2,"button,a[href],[role=tab]"):[];(C[m2]||B[m2]).focus()},30);return}
+  /* 4. Tableaux larges et galeries : flèches gauche/droite */
+  if(k==="ArrowRight"||k==="ArrowLeft"){
+    var c=defilH(t)||(dernier&&document.contains(dernier)?dernier:null);
+    if(!c){var W=document.querySelectorAll(".table-wrap,.kc-grid,.ph-grid,.gal,.mg-som,[data-hscroll]");for(var q=0;q<W.length;q++){var r=W[q].getBoundingClientRect();if(W[q].scrollWidth>W[q].clientWidth+4&&r.bottom>60&&r.top<innerHeight-40){c=W[q];break}}}
+    if(c){e.preventDefault();c.scrollBy({left:(k==="ArrowRight"?1:-1)*Math.max(80,c.clientWidth*.25),behavior:"smooth"})}return}
+  /* 5. Le défilement vertical ne reste jamais bloqué dans un élément du menu */
+  if(/^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(k)&&t.closest&&t.closest(".sidebar")&&!t.closest("nav.tabs")){var m=main();if(m){m.focus({preventScroll:true})}}
+},false);
+/* tableaux larges : accessibles à la touche Tab */
+function marquer(){[].forEach.call(document.querySelectorAll(".table-wrap"),function(w){if(w.scrollWidth>w.clientWidth+4){if(!w.hasAttribute("tabindex")){w.tabIndex=0;w.setAttribute("aria-label","Tableau : flèches gauche et droite pour défiler")}}})}
+new MutationObserver(function(){clearTimeout(marquer.t);marquer.t=setTimeout(marquer,200)}).observe(document.body,{childList:true,subtree:true});
+/* 6. Retour en haut */
+var tt=document.createElement("button");tt.id="toTop";tt.type="button";tt.title="Retour en haut";tt.setAttribute("aria-label","Retour en haut de la page");tt.textContent="↑";
+tt.onclick=function(){scrollTo({top:0,behavior:"smooth"});var m=main();if(m)m.focus({preventScroll:true})};document.body.appendChild(tt);
+addEventListener("scroll",function(){tt.classList.toggle("on",scrollY>700&&!document.body.classList.contains("locked"))},{passive:true});
+})();</script></body></html>
