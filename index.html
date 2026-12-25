@@ -228,11 +228,95 @@ body.tg-full .stage.tg .duo{margin-top:auto!important}body.tg-full .stage.tg .st
 body.tg-full .stage.tg .stage-foot:last-child{display:none}
 body.tg-full .tgf{width:min(100%,34vh,300px)}
 body.tg-full .tg .duo{max-width:1200px;margin:0 auto;width:100%}
+
+/* ================= Charte institutionnelle ================= */
+:root{--f-display:"Roboto","Segoe UI",system-ui,sans-serif;--radius:6px;--shadow-sm:none;--shadow:0 2px 10px rgba(15,43,69,.08);--inst:#0F2B45;--bg:#F4F6F7;--line:#D9E1E4}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-display);letter-spacing:-.005em}
+/* bandeau supérieur */
+.util-bar{background:var(--inst);color:#C9D6E2;font-size:.78rem;border-bottom:3px solid var(--lagune)}
+.util-in{display:flex;gap:18px;align-items:center;min-height:34px;padding:0 28px;flex-wrap:wrap}
+.util-org{color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+.util-dev{color:#F2C58A;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem;font-weight:700}
+.util-loc{margin-left:auto}
+header.top{background:var(--surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid var(--line)}
+.crumb b{font-family:var(--f-display);font-size:1.15rem;font-weight:700}
+/* barre latérale : bleu institutionnel, état actif net */
+:root{--side-bg:#0F2B45;--side-fg:#C9D6E2;--side-mut:#8FA6BA;--side-hl:rgba(255,255,255,.07);--side-line:rgba(255,255,255,.1)}
+.sidebar .brand h1{font-family:var(--f-display);font-weight:700;letter-spacing:.01em}
+.sidebar nav.tabs a{border-radius:3px!important}
+.sidebar nav.tabs a[aria-current="page"],.tabs a[aria-current="page"]{background:rgba(255,255,255,.1)!important;box-shadow:inset 4px 0 0 #E6A04A!important;color:#fff}
+.sidebar .tab-sep{font-weight:700;letter-spacing:.16em}
+/* titres de rubrique */
+.view-head h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700;color:var(--fg);position:relative;padding-top:14px}
+.view-head h2::before{content:"";position:absolute;top:0;left:0;width:44px;height:4px;background:var(--lagune)}
+.view-head p{color:var(--muted);max-width:75ch}
+/* tableau de bord : grande photo d'accueil */
+.hero{border-radius:var(--radius)!important;min-height:250px;align-items:flex-end}
+.hero::after{display:none}
+.hero.hero-ph{background:linear-gradient(90deg,rgba(15,43,69,.94) 0%,rgba(15,43,69,.78) 42%,rgba(15,43,69,.15) 100%),var(--hero-img) center 35%/cover no-repeat!important;min-height:320px}
+.hero h2{font-weight:700!important;font-size:clamp(1.7rem,3.4vw,2.6rem)!important}
+.hero .eyebrow{letter-spacing:.18em}
+.hero .btn{border-radius:3px}
+/* chiffres clés */
+.kpis{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.kpi{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:18px 20px!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+.kpi:hover{transform:none!important;box-shadow:none!important}
+.kpi .lab{font-size:.68rem!important;letter-spacing:.12em!important}
+.kpi .lab::before{display:none}
+.kpi .val{font-family:var(--f-display);font-weight:700!important;font-size:2.3rem!important;color:var(--inst)}
+.kpi.lag .val{color:var(--lagune)}.kpi.ocre .val{color:var(--ocre)}
+/* panneaux, cartes */
+.panel{border-radius:var(--radius)!important;box-shadow:none!important;border:1px solid var(--line)}
+.panel > h3:first-child{font-size:1.05rem;font-weight:700;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+/* boutons */
+.btn{border-radius:3px;font-weight:600;letter-spacing:.01em}
+.btn.primary{background:var(--lagune);border-color:var(--lagune)}
+.btn.primary:hover{background:#0A4A50;border-color:#0A4A50}
+.btn.draw{border-radius:3px}
+/* tableaux */
+.table-wrap{border-radius:var(--radius)!important;box-shadow:none!important}
+th{font-size:.7rem!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--muted)!important;background:var(--surface2)!important;border-bottom:2px solid var(--lagune)!important}
+/* formulaires */
+input,select,textarea{border-radius:3px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lagune);outline-offset:0;border-color:var(--lagune)!important}
+.sheet{border-radius:var(--radius)!important}
+.sheet header{border-bottom:3px solid var(--lagune)}
+.subtabs button{border-radius:0!important}
+.subtabs button.on{box-shadow:inset 0 -3px 0 var(--lagune)}
+.chip{border-radius:3px}
+/* pied de page */
+.site-foot{margin-top:40px;background:var(--inst);color:#C9D6E2;font-size:.88rem}
+.sf-in{max-width:1180px;margin:0 auto;padding:30px 28px 18px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:24px}
+.sf-col{display:grid;gap:6px;align-content:start}
+.sf-col h4{margin:0 0 4px;color:#fff;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.sf-col a{color:#C9D6E2;text-decoration:none}.sf-col a:hover{color:#fff;text-decoration:underline}
+.sf-col p{margin:0;line-height:1.45}
+.sf-id b{color:#fff;font-family:var(--f-display);font-size:1.15rem}.sf-id span{color:#F2C58A;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.sf-bot{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:12px;font-size:.78rem;color:#8FA6BA}
+body.locked .site-foot{margin-top:0}
+/* page de connexion */
+.auth-side{background:var(--surface)}
+.auth-stack .auth-head h2{font-family:var(--f-display);font-weight:700;font-size:1.6rem}
+.auth-stack form,.auth-card,.auth-box{border-radius:var(--radius)!important}
+.auth-form .btn.primary,.auth-form button[type=submit]{border-radius:3px!important;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem}
+.auth-brand h1,.auth-brand .diapo-msg{font-family:var(--f-display)!important}
+.car{padding:0!important;overflow:hidden}.car-big{border-radius:0!important;background:var(--inst)!important;aspect-ratio:16/8!important;max-height:none!important}
+.car-thumbs,.car > p{padding:0 14px}.car > p{padding-bottom:12px}
+.car-cap{font-family:var(--f-display)}
+.auth-brand.has-diapo{background:var(--inst)!important}
+.auth-brand.has-diapo .sl .amb{filter:blur(40px) saturate(.6) brightness(.35)!important}
+.auth-side a[href="ma-situation.html"]:not(.btn),#app a[href="ma-situation.html"]:not(.btn){color:var(--lagune);font-weight:600;text-decoration:none;border-bottom:2px solid var(--ocre)}
+@media (max-width:900px){.sf-in{grid-template-columns:1fr 1fr}.util-loc{display:none}}
+@media (max-width:680px){.util-bar{display:none}.sf-in{grid-template-columns:1fr;padding:22px 16px 12px;gap:16px}
+  .hero.hero-ph{background:linear-gradient(0deg,rgba(15,43,69,.96) 0%,rgba(15,43,69,.82) 50%,rgba(15,43,69,.25) 100%),var(--hero-img) center 30%/cover no-repeat!important;min-height:340px}
+  .kpi .val{font-size:1.8rem!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--inst:#0B1F33;--line:#2A4652}}
 </style>
 </head><body>
 <title>Jeunesse d'Assomlan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
 /* Layout : bandeau lagune + onglets ; chaque vue est un plan de travail centre (max 1180px) ; le tirage est un face-a-face filleul (gauche) / mentor (droite). */
 :root{
@@ -803,6 +887,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
   <div class="side-foot"><b>Travail — Honneur — Unité</b><span>Recensement, mentorat, soutien scolaire et gestion transparente.</span></div>
 </aside>
 <div class="main-col">
+  <div class="util-bar" role="presentation"><div class="util-in"><span class="util-org">Jeunesse d'Assomlan</span><span class="util-dev">Travail · Honneur · Unité</span><span class="util-loc">Assomlan · Adiaké · Côte d'Ivoire</span></div></div>
   <header class="top"><div class="topbar">
     <div class="crumb"><span id="crumbGrp"></span><b id="crumbTitle">Tableau de bord</b></div>
     <div class="hdr-actions"><span id="modeChip"></span><span id="hdrSync"></span><span id="hdrXls"></span><span id="hdrUser" class="hdr-user"></span></div>
@@ -811,6 +896,12 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
     <div id="banners"></div>
     <div id="app"><p class="loading">Chargement des registres…</p></div>
   </main>
+  <footer class="site-foot"><div class="sf-in">
+    <div class="sf-col sf-id"><b>Jeunesse d'Assomlan</b><span>Travail — Honneur — Unité</span><p>Plateforme de gestion de la jeunesse : recensement, mentorat, soutien scolaire et gestion transparente.</p></div>
+    <div class="sf-col"><h4>Pour les jeunes</h4><a href="ma-situation.html">Ma situation</a><a href="mon-cv.html">Mon CV</a><a href="#evenements">Événements</a><a href="#magazine">Magazine</a></div>
+    <div class="sf-col"><h4>La jeunesse</h4><a href="#bureau">Bureau</a><a href="#programme">Programme</a><a href="#phototheque">Photothèque</a><a href="securite.html">Sécurité des comptes</a></div>
+    <div class="sf-col"><h4>Confidentialité</h4><p>Les données du recensement, les CV et les fiches d'élèves ne sont jamais publiés. Ils ne sont visibles que des comptes autorisés.</p></div>
+  </div><div class="sf-bot">© <span id="sfAn"></span> Jeunesse d'Assomlan · Assomlan, Côte d'Ivoire</div></footer>
 </div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -3406,7 +3497,7 @@ function monterCarrousel(){
   if (S.view !== "tableau" || !S.session) return;
   const html = carrouselAccueil(); if (!html) return;
   const app = $("#app"), sec = app && app.querySelector("section.view"); if (!sec || $("#carAcc")) return;
-  const hero = sec.querySelector(".hero"); (hero || sec.firstElementChild).insertAdjacentHTML(hero ? "afterend" : "beforebegin", html);
+  const hero = sec.querySelector(".kpis") || sec.querySelector(".hero"); (hero || sec.firstElementChild).insertAdjacentHTML(hero ? "afterend" : "beforebegin", html);
   majCarrousel();
   clearInterval(PH.timer); PH.timer = setInterval(() => { if (S.view !== "tableau" || !$("#carAcc") || document.hidden || $("#phView")) return; PH.idx++; majCarrousel(); }, 5000);
 }
@@ -4073,7 +4164,7 @@ function vTableauCommission(){
   const qq = qOf(today()), [d1, d2] = qBounds(qq.y, qq.q);
   const menus = vuesCommission(c).filter(v => v !== "tableau").map(v => { const a = document.querySelector(`nav.tabs a[data-v="${v}"]`); return a ? `<button class="btn ghost" data-go="${v}">${esc(a.textContent.trim().replace(/\d+$/, "").trim())}</button>` : ""; }).join("");
   return `<section class="view">
-  <div class="hero"><div><span class="eyebrow">${esc(new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" }))}</span><h2>Bonjour, ${esc((S.session.nom || "").split(/\s+/).slice(-1)[0] || "")}</h2>
+  <div class="hero${photoHero() ? " hero-ph" : ""}" ${photoHero() ? `style="--hero-img:url('${esc(photoHero())}')"` : ""}><div><span class="eyebrow">${esc(new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" }))}</span><h2>Bonjour, ${esc((S.session.nom || "").split(/\s+/).slice(-1)[0] || "")}</h2>
     <p>Espace de la commission <b>${esc(c || "—")}</b>${COMM_SUPERVISION[c] ? ` · supervision : ${esc(COMM_SUPERVISION[c])}` : ""}.</p></div></div>
   <div class="kpis">
     <div class="kpi lag"><span class="lab">Plan de la commission</span><span class="val num">${r}/${A.length}</span><span class="hint">actions réalisées</span></div>
@@ -4097,6 +4188,7 @@ function vTableauCommission(){
     </div>
   </div></section>`;
 }
+function photoHero(){ const L = photos().filter(p => p.fixe && !p.affiche); return (L.find(p => p.id === "FX-noel-11") || L.find(p => /noel-(03|07|09|10|12)/.test(p.f || "")) || L[0] || {}).src || ""; }
 function vTableau(){
   if (role() === "commission") return vTableauCommission();
   const J = all(), act = list("actif"), cho = list("chomage"), B = bins(), c = charges();
@@ -4106,7 +4198,7 @@ function vTableau(){
   const recent = B.slice(-5).reverse(), sx = (arr, s) => arr.filter(j => j.sexe === s).length;
   const dist = {}; mentorsEligibles().forEach(j => { const n = charge(j.id); dist[n] = (dist[n] || 0) + 1; });
   return `<section class="view">
-  <div class="hero"><div><span class="eyebrow">${esc(new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" }))}</span><h2>Bonjour, ${esc((S.session.nom || "").split(/\s+/).slice(-1)[0] || "")}</h2><p>Situation de la jeunesse ${esc(de(S.config.village || "Assomlan") + (S.config.village || "Assomlan"))} à ce jour : ${plural(J.length, "jeune")} recensé${J.length > 1 ? "s" : ""}, ${plural(B.length, "binôme")} de mentorat${S.mod.eleves.size ? `, ${plural(S.mod.eleves.size, "élève")} en soutien scolaire` : ""}.</p></div>
+  <div class="hero${photoHero() ? " hero-ph" : ""}" ${photoHero() ? `style="--hero-img:url('${esc(photoHero())}')"` : ""}><div><span class="eyebrow">${esc(new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" }))}</span><h2>Bonjour, ${esc((S.session.nom || "").split(/\s+/).slice(-1)[0] || "")}</h2><p>Situation de la jeunesse ${esc(de(S.config.village || "Assomlan") + (S.config.village || "Assomlan"))} à ce jour : ${plural(J.length, "jeune")} recensé${J.length > 1 ? "s" : ""}, ${plural(B.length, "binôme")} de mentorat${S.mod.eleves.size ? `, ${plural(S.mod.eleves.size, "élève")} en soutien scolaire` : ""}.</p></div>
     <div class="actions">${canDownload() && role() !== "utilisateur" ? `<button class="btn" data-rapport="1">${ICON.pdf} Rapport de gestion (PDF)</button>` : ""}${canDownload() && S.jeunes.size ? `<button class="btn" data-pdf="1">${ICON.pdf} Liste PDF des jeunes</button>` : ""}<button class="btn draw" data-go="tirage">${ICON.dice} Aller au tirage</button></div></div>
   <div class="kpis">
     <div class="kpi"><span class="lab">Jeunes recensés</span><span class="val num">${J.length}</span><span class="hint">${hors ? plural(hors, "jeune") + " hors tranche 15–45 ans" : "tous âgés de 15 à 45 ans"}</span></div>
@@ -6134,4 +6226,5 @@ body{font-size:16px}
   tick();
 }
 </script>
+<script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
 </body></html>
