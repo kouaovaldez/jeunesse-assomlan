@@ -1792,7 +1792,7 @@ function openOperation(sens){
       + `<label class="f full" id="pLienW" hidden><span id="pLienL">Ligne concernée</span><select id="pLien"></select><small id="pLienH"></small></label>`
       + `<label class="f" id="pDurW" hidden><span>Durée d'utilisation (années)</span><input type="number" id="pDur" min="0" max="50" value="5"><small>Sert au calcul des amortissements (0 : bien non amorti, comme un terrain).</small></label>`
       + fld("Fonds (affectation)", sel("pCaisse", CAISSES, CAISSES[0])) + fld(R ? "Encaissé sur le compte" : "Payé depuis le compte", sel("pCpt", COMPTES, COMPTES[0]))
-      + fld("Libellé", inp("pLib", "", "text", 'maxlength="160"'), "full") + fld(R ? "Versé par" : "Bénéficiaire", inp("pTiers", "", "text", 'maxlength="120"'))
+      + fld("Libellé", inp("pLib", "", "text", 'maxlength="160"'), "full") + fld("Commission ou poste concerné (pour le bilan)", selPilote("pPil", ""), "full") + fld(R ? "Versé par" : "Bénéficiaire", inp("pTiers", "", "text", 'maxlength="120"'))
       + fld("N° de la pièce justificative (reçu, facture)", inp("pPiece", "", "text", 'maxlength="60"'))
       + (R ? "" : fld("Jeune concerné (facultatif)", jeuneOptions(""), "full")) + fld("Observations", txa("pObs", "", 2), "full");
   const err = sheet("fOp", R ? "Enregistrer une recette" : V ? "Virement interne" : "Enregistrer une dépense", body
@@ -1811,7 +1811,7 @@ function openOperation(sens){
       if (o.caisseVers === caisse && o.compteVers === cpt) return err("Le compte ou le fonds de destination doit différer de l'origine.");
       if (m > dispoCompte(cpt)) return err(`Solde insuffisant sur « ${cpt} » : ${fmtF(dispoCompte(cpt))} disponibles.`);
       if (o.caisseVers !== caisse && m > dispoFonds(caisse)) return err(`Solde insuffisant dans la ${caisse.toLowerCase()} : ${fmtF(dispoFonds(caisse))} disponibles.`); }
-    else { o.categorie = val("pCat"); o.tiers = val("pTiers"); if (!R) o.jeuneId = val("xJeune");
+    else { o.categorie = val("pCat"); o.tiers = val("pTiers"); o.pilote = val("pPil"); if (!R) o.jeuneId = val("xJeune");
       const L = liens()[o.categorie];
       if (L) { o.lien = val("pLien"); if (!o.lien) return err("Aucune ligne ouverte à rattacher : voir l'aide sous la liste.");
         const ligne = (o.categorie === "Encaissement d'une créance" ? creances() : dettes()).find(x => x.id === o.lien); if (ligne && m > ligne.reste + 0.5) return err(`Le montant dépasse le reste dû (${fmtF(ligne.reste)}).`); }
@@ -2896,13 +2896,14 @@ function chiffresBilan(d1, d2){
   return { inP, A, faites, dues, duesTenues, cumul, retard, ops, rec, dep, acts, part, fem, rec2, accO, accR, binF:bins().filter(b => inP(b.date)), renc:totalRencontres(d1, d2) };
 }
 function vBilan(){
-  const F = S.filters, p = periodeBilan(), { d1, d2 } = p, c = chiffresBilan(d1, d2), fin = allowed("finances"), t = today();
+  const F = S.filters, p = periodeBilan(), { d1, d2 } = p, c = chiffresBilan(d1, d2), fin = allowed("finances"), t = today(), mb = MODK[F.bmod] || null;
   const dm = debutMandat(), fm = finMandat(), ecoule = dm && fm ? Math.max(0, Math.min(1, (new Date(t) - new Date(dm)) / (new Date(fm) - new Date(dm)))) : null;
   const chips = [["jour", "Aujourd'hui"], ["semaine", "Semaine"], ["mois", "Mois"], ["trimestre", "Trimestre"], ["annee", "Année"], ["mandat", "Tout le mandat"], ["perso", "Période choisie"]];
   const pct = (a, b) => b ? Math.round(100 * a / b) + " %" : "—";
   const lignesMod = MODULES.map(m => { const L = modActions(m), f = L.filter(a => a.statut === "Réalisée" && c.inP(a.realiseLe)).length, cu = L.filter(a => a.statut === "Réalisée" && dayOf(a.realiseLe) && dayOf(a.realiseLe) <= d2).length;
     const ac = c.acts.filter(a => piloteActivite(a) === m.k).length;
-    return { m, f, cu, n:L.length, ac, j:modAffectes(m).length }; });
+    const om = c.ops.filter(o => o.pilote === m.k);
+    return { m, f, cu, n:L.length, ac, j:modAffectes(m).length, rec:om.filter(o => o.sens === "recette").reduce((s, o) => s + +o.montant, 0), dep:om.filter(o => o.sens === "depense").reduce((s, o) => s + +o.montant, 0) }; });
   const faits = [...c.acts.map(a => [dayOf(a.date), "Activité", `${a.type}${a.titre ? " — " + a.titre : ""}`]), ...c.faites.map(a => [dayOf(a.realiseLe), "Action réalisée", `${labelPorteur(a.porteur)} : ${a.action}`]),
     ...(fin ? c.ops.map(o => [dayOf(o.date), o.sens === "recette" ? "Recette" : "Dépense", `${o.libelle} · ${fmtF(o.montant)}`]) : []), ...c.rec2.map(j => [dayOf(j.cree), "Recensement", full(j)])].sort((x, y) => y[0].localeCompare(x[0]));
   const kpi = (cls, lab, v, h) => `<div class="kpi ${cls}"><span class="lab">${lab}</span><span class="val num">${v}</span><span class="hint">${h}</span></div>`;
@@ -2915,8 +2916,9 @@ function vBilan(){
     : `<p class="muted-p" style="margin:0">Dates du mandat non renseignées.${CAN() ? " Utilisez « Régler les dates »." : ""}</p>`}</div>
   <nav class="subtabs" aria-label="Période du bilan">${chips.map(([k, l]) => `<button class="${k === p.k ? "on" : ""}" data-bper="${k}" aria-pressed="${k === p.k}">${l}</button>`).join("")}</nav>
   ${p.k === "perso" ? `<div class="toolbar"><label class="sub2">Du <input type="date" id="bd1" class="field" style="width:auto" value="${d1}"></label><label class="sub2">au <input type="date" id="bd2" class="field" style="width:auto" value="${d2}" max="${t}"></label></div>` : ""}
-  <p class="sub2" style="margin:0 0 12px">${esc(p.l)} : ${d1 === d2 ? `le ${fmtDate(d1)}` : `du ${fmtDate(d1)} au ${fmtDate(d2)}`}${p.manque ? " · dates du mandat à saisir" : ""}</p>
-  <div class="kpis">
+  <div class="toolbar"><select id="bmod" class="field" style="width:auto;max-width:100%" aria-label="Commission ou poste">${[["", "Toutes les commissions et tous les postes"]].map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}${[["Commissions", "Commission"], ["Postes stratégiques", "Poste stratégique"], ["Bureau exécutif", "Bureau exécutif"], ["Organe de contrôle", "Organe de contrôle"]].map(([g, ty]) => `<optgroup label="${g}">${MODULES.filter(m => m.type === ty).map(m => `<option value="${esc(m.k)}" ${mb && mb.k === m.k ? "selected" : ""}>${esc(m.l)}</option>`).join("")}</optgroup>`).join("")}</select></div>
+  <p class="sub2" style="margin:0 0 12px">${mb ? `<b>${esc(modLabel(mb.k))}</b> · ` : ""}${esc(p.l)} : ${d1 === d2 ? `le ${fmtDate(d1)}` : `du ${fmtDate(d1)} au ${fmtDate(d2)}`}${p.manque ? " · dates du mandat à saisir" : ""}</p>
+  ${mb ? corpsBilanModule(mb, p, c, fin) : `<div class="kpis">
     ${kpi("lag", "Actions réalisées", c.faites.length, `${c.cumul}/${c.A.length} au total · ${pct(c.cumul, c.A.length)} du plan`)}
     ${kpi("", "Échéances tenues", c.dues.length ? `${c.duesTenues.length}/${c.dues.length}` : "—", c.retard ? `<b style="color:var(--bad)">${c.retard} action(s) en retard</b>` : "aucune action en retard")}
     ${kpi("ocre", "Activités menées", c.acts.length, `${fmtN(c.part)} participations · ${fmtN(c.fem)} filles`)}
@@ -2935,11 +2937,12 @@ function vBilan(){
       <div class="panel"><h3>Fil de la période</h3>${faits.length ? `<div class="jlist">${faits.slice(0, 40).map(([d, k, x]) => `<div class="jrow"><span class="chip ${k === "Dépense" ? "warn" : k === "Recette" ? "ok" : k === "Action réalisée" ? "info" : "full"}">${esc(k)}</span><span>${esc(x)}</span><time>${fmtDate(d)}</time></div>`).join("")}</div>${faits.length > 40 ? `<p class="sub2" style="margin:8px 0 0">… et ${faits.length - 40} autres éléments (voir le rapport PDF).</p>` : ""}` : `<p class="muted-p">Rien n'a été enregistré sur cette période.</p>`}</div>
     </div>
     <div style="display:grid;gap:16px;align-content:start">
-      <div class="panel"><h3>Commissions et postes stratégiques</h3><div class="table-wrap"><table><thead><tr><th>Module</th><th>Actions sur la période</th><th>Plan cumulé</th><th>Activités</th><th>Jeunes</th></tr></thead><tbody>
-        ${lignesMod.map(r => `<tr><td><button class="btn ghost" data-mod="${esc(r.m.k)}" style="min-height:30px;padding:3px 8px;font-size:.84rem;text-align:left">${esc(r.m.l)}</button></td><td class="num">${r.f}</td>
-          <td style="min-width:120px"><div style="display:flex;gap:6px;align-items:center">${bar(r.n ? r.cu / r.n : 0)}<span class="num" style="font-size:.8rem">${r.cu}/${r.n}</span></div></td><td class="num">${r.ac}</td><td class="num">${r.j}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="panel"><h3>Commissions et postes stratégiques</h3><div class="table-wrap"><table><thead><tr><th>Module</th><th>Actions sur la période</th><th>Plan cumulé</th><th>Activités</th>${fin ? "<th>Recettes</th><th>Dépenses</th>" : ""}<th>Jeunes</th></tr></thead><tbody>
+        ${lignesMod.map(r => `<tr><td><button class="btn ghost" data-bmod="${esc(r.m.k)}" style="min-height:30px;padding:3px 8px;font-size:.84rem;text-align:left">${esc(r.m.l)}</button></td><td class="num">${r.f}</td>
+          <td style="min-width:120px"><div style="display:flex;gap:6px;align-items:center">${bar(r.n ? r.cu / r.n : 0)}<span class="num" style="font-size:.8rem">${r.cu}/${r.n}</span></div></td><td class="num">${r.ac}</td>${fin ? `<td class="num">${fmtN(r.rec)}</td><td class="num">${fmtN(r.dep)}</td>` : ""}<td class="num">${avecAffectation(r.m) ? r.j : "—"}</td></tr>`).join("")}</tbody></table></div>
+        ${fin && c.ops.some(o => !o.pilote) ? `<p class="sub2" style="margin:8px 0 0">${plural(c.ops.filter(o => !o.pilote).length, "opération")} de la période sans commission ni poste : rattachez-les depuis le bilan d'une commission.</p>` : ""}</div>
     </div>
-  </div></section>`;
+  </div>`}</section>`;
 }
 function openMandat(){
   if (!CAN()) return;
@@ -2951,6 +2954,74 @@ function openMandat(){
     try { await Store.putConfig({ ...S.config, debutMandat:a, finMandat:b, installation:i }); S.config = { ...S.config, debutMandat:a, finMandat:b, installation:i }; journal("Paramètres", `Mandat du bureau : du ${fmtDate(a)} au ${fmtDate(b)}${i ? `, installation le ${fmtDate(i)}` : ""}.`); closeLayer(); toast("Dates du mandat enregistrées."); render(); } catch(x) { err(errText(x)); } };
 }
 document.addEventListener("change", e => { const id = e.target && e.target.id; if (id === "bd1" || id === "bd2") { S.filters[id] = e.target.value; render(); } });
+
+/* ---------- bilan d'une commission ou d'un poste sur la periode ---------- */
+function donneesBilanModule(m, d1, d2, c){
+  const L = modActions(m), inP = c.inP;
+  const faites = L.filter(a => a.statut === "Réalisée" && inP(a.realiseLe)), dues = L.filter(a => inP(echeanceAction(a)));
+  const tenues = dues.filter(a => a.statut === "Réalisée" && dayOf(a.realiseLe) <= echeanceAction(a)), cumul = L.filter(a => a.statut === "Réalisée" && dayOf(a.realiseLe) && dayOf(a.realiseLe) <= d2).length;
+  const retard = L.filter(a => { const e = echeanceAction(a); return e && e < d2 && !(a.statut === "Réalisée" && dayOf(a.realiseLe) && dayOf(a.realiseLe) <= d2); });
+  const acts = M("activites").filter(a => piloteActivite(a) === m.k && inP(a.date)).sort((x, y) => dayOf(x.date).localeCompare(dayOf(y.date)));
+  const ops = c.ops.filter(o => o.pilote === m.k).sort((x, y) => dayOf(x.date).localeCompare(dayOf(y.date)));
+  const rec = ops.filter(o => o.sens === "recette").reduce((s, o) => s + +o.montant, 0), dep = ops.filter(o => o.sens === "depense").reduce((s, o) => s + +o.montant, 0);
+  const aVenir = L.filter(a => a.statut !== "Réalisée" && echeanceAction(a) > d2).sort((x, y) => echeanceAction(x).localeCompare(echeanceAction(y))).slice(0, 5);
+  return { L, faites, dues, tenues, cumul, retard, acts, ops, rec, dep, aVenir, part:acts.reduce((s, a) => s + (+a.hommes || 0) + (+a.femmes || 0), 0), fem:acts.reduce((s, a) => s + (+a.femmes || 0), 0), D:modDirigeants(m), J:modAffectes(m) };
+}
+function corpsBilanModule(m, p, c, fin){
+  const x = donneesBilanModule(m, p.d1, p.d2, c), kpi = (cls, lab, v, h) => `<div class="kpi ${cls}"><span class="lab">${lab}</span><span class="val num">${v}</span><span class="hint">${h}</span></div>`;
+  const sansPil = fin ? c.ops.filter(o => !o.pilote) : [];
+  const ligneA = a => `<tr><td style="min-width:220px;font-size:.88rem">${esc(a.action)}</td><td style="white-space:nowrap" class="num">${echeanceAction(a) ? fmtDate(echeanceAction(a)) : esc(a.echeanceLib || "")}</td><td><span class="chip ${enRetard(a) ? "bad" : ASTAT_CHIP[a.statut || "À faire"]}">${esc(etatAction(a))}</span>${a.realiseLe ? `<div class="sub2 num">${fmtDate(a.realiseLe)}</div>` : ""}</td></tr>`;
+  return `<div class="kpis">
+    ${kpi("lag", "Actions réalisées", x.faites.length, `${x.cumul}/${x.L.length} du plan du module`)}
+    ${kpi("", "Échéances tenues", x.dues.length ? `${x.tenues.length}/${x.dues.length}` : "—", x.retard.length ? `<b style="color:var(--bad)">${x.retard.length} en retard</b>` : "aucune en retard")}
+    ${kpi("ocre", "Activités menées", x.acts.length, `${fmtN(x.part)} participations · ${fmtN(x.fem)} filles`)}
+    ${fin ? kpi("nuit", "Recettes − dépenses", fmtN(x.rec - x.dep), `${fmtF(x.rec)} reçus · ${fmtF(x.dep)} dépensés`) : kpi("nuit", "Équipe", `${x.D.filter(b => !b.vacant).length}/${x.D.length}`, "postes pourvus")}
+  </div>
+  <div class="grid2"><div style="display:grid;gap:16px;align-content:start">
+    <div class="panel"><h3>Actions réalisées sur la période</h3>${x.faites.length ? `<div class="table-wrap"><table><thead><tr><th>Action</th><th>Échéance</th><th>État</th></tr></thead><tbody>${x.faites.map(ligneA).join("")}</tbody></table></div>` : `<p class="muted-p">Aucune action réalisée sur la période.</p>`}</div>
+    <div class="panel"><h3>Actions en retard</h3>${x.retard.length ? `<div class="table-wrap"><table><thead><tr><th>Action</th><th>Échéance</th><th>État</th></tr></thead><tbody>${x.retard.map(ligneA).join("")}</tbody></table></div>` : `<p class="muted-p">Aucune action en retard${S.config.installation ? "" : " (date d'installation à saisir)"}.</p>`}</div>
+    <div class="panel"><h3>Prochaines échéances</h3>${x.aVenir.length ? `<div class="table-wrap"><table><tbody>${x.aVenir.map(ligneA).join("")}</tbody></table></div>` : `<p class="muted-p">Aucune échéance à venir.</p>`}</div>
+  </div><div style="display:grid;gap:16px;align-content:start">
+    <div class="panel"><h3>Activités de la période</h3>${x.acts.length ? `<div class="jlist">${x.acts.map(a => `<div class="jrow"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span><span>${esc(a.titre || "")}${(+a.hommes || 0) + (+a.femmes || 0) ? ` · ${(+a.hommes || 0) + (+a.femmes || 0)} participants` : ""}</span><time>${fmtDate(a.date)}</time></div>`).join("")}</div>` : `<p class="muted-p">Aucune activité sur la période.</p>`}</div>
+    ${fin ? `<div class="panel"><h3>Recettes et dépenses rattachées</h3>${x.ops.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Montant</th></tr></thead><tbody>${x.ops.map(o => `<tr><td class="num">${fmtDate(o.date)}</td><td style="font-size:.88rem">${esc(o.libelle)}${CAN() ? ` <button class="btn ghost" data-oppil="${esc(o.id)}" style="min-height:26px;padding:2px 6px;font-size:.78rem">Changer</button>` : ""}</td><td class="num" style="color:${o.sens === "recette" ? "var(--ok)" : "var(--bad)"}">${o.sens === "recette" ? "+" : "−"}${fmtN(o.montant)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted-p">Aucune opération rattachée sur la période.</p>`}
+      ${CAN() && sansPil.length ? `<details style="margin-top:10px"><summary class="sub2" style="cursor:pointer">${plural(sansPil.length, "opération")} de la période sans commission ni poste</summary><div class="table-wrap" style="margin-top:6px"><table><tbody>${sansPil.map(o => `<tr><td class="num">${fmtDate(o.date)}</td><td style="font-size:.88rem">${esc(o.libelle)}</td><td class="num">${o.sens === "recette" ? "+" : "−"}${fmtN(o.montant)}</td><td><button class="btn ghost" data-oppil="${esc(o.id)}" data-oppilv="${esc(m.k)}">Rattacher ici</button></td></tr>`).join("")}</tbody></table></div></details>` : ""}</div>` : ""}
+    <div class="panel"><h3>Équipe</h3><div class="table-wrap"><table><tbody>${x.D.map(b => `<tr><td style="font-size:.88rem">${esc(b.poste)}</td><td style="font-size:.88rem"><b style="font-weight:600">${nomOuVacant(b.nom)}</b></td></tr>`).join("")}</tbody></table></div>${avecAffectation(m) ? `<p class="sub2" style="margin:8px 0 0">${plural(x.J.length, "jeune")} affecté${x.J.length > 1 ? "s" : ""} au module.</p>` : ""}</div>
+  </div></div>`;
+}
+function rattacherOperation(id, k){
+  const o = S.mod.operations.get(id); if (!o || !CAN()) return;
+  const enr = async v => { await Store.putDoc("operations", { ...o, pilote:v }); journal("Finances", `Opération ${o.num} (${o.libelle}) rattachée à : ${modLabel(v) || "aucune commission"}.`); };
+  if (k) { enr(k).then(() => toast("Opération rattachée.")).catch(e => toast(errText(e))); return; }
+  const err = sheet("fOpPil", `Opération ${esc(o.num || "")}`, `<p class="full" style="margin:0">${esc(o.libelle)} · ${fmtF(o.montant)} · ${fmtDate(o.date)}</p>` + fld("Commission ou poste concerné", selPilote("opPil", o.pilote || ""), "full"));
+  $("#fOpPil").onsubmit = async ev => { ev.preventDefault(); try { await enr(val("opPil")); closeLayer(); toast("Enregistré."); } catch(x) { err(errText(x)); } };
+}
+async function genererBilanModule(m, p){
+  const prog = progress(`Bilan — ${modLabel(m.k)}`);
+  try {
+    const jsPDF = await loadPDF(), doc = new jsPDF({ unit:"mm", format:"a4" }), W = 210, MG = 14, NAVY = [22, 50, 74], LAG = [13, 92, 99], OCRE = [184, 106, 18], INK = [19, 37, 43], MUTED = [91, 110, 114];
+    const c = chiffresBilan(p.d1, p.d2), x = donneesBilanModule(m, p.d1, p.d2, c), fin = allowed("finances"), village = S.config.village || "Assomlan";
+    const per = p.d1 === p.d2 ? `le ${fmtDate(p.d1)}` : `du ${fmtDate(p.d1)} au ${fmtDate(p.d2)}`;
+    let y = 0; const txt = (s, X, Y, o = {}) => { doc.setFont("helvetica", o.b ? "bold" : "normal"); doc.setFontSize(o.s || 10); doc.setTextColor(...(o.c || INK)); doc.text(String(s), X, Y); };
+    const table = (h, body, color) => { doc.autoTable({ startY:y, margin:{ left:MG, right:MG }, head:[h], body, theme:"grid", styles:{ font:"helvetica", fontSize:8, cellPadding:1.5, textColor:INK }, headStyles:{ fillColor:color || LAG, textColor:255 } }); y = doc.lastAutoTable.finalY + 6; };
+    const section = t => { if (y > 260) { doc.addPage(); y = 18; } txt(t, MG, y, { s:12, b:true, c:NAVY }); y += 4; };
+    doc.setFillColor(...NAVY); doc.rect(0, 0, W, 34, "F");
+    txt(`Bilan de gestion — ${modLabel(m.k)}`, MG, 15, { s:15, b:true, c:[255, 255, 255] });
+    txt(`Jeunesse ${de(village)}${village} · ${p.l} : ${per}`, MG, 23, { s:10, c:[220, 230, 235] });
+    txt(`Édité le ${new Date().toLocaleDateString("fr-FR")} par ${S.session.nom}`, MG, 29, { s:8.5, c:[200, 212, 220] });
+    y = 44; section("Synthèse");
+    table(["Indicateur", "Valeur"], [["Actions réalisées sur la période", String(x.faites.length)], ["Plan du module réalisé au " + fmtDate(p.d2), `${x.cumul} sur ${x.L.length}`], ["Échéances de la période tenues", x.dues.length ? `${x.tenues.length} sur ${x.dues.length}` : "—"], ["Actions en retard", String(x.retard.length)],
+      ["Activités menées", `${x.acts.length} (${fmtN(x.part)} participations, dont ${fmtN(x.fem)} filles)`], ...(fin ? [["Recettes rattachées", fmtF(x.rec)], ["Dépenses rattachées", fmtF(x.dep)]] : []), ...(avecAffectation(m) ? [["Jeunes affectés", String(x.J.length)]] : [])]);
+    section("Actions réalisées sur la période"); x.faites.length ? table(["Action", "Échéance", "Réalisée le"], x.faites.map(a => [a.action, echeanceAction(a) ? fmtDate(echeanceAction(a)) : a.echeanceLib || "", fmtDate(a.realiseLe)])) : (txt("Aucune.", MG, y + 2, { s:9, c:MUTED }), y += 8);
+    section("Actions en retard"); x.retard.length ? table(["Action", "Échéance", "État"], x.retard.map(a => [a.action, fmtDate(echeanceAction(a)), etatAction(a)]), [180, 35, 24]) : (txt("Aucune.", MG, y + 2, { s:9, c:MUTED }), y += 8);
+    section("Activités"); x.acts.length ? table(["Date", "Type", "Intitulé", "Participants"], x.acts.map(a => [fmtDate(a.date), a.type, a.titre || "", String((+a.hommes || 0) + (+a.femmes || 0) || "")]), OCRE) : (txt("Aucune.", MG, y + 2, { s:9, c:MUTED }), y += 8);
+    if (fin) { section("Recettes et dépenses"); x.ops.length ? table(["Date", "N°", "Libellé", "Recette", "Dépense"], x.ops.map(o => [fmtDate(o.date), o.num || "", o.libelle, o.sens === "recette" ? fmtN(o.montant) : "", o.sens === "depense" ? fmtN(o.montant) : ""]), NAVY) : (txt("Aucune opération rattachée.", MG, y + 2, { s:9, c:MUTED }), y += 8); }
+    section("Équipe"); table(["Fonction", "Nom"], x.D.map(b => [b.poste, b.vacant || !b.nom ? "À désigner" : b.nom]), NAVY);
+    prog("Enregistrement du fichier…");
+    const ok = await saveFile(`Bilan-${slugify(m.l)}-${p.d1}_${p.d2}.pdf`, doc.output("arraybuffer"), "application/pdf");
+    closeLayer(); if (ok) { toast("Bilan prêt."); journal("Export", `Bilan PDF de « ${modLabel(m.k)} » édité (${per}).`); }
+  } catch(e) { closeLayer(); toast(errText(e)); }
+}
+document.addEventListener("change", e => { if (e.target && e.target.id === "bmod") { S.filters.bmod = e.target.value; render(); } });
 
 const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","soutien","historique","parametres","administration"];
 function route(){ const h = location.hash.replace("#", ""); if (h === "modules" && S.view !== "modules") S.filters.mod = ""; S.view = VIEWS.includes(h) ? h : "tableau"; render(); window.scrollTo(0, 0); }
@@ -4729,7 +4800,9 @@ document.addEventListener("click", e => {
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.mod !== undefined) { S.filters.mod = t.dataset.mod; S.filters.tstat = ""; if (S.view !== "modules") go("modules"); else { render(); window.scrollTo(0, 0); } return; }
   if (t.dataset.bper) { S.filters.bper = t.dataset.bper; render(); return; }
-  if (t.id === "bilPdf") { const p = periodeBilan(); genererRapport(p.d1, p.d2, p.l); return; }
+  if (t.id === "bilPdf") { const p = periodeBilan(), m = MODK[S.filters.bmod]; if (m) genererBilanModule(m, p); else genererRapport(p.d1, p.d2, p.l); return; }
+  if (t.dataset.bmod) { S.filters.bmod = t.dataset.bmod; render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.oppil && CAN()) { rattacherOperation(t.dataset.oppil, t.dataset.oppilv); return; }
   if (t.id === "bilMandat" && CAN()) { openMandat(); return; }
   if (t.dataset.affecter && CAN()) { openAffecter(t.dataset.affecter); return; }
   if (t.dataset.desaff && CAN()) { retirerAffectation(t.dataset.desaff); return; }
