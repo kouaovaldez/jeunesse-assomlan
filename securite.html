@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Double authentification — Jeunesse d'Assomlan</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#F3F6F5;color:#13252B}
+main{max-width:560px;margin:32px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #D3DEDD;border-radius:16px;padding:22px;display:grid;gap:14px;margin-bottom:16px}
+h1{font-size:1.5rem;margin:0}h2{font-size:1.15rem;margin:0}
+label{display:grid;gap:6px;font-weight:600}
+input{font:16px system-ui;padding:10px 12px;border:1px solid #D3DEDD;border-radius:10px;min-height:44px}
+button{font:600 16px system-ui;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:#0D5C63;color:#fff;cursor:pointer}
+button.l{background:#fff;color:#13252B;border:1px solid #D3DEDD}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #E6A04A;outline-offset:2px}
+.msg{font-weight:600;margin:0;color:#A3261A}.ok{color:#1E7A4A}
+.cle{font:700 1.15rem monospace;letter-spacing:.06em;word-break:break-all;background:#F3F6F5;padding:10px;border-radius:10px}
+.note{font-size:.92rem;color:#5A6B70;margin:0}
+#qr{justify-self:center;background:#fff;padding:8px}
+ol{margin:0;padding-left:20px}li{margin:4px 0}
+</style>
+</head>
+<body><main>
+<div class="card">
+<h1>Double authentification</h1>
+<p class="note">Pour les comptes du bureau. Après le mot de passe, la plateforme demandera le code à 6 chiffres affiché par une application d'authentification (Google Authenticator, Microsoft Authenticator…) sur votre téléphone.</p>
+</div>
+
+<form class="card" id="fLogin">
+<h2>1. Connectez-vous</h2>
+<label>Identifiant<input id="id" autocomplete="username" autocapitalize="none" required></label>
+<label>Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label>
+<button id="go">Se connecter</button>
+<p class="msg" id="lmsg" role="alert"></p>
+</form>
+
+<div class="card" id="vEtat" hidden></div>
+
+<div class="card" id="vAjout" hidden>
+<h2>2. Ajoutez le compte dans l'application</h2>
+<ol>
+<li>Installez Google Authenticator (ou une autre application d'authentification) sur votre téléphone.</li>
+<li>Dans l'application, touchez « + », puis « Scanner un code QR », et scannez le code ci-dessous. Sur le téléphone lui-même, touchez plutôt le lien sous le code.</li>
+<li>Recopiez la clé sur papier et rangez-la en lieu sûr : elle permet de réinstaller le code sur un nouveau téléphone.</li>
+</ol>
+<div id="qr"></div>
+<a id="lien" href="#">Ouvrir dans l'application d'authentification (sur ce téléphone)</a>
+<div><span class="note">Clé à recopier et garder :</span><div class="cle" id="cle"></div></div>
+<form id="fCode" style="display:grid;gap:12px">
+<h2>3. Saisissez le code affiché</h2>
+<label>Nom de cet appareil<input id="nom" value="Mon téléphone" maxlength="40"></label>
+<label>Code à 6 chiffres<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+<button id="cgo">Activer</button>
+<p class="msg" id="cmsg" role="alert"></p>
+</form>
+</div>
+<p class="note" style="text-align:center"><a href="./" style="color:inherit">Retour à la plateforme</a></p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="fb.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const ERR = { UNVERIFIED_EMAIL:"La double authentification n'est pas encore activée pour ce compte dans Firebase (étape Cloud Shell à faire).", OPERATION_NOT_ALLOWED:"La double authentification n'est pas encore activée dans le projet Firebase (étape Cloud Shell à faire).", INVALID_MFA_PENDING_CREDENTIAL:"Délai dépassé : recommencez." };
+const msgErr = x => { const t = String((x && (x.message || x.code)) || ""); for (const k in ERR) if (t.includes(k)) return ERR[k]; return /INVALID_CODE|code/i.test(t) ? "Code incorrect : attendez le code suivant et réessayez." : "Erreur : " + t; };
+let ident = "", info = null;
+if (!window.FB || !window.FB_MFA) { $("lmsg").textContent = "Service indisponible."; $("go").disabled = true; }
+
+$("fLogin").addEventListener("submit", async e => {
+  e.preventDefault(); $("lmsg").textContent = ""; $("go").disabled = true;
+  ident = $("id").value.trim().toLowerCase();
+  const ok = await FB.login(ident, $("pw").value);
+  $("go").disabled = false; $("pw").value = "";
+  if (!ok) { $("lmsg").textContent = "Identifiant, mot de passe ou code incorrect (ou compte qui n'est pas du bureau)."; return; }
+  $("fLogin").hidden = true; etat();
+});
+
+function etat(){
+  const u = firebase.auth().currentUser; if (!u) return;
+  const F = (u.multiFactor.enrolledFactors || []).filter(f => f.factorId === "totp");
+  $("vEtat").hidden = false;
+  $("vEtat").innerHTML = (F.length
+    ? `<h2 class="ok">Double authentification activée</h2><p class="note">Appareils enregistrés :</p>${F.map(f => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><span>${esc(f.displayName || "Appareil")} <span class="note">depuis le ${esc(new Date(f.enrollmentTime).toLocaleDateString("fr-FR"))}</span></span><button class="l" data-retirer="${esc(f.uid)}">Retirer</button></div>`).join("")}
+       <p class="note">Conseil : ajoutez un second appareil de secours (par exemple le téléphone d'une personne de confiance du bureau) et gardez la clé sur papier.</p>`
+    : `<h2>Double authentification désactivée</h2><p class="note">Activez-la pour que votre mot de passe seul ne suffise plus à ouvrir votre compte.</p>`)
+    + `<button id="ajout">${F.length ? "Ajouter un appareil de secours" : "Activer la double authentification"}</button><p class="msg" id="emsg" role="alert"></p>`;
+  $("ajout").onclick = demarrer;
+  document.querySelectorAll("[data-retirer]").forEach(b => b.onclick = async () => {
+    const f = F.find(x => x.uid === b.dataset.retirer); if (!f) return;
+    b.disabled = true;
+    try { await u.multiFactor.unenroll(f); await u.reload(); etat(); }
+    catch (x) { b.disabled = false; $("emsg").textContent = x && x.code === "auth/requires-recent-login" ? "Reconnectez-vous puis réessayez." : msgErr(x); }
+  });
+}
+
+async function demarrer(){
+  const u = firebase.auth().currentUser; $("emsg").textContent = ""; $("ajout").disabled = true;
+  try {
+    const s = await u.multiFactor.getSession();
+    info = (await FB_MFA.mfaRest("mfaEnrollment:start", { idToken:s.credential, totpEnrollmentInfo:{} })).totpSessionInfo;
+    const issuer = "Jeunesse d'Assomlan", url = `otpauth://totp/${encodeURIComponent(issuer + ":" + ident)}?secret=${info.sharedSecretKey}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
+    $("qr").innerHTML = ""; if (window.QRCode) new QRCode($("qr"), { text:url, width:200, height:200 }); else $("qr").textContent = "(code QR indisponible : utilisez la clé)";
+    $("lien").href = url; $("cle").textContent = info.sharedSecretKey.replace(/(.{4})/g, "$1 ").trim();
+    $("vAjout").hidden = false; $("code").focus();
+  } catch (x) { $("emsg").textContent = msgErr(x); }
+  $("ajout").disabled = false;
+}
+
+$("fCode").addEventListener("submit", async e => {
+  e.preventDefault(); $("cmsg").textContent = ""; const code = $("code").value.replace(/\D/g, "");
+  if (code.length !== 6 || !info) return;
+  $("cgo").disabled = true;
+  const u = firebase.auth().currentUser, nom = $("nom").value.trim() || "Mon téléphone";
+  try {
+    await u.multiFactor.enroll({ factorId:"totp", _process:(a, s, dn) => FB_MFA.mfaRest("mfaEnrollment:finalize", { idToken:s.credential, displayName:dn, totpVerificationInfo:{ sessionInfo:info.sessionInfo, verificationCode:code } }) }, nom);
+    await u.reload(); info = null; $("vAjout").hidden = true; $("code").value = ""; etat();
+    $("emsg").className = "msg ok"; $("emsg").textContent = "C'est activé. À la prochaine connexion, la plateforme vous demandera le code de l'application.";
+  } catch (x) { $("cmsg").textContent = msgErr(x); }
+  $("cgo").disabled = false;
+});
+}
+</script>
+</body>
+</html>

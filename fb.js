@@ -111,6 +111,51 @@ async function synchroCompte(c){
 
 /* ---- API exposee a la plateforme ---- */
 const attendre = ok => new Promise(res => { let n = 0; const t = setInterval(() => { if (ok() || ++n > 150) { clearInterval(t); res(); } }, 100); });
+  /* Double authentification (fil registre) : code à 6 chiffres d'une application d'authentification (TOTP).
+     Vérifié par Google à la connexion : sans le code, Firebase ne délivre aucun jeton. */
+  const MFA_API = "https://identitytoolkit.googleapis.com/v2/accounts/";
+  async function mfaRest(m, corps){
+    const r = await fetch(MFA_API + m + "?key=" + encodeURIComponent(CFG.apiKey), { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(corps) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error((j.error && j.error.message) || "Erreur " + r.status); e.code = "mfa/" + e.message; throw e; }
+    return j;
+  }
+  const assertionTotp = (enrollmentId, code) => ({ factorId:"totp",
+    _process:(a, session) => mfaRest("mfaSignIn:finalize", { mfaPendingCredential:session.credential, mfaEnrollmentId:enrollmentId, totpVerificationInfo:{ verificationCode:code } }) });
+  function demanderCode(message){
+    return new Promise(res => {
+      const d = document.createElement("div");
+      d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+      d.style.cssText = "position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:99999;padding:16px";
+      d.innerHTML = '<form style="background:#fff;color:#13252B;border-radius:16px;padding:22px;max-width:380px;width:100%;display:grid;gap:12px;font:16px system-ui,sans-serif">'
+        + '<b style="font-size:1.2rem">Code de l\'application</b><span>Ouvrez votre application d\'authentification et saisissez le code à 6 chiffres de « Jeunesse d\'Assomlan ».</span>'
+        + '<input inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="font:24px monospace;letter-spacing:.2em;padding:10px;border:1px solid #D3DEDD;border-radius:10px;min-height:44px">'
+        + '<span class="m" role="alert" style="color:#A3261A;font-weight:600"></span>'
+        + '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="n" style="font:600 16px system-ui;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid #D3DEDD;background:#fff">Annuler</button>'
+        + '<button style="font:600 16px system-ui;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:#0D5C63;color:#fff">Valider</button></div></form>';
+      document.body.appendChild(d);
+      const f = d.querySelector("form"), i = d.querySelector("input");
+      d.querySelector(".m").textContent = message || ""; i.focus();
+      const fin = v => { d.remove(); res(v); };
+      d.querySelector(".n").onclick = () => fin(null);
+      f.onsubmit = e => { e.preventDefault(); const v = i.value.replace(/\D/g, ""); if (v.length === 6) fin(v); };
+    });
+  }
+  async function connexionAvecCode(a, email, pwd){
+    try { return await a.signInWithEmailAndPassword(email, pwd); }
+    catch(e) {
+      if (!e || e.code !== "auth/multi-factor-auth-required" || !e.resolver) throw e;
+      const h = e.resolver.hints.find(x => x.factorId === "totp") || e.resolver.hints[0];
+      let msg = "";
+      for (let essai = 0; essai < 5; essai++) {
+        const code = await demanderCode(msg); if (!code) throw { code:"auth/annule" };
+        try { return await e.resolver.resolveSignIn(assertionTotp(h.uid, code)); }
+        catch(x) { const t = String((x && (x.code || x.message)) || ""); if (/PENDING_CREDENTIAL|expired/i.test(t)) throw x; msg = "Code incorrect. Attendez le code suivant et réessayez."; }
+      }
+      throw { code:"auth/too-many-requests" };
+    }
+  }
+  window.FB_MFA = { mfaRest, connexionAvecCode };
 window.FB = {
   /* Espace « Ma situation » des jeunes : code a usage unique donne par le bureau.
      Chaque code = un compte Firebase neuf, SANS document membres (aucun acces aux registres), dont le mot de passe est le code. */
@@ -130,7 +175,7 @@ window.FB = {
     try {
       if (user) { await auth.signOut(); user = null; }
       const { email } = await emailDe(ident);
-      const cred = await auth.signInWithEmailAndPassword(email, pwd);
+      const cred = await connexionAvecCode(auth, email, pwd);
       user = cred.user;
       const m = await fs.doc("membres/" + user.uid).get();
       if (!m.exists) { await auth.signOut(); user = null; rebrancher(); return false; }
