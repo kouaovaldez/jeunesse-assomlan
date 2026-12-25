@@ -314,6 +314,11 @@ body.locked .site-foot{margin-top:0}
   .hero.hero-ph{background:linear-gradient(0deg,rgba(15,43,69,.96) 0%,rgba(15,43,69,.82) 50%,rgba(15,43,69,.25) 100%),var(--hero-img) center 30%/cover no-repeat!important;min-height:340px}
   .kpi .val{font-size:1.8rem!important}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--inst:#0B1F33;--line:#2A4652}}
+.partage{display:inline-flex;gap:8px;flex-wrap:wrap}.partage .btn svg{width:17px;height:17px}
+.btn.wa,.hero .btn.wa{background:#1F8F4E;border-color:#1F8F4E;color:#fff}.btn.wa:hover{background:#18763F;border-color:#18763F}
+.auth-share{display:flex;justify-content:center;margin-top:4px}.auth-share .btn{flex:1 1 180px}
+.sf-share{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 16px 14px}.sf-share .btn:not(.wa){background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+@media (max-width:680px){.hero-share{width:100%}.hero-share .btn{flex:1 1 0}}
 </style>
 </head><body>
 <title>Jeunesse d'Assomlan</title>
@@ -903,7 +908,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
     <div class="sf-col"><h4>Pour les jeunes</h4><a href="ma-situation.html">Ma situation</a><a href="mon-cv.html">Mon CV</a><a href="#evenements">Événements</a><a href="#magazine">Magazine</a></div>
     <div class="sf-col"><h4>La jeunesse</h4><a href="#bureau">Bureau</a><a href="#programme">Programme</a><a href="#phototheque">Photothèque</a><a href="securite.html">Sécurité des comptes</a></div>
     <div class="sf-col"><h4>Confidentialité</h4><p>Les données du recensement, les CV et les fiches d'élèves ne sont jamais publiés. Ils ne sont visibles que des comptes autorisés.</p></div>
-  </div><div class="sf-bot">© <span id="sfAn"></span> Jeunesse d'Assomlan · Assomlan, Côte d'Ivoire</div></footer>
+  </div><div class="sf-share"><button type="button" class="btn" data-copylien="1">Copier le lien du site</button><button type="button" class="btn wa" data-walien="1">Partager sur WhatsApp</button></div><div class="sf-bot">© <span id="sfAn"></span> Jeunesse d'Assomlan · Assomlan, Côte d'Ivoire</div></footer>
 </div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1180,7 +1185,7 @@ function renderAuth(){
     <div class="auth-side"><div class="auth-stack">${DIAPO.length ? `<div class="auth-mark">${logo.replace('width="54" height="54"', 'width="44" height="44"')}<div><b>Jeunesse ${esc(de(v) + v)}</b><span>Travail — Honneur — Unité</span></div></div>` : ""}<div class="auth-card" id="authCard">
     <div class="auth-head"><div><h2>${mode === "setup" ? "Bienvenue" : "Bon retour"}</h2><p>${mode === "setup" ? "Mise en service de la plateforme" : "Identifiez-vous pour accéder à votre espace"}</p></div></div>
     <h3>${mode === "setup" ? "Configuration de la plateforme" : "Connexion"}</h3>${body}
-    <div class="auth-roles"><span><b>Administrateurs</b> : accès à toutes les fonctionnalités.</span><span><b>Utilisateurs</b> : fonctionnalités secondaires attribuées par le président, les vice-présidents ou le secrétaire général.</span><span><b>Commissaires aux comptes</b> : consultation de tous les états et de l'historique.</span></div>
+    ${partageHtml("auth-share")}<div class="auth-roles"><span><b>Administrateurs</b> : accès à toutes les fonctionnalités.</span><span><b>Utilisateurs</b> : fonctionnalités secondaires attribuées par le président, les vice-présidents ou le secrétaire général.</span><span><b>Commissaires aux comptes</b> : consultation de tous les états et de l'historique.</span></div>
   </div></div></div></div></section>`;
   const f = $("#lgId") || $("#suNom"); if (f) f.focus();
 }
@@ -1807,7 +1812,7 @@ function vProgramme(){
   const groupes = DELAI_ORDRE.map(g => [g, Ef.filter(e => delaiLabel(e) === g)]).filter(([, l]) => l.length);
   return `<section class="view">
   <div class="view-head"><div><h2>Programme « Assomlan d'abord »</h2><p>« Ne nous croyez pas sur parole : jugez-nous sur nos actes. » Chaque engagement de campagne et chaque objectif est suivi ici ; les réalisations constatées dans la plateforme sont reconnues automatiquement.</p></div>
-    <div class="actions">${canDownload() && role() !== "utilisateur" ? `<button class="btn" data-rapport="1">${ICON.pdf} Rapport de gestion (PDF)</button>` : ""}</div></div>
+    <div class="actions">${partageHtml("hero-share")}${canDownload() && role() !== "utilisateur" ? `<button class="btn" data-rapport="1">${ICON.pdf} Rapport de gestion (PDF)</button>` : ""}</div></div>
   ${!S.config.installation ? `<div class="banner local"><b>Date d'installation du bureau à renseigner.</b> Les échéances « 30 jours, 60 jours, 100 jours, un an, six mois » se calculent à partir de cette date.${CAN() ? ` <label class="pick" style="gap:6px"><input type="date" id="instDate" class="field" style="width:auto"><button class="btn" id="btnInst">Enregistrer</button></label>` : ""}</div>` : ""}
   <div class="kpis">
     <div class="kpi ocre"><span class="lab">Engagements tenus</span><span class="val num">${bp.realises}/${bp.nE}</span><span class="hint">${bp.nE ? Math.round(100 * bp.realises / bp.nE) : 0} % des engagements datés</span></div>
@@ -4191,6 +4196,23 @@ function vTableauCommission(){
   </div></section>`;
 }
 function photoHero(){ const L = photos().filter(p => p.fixe && !p.affiche); return (L.find(p => p.id === "FX-noel-11") || L.find(p => /noel-(03|07|09|10|12)/.test(p.f || "")) || L[0] || {}).src || ""; }
+const lienSite = () => location.origin + location.pathname.replace(/[^/]*$/, "");
+const ICO_LIEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>`;
+const ICO_WA = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>`;
+const partageHtml = (cls = "") => `<span class="partage ${cls}"><button type="button" class="btn" data-copylien="1">${ICO_LIEN} Copier le lien du site</button><button type="button" class="btn wa" data-walien="1">${ICO_WA} Partager sur WhatsApp</button></span>`;
+async function copierLien(){
+  const u = lienSite(); let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(u); ok = true; } } catch(e) {}
+  if (!ok) { const t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(t); t.select(); t.setSelectionRange(0, u.length);
+    try { ok = document.execCommand("copy"); } catch(e) {} t.remove(); }
+  if (ok) toast("Lien copié : " + u);
+  else { $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="lkT"><div class="sheet" style="max-width:480px"><header><h3 id="lkT">Lien du site</h3></header><div class="form-body"><p style="margin:0 0 8px">Appuyez longuement sur le lien puis choisissez « Copier ».</p><input id="lkI" readonly value="${esc(u)}" style="width:100%"></div><footer><button type="button" class="btn primary" data-close="1">Fermer</button></footer></div></div>`;
+    $("#layer [data-close]").onclick = closeLayer; const i = $("#lkI"); i.focus(); i.select(); }
+}
+function partagerWhatsApp(){
+  const u = lienSite(), msg = `Jeunesse d'Assomlan — Travail, Honneur, Unité.\nRetrouvez notre site : ${u}`;
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
 function vTableau(){
   if (role() === "commission") return vTableauCommission();
   const J = all(), act = list("actif"), cho = list("chomage"), B = bins(), c = charges();
@@ -4201,7 +4223,7 @@ function vTableau(){
   const dist = {}; mentorsEligibles().forEach(j => { const n = charge(j.id); dist[n] = (dist[n] || 0) + 1; });
   return `<section class="view">
   <div class="hero${photoHero() ? " hero-ph" : ""}" ${photoHero() ? `style="--hero-img:url('${esc(photoHero())}')"` : ""}><div><span class="eyebrow">${esc(new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" }))}</span><h2>Bonjour, ${esc((S.session.nom || "").split(/\s+/).slice(-1)[0] || "")}</h2><p>Situation de la jeunesse ${esc(de(S.config.village || "Assomlan") + (S.config.village || "Assomlan"))} à ce jour : ${plural(J.length, "jeune")} recensé${J.length > 1 ? "s" : ""}, ${plural(B.length, "binôme")} de mentorat${S.mod.eleves.size ? `, ${plural(S.mod.eleves.size, "élève")} en soutien scolaire` : ""}.</p></div>
-    <div class="actions">${canDownload() && role() !== "utilisateur" ? `<button class="btn" data-rapport="1">${ICON.pdf} Rapport de gestion (PDF)</button>` : ""}${canDownload() && S.jeunes.size ? `<button class="btn" data-pdf="1">${ICON.pdf} Liste PDF des jeunes</button>` : ""}<button class="btn draw" data-go="tirage">${ICON.dice} Aller au tirage</button></div></div>
+    <div class="actions">${partageHtml("hero-share")}${canDownload() && role() !== "utilisateur" ? `<button class="btn" data-rapport="1">${ICON.pdf} Rapport de gestion (PDF)</button>` : ""}${canDownload() && S.jeunes.size ? `<button class="btn" data-pdf="1">${ICON.pdf} Liste PDF des jeunes</button>` : ""}<button class="btn draw" data-go="tirage">${ICON.dice} Aller au tirage</button></div></div>
   <div class="kpis">
     <div class="kpi"><span class="lab">Jeunes recensés</span><span class="val num">${J.length}</span><span class="hint">${hors ? plural(hors, "jeune") + " hors tranche 15–45 ans" : "tous âgés de 15 à 45 ans"}</span></div>
     <div class="kpi nuit"><span class="lab">En activité</span><span class="val num">${act.length}</span><span class="hint">mentors potentiels</span></div>
@@ -5867,6 +5889,8 @@ function majSync(){
 /* ---------------- evenements ---------------- */
 document.addEventListener("click", e => {
   const t = e.target.closest("button, a, tr.rowlink"); if (!t) return;
+  if (t.dataset.copylien) { copierLien(); return; }
+  if (t.dataset.walien) { partagerWhatsApp(); return; }
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.mod !== undefined) { S.filters.mod = t.dataset.mod; S.filters.tstat = ""; if (S.view !== "modules") go("modules"); else { render(); window.scrollTo(0, 0); } return; }
   if (t.dataset.phadd !== undefined && CAN()) { openAjoutPhotos(t.dataset.phadd); return; }
