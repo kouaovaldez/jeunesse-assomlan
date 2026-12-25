@@ -4,25 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Double authentification — Jeunesse d'Assomlan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#F3F6F5;color:#13252B}
+body{margin:0;font:16px/1.5 "Source Sans 3",system-ui,sans-serif;background:#F3F6F5;color:#13252B}
 main{max-width:560px;margin:32px auto;padding:0 16px}
-.card{background:#fff;border:1px solid #D3DEDD;border-radius:16px;padding:22px;display:grid;gap:14px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #D3DEDD;border-radius:6px;padding:22px;display:grid;gap:14px;margin-bottom:16px}
 h1{font-size:1.5rem;margin:0}h2{font-size:1.15rem;margin:0}
 label{display:grid;gap:6px;font-weight:600}
-input{font:16px system-ui;padding:10px 12px;border:1px solid #D3DEDD;border-radius:10px;min-height:44px}
-button{font:600 16px system-ui;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:#0D5C63;color:#fff;cursor:pointer}
+input{font:16px system-ui;padding:10px 12px;border:1px solid #D3DEDD;border-radius:3px;min-height:44px}
+button{font:600 16px system-ui;min-height:44px;padding:8px 16px;border:0;border-radius:3px;background:#0D5C63;color:#fff;cursor:pointer}
 button.l{background:#fff;color:#13252B;border:1px solid #D3DEDD}
 button:disabled{opacity:.5}
 :focus-visible{outline:3px solid #E6A04A;outline-offset:2px}
 .msg{font-weight:600;margin:0;color:#A3261A}.ok{color:#1E7A4A}
-.cle{font:700 1.15rem monospace;letter-spacing:.06em;word-break:break-all;background:#F3F6F5;padding:10px;border-radius:10px}
+.cle{font:700 1.15rem monospace;letter-spacing:.06em;word-break:break-all;background:#F3F6F5;padding:10px;border-radius:3px}
 .note{font-size:.92rem;color:#5A6B70;margin:0}
 #qr{justify-self:center;background:#fff;padding:8px}
 ol{margin:0;padding-left:20px}li{margin:4px 0}
+/* Charte commune (ONU) */
+.bandeau{background:#0F2B45;color:#fff;border-bottom:3px solid #0D5C63}
+.bandeau .marque{font:700 13px/1.2 Roboto,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bandeau .devise{font:500 13px/1.2 Roboto,system-ui,sans-serif;color:#F2C58A;margin-top:2px}
+h1,h2{font-family:Roboto,system-ui,sans-serif;font-weight:700}
+.card h2::before,.card > h1::before{content:"";display:block;width:44px;height:4px;background:#0D5C63;margin-bottom:10px}
+footer.pied{background:#0F2B45;color:#D7E3EC;padding:20px 16px;text-align:center;font:14px/1.5 Roboto,system-ui,sans-serif}
+footer.pied a{color:#F2C58A}
+.bandeau .w{max-width:560px;margin:0 auto;padding:16px}
 </style>
 </head>
-<body><main>
+<body>
+<header class="bandeau"><div class="w"><div class="marque">Jeunesse d'Assomlan</div><div class="devise">Travail — Honneur — Unité</div></div></header>
+<main>
 <div class="card">
 <h1>Double authentification</h1>
 <p class="note">Pour les comptes du bureau. Après le mot de passe, la plateforme demandera le code à 6 chiffres affiché par une application d'authentification (Google Authenticator, Microsoft Authenticator…) sur votre téléphone.</p>
@@ -56,8 +68,8 @@ ol{margin:0;padding-left:20px}li{margin:4px 0}
 <p class="msg" id="cmsg" role="alert"></p>
 </form>
 </div>
-<p class="note" style="text-align:center"><a href="./" style="color:inherit">Retour à la plateforme</a></p>
 </main>
+<footer class="pied">Jeunesse d'Assomlan · Travail — Honneur — Unité<br><a href="./">Retour à la plateforme</a></footer>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>

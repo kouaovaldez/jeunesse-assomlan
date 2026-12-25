@@ -127,12 +127,12 @@ const attendre = ok => new Promise(res => { let n = 0; const t = setInterval(() 
       const d = document.createElement("div");
       d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
       d.style.cssText = "position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:99999;padding:16px";
-      d.innerHTML = '<form style="background:#fff;color:#13252B;border-radius:16px;padding:22px;max-width:380px;width:100%;display:grid;gap:12px;font:16px system-ui,sans-serif">'
-        + '<b style="font-size:1.2rem">Code de l\'application</b><span>Ouvrez votre application d\'authentification et saisissez le code à 6 chiffres de « Jeunesse d\'Assomlan ».</span>'
-        + '<input inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="font:24px monospace;letter-spacing:.2em;padding:10px;border:1px solid #D3DEDD;border-radius:10px;min-height:44px">'
+      d.innerHTML = '<form style="background:#fff;color:#13252B;border-radius:6px;padding:22px;max-width:380px;width:100%;display:grid;gap:12px;font:16px system-ui,sans-serif">'
+        + '<b style="font:700 1.2rem Roboto,system-ui,sans-serif">Code de l\'application</b><span>Ouvrez votre application d\'authentification et saisissez le code à 6 chiffres de « Jeunesse d\'Assomlan ».</span>'
+        + '<input inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="font:24px monospace;letter-spacing:.2em;padding:10px;border:1px solid #D3DEDD;border-radius:3px;min-height:44px">'
         + '<span class="m" role="alert" style="color:#A3261A;font-weight:600"></span>'
-        + '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="n" style="font:600 16px system-ui;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid #D3DEDD;background:#fff">Annuler</button>'
-        + '<button style="font:600 16px system-ui;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:#0D5C63;color:#fff">Valider</button></div></form>';
+        + '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="n" style="font:600 16px system-ui;min-height:44px;padding:8px 16px;border-radius:3px;border:1px solid #D3DEDD;background:#fff">Annuler</button>'
+        + '<button style="font:600 16px system-ui;min-height:44px;padding:8px 16px;border-radius:3px;border:0;background:#0D5C63;color:#fff">Valider</button></div></form>';
       document.body.appendChild(d);
       const f = d.querySelector("form"), i = d.querySelector("input");
       d.querySelector(".m").textContent = message || ""; i.focus();

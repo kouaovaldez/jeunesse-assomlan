@@ -4,45 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ma situation — Jeunesse d'Assomlan</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 :root{--lagune:#0D5C63;--nuit:#16324A;--ocre:#E6A04A;--bg:#F3F6F5;--card:#fff;--fg:#13252B;--mut:#5A6B70;--line:#D3DEDD;--ok:#1E7A4A;--okbg:#DDF1E5;--bad:#A3261A;--badbg:#F8DEDA}
 @media(prefers-color-scheme:dark){:root{--bg:#0F1E26;--card:#16303B;--fg:#EAF2F1;--mut:#A8BBBF;--line:#2A4652;--ok:#5ED394;--okbg:#18392A;--bad:#FF9C8F;--badbg:#45221D}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
-header{background:var(--lagune);color:#fff;padding:20px 16px 56px}
+header{background:#0F2B45;color:#fff;padding:20px 16px 56px;border-bottom:3px solid var(--lagune)}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+h1,h2{font-family:Roboto,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.15}
 h1{font-size:clamp(26px,6vw,36px)}
-header p{margin:4px 0 0;color:#CFE6E4}
+header p{margin:4px 0 0;color:#D7E3EC}
 .w{max-width:640px;margin:0 auto}
 main{padding:0 16px 32px;margin-top:-40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:16px}
 label{display:grid;gap:6px;font-weight:600;margin-bottom:12px}
-input{font:16px "Source Sans 3",system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--card);color:var(--fg)}
-button{font:700 16px "Source Sans 3",system-ui;min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:var(--lagune);color:#fff;cursor:pointer}
+input{font:16px "Source Sans 3",system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:3px;min-height:44px;background:var(--card);color:var(--fg);border-radius:3px}
+button{font:700 16px "Source Sans 3",system-ui;min-height:44px;padding:8px 18px;border:0;border-radius:3px;background:var(--lagune);color:#fff;cursor:pointer}
 button.l{background:transparent;color:inherit;border:1px solid currentColor}
 button:disabled{opacity:.55}
 :focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
 .msg{font-weight:600;margin:8px 0 0;color:var(--bad)}
-.big{font-family:"Bricolage Grotesque",system-ui;font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05;margin:4px 0}
-.st{border-radius:14px;padding:16px 18px;margin:12px 0}
+.big{font-family:Roboto,system-ui,sans-serif;font-size:clamp(30px,8vw,44px);font-weight:700;line-height:1.05;margin:4px 0}
+.st{border-radius:6px;padding:16px 18px;margin:12px 0}
 .st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}
 .st p{margin:0;color:var(--fg)}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.kv div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.kv div{border:1px solid var(--line);border-radius:6px;padding:10px}
 .kv b{display:block;font-size:20px}.kv span{font-size:14px;color:var(--mut)}
 .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}
-.months span{text-align:center;padding:8px 2px;border-radius:8px;font-size:14px;font-weight:600}
+.months span{text-align:center;padding:8px 2px;border-radius:3px;font-size:14px;font-weight:600}
 .months .p{background:var(--okbg);color:var(--ok)}.months .d{background:var(--badbg);color:var(--bad)}.months .f{border:1px dashed var(--line);color:var(--mut)}
 table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}th{font-size:14px;color:var(--mut)}td:last-child,th:last-child{text-align:right}
 .note{font-size:14px;color:var(--mut)}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:420px){.kv{grid-template-columns:1fr 1fr}}
+/* Charte commune (ONU) */
+.bandeau .marque{font:700 13px/1.2 Roboto,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bandeau .devise{font:500 13px/1.2 Roboto,system-ui,sans-serif;color:#F2C58A;margin-top:2px}
+h1,h2{font-family:Roboto,system-ui,sans-serif;font-weight:700}
+.card h2::before,.card > h1::before{content:"";display:block;width:44px;height:4px;background:#0D5C63;margin-bottom:10px}
+footer.pied{background:#0F2B45;color:#D7E3EC;padding:20px 16px;text-align:center;font:14px/1.5 Roboto,system-ui,sans-serif}
+footer.pied a{color:#F2C58A}
 </style>
 </head>
 <body>
-<header><div class="w"><div><h1>Ma situation</h1><p>Mes cotisations à la jeunesse d'Assomlan</p></div><button class="l" id="out" hidden>Se déconnecter</button></div></header>
+<header class="bandeau"><div class="w"><div><div class="marque">Jeunesse d'Assomlan</div><div class="devise">Travail — Honneur — Unité</div><h1 style="margin-top:14px">Ma situation</h1><p>Mes cotisations à la jeunesse d'Assomlan</p></div><button class="l" id="out" hidden>Se déconnecter</button></div></header>
 <main class="w">
 <section class="card" id="vLogin">
 <h2 style="margin-bottom:12px">Connexion</h2>
@@ -55,8 +62,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 </form>
 </section>
 <div id="vMe" hidden></div>
-<p class="note" style="text-align:center"><a href="./" style="color:inherit">Retour au site de la jeunesse</a></p>
 </main>
+<footer class="pied">Jeunesse d'Assomlan · Travail — Honneur — Unité<br><a href="./">Retour au site de la jeunesse</a></footer>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -137,7 +144,7 @@ function show(d, err){
     <div class="months">${cells.join("")}</div>
     <p class="note">Vert : payé. Rouge : en retard. Pointillé : à venir.${reste ? ` ${esc(fmtF(reste))} sont déjà versés sur le mois suivant.` : ""}</p>
   </section>
-  <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2 style="font-size:20px">Mon CV</h2><p class="note" style="margin:0">Remplissez ou mettez à jour votre curriculum vitae.</p></div><a href="mon-cv.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;background:var(--lagune);color:#fff;font-weight:700;text-decoration:none">Ouvrir mon CV</a></section>
+  <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2 style="font-size:20px">Mon CV</h2><p class="note" style="margin:0">Remplissez ou mettez à jour votre curriculum vitae.</p></div><a href="mon-cv.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:3px;background:var(--lagune);color:#fff;font-weight:700;text-decoration:none">Ouvrir mon CV</a></section>
   <section class="card"><h2 style="font-size:20px;margin-bottom:8px">Mes versements</h2>
     ${V.length ? `<table><thead><tr><th>Date</th><th>Reçu</th><th>Montant</th></tr></thead><tbody>${V.map(v => `<tr><td>${esc(fmtD(v.date))}</td><td>${esc(v.num || "")}</td><td>${esc(fmtF(v.montant))}</td></tr>`).join("")}</tbody></table>` : `<p class="note">Aucun versement enregistré.</p>`}
     <p class="note">Mis à jour par le bureau le ${esc(fmtD(d.majLe))}. Une erreur ? Signalez-la au trésorier avec votre reçu.</p>
