@@ -129,6 +129,23 @@
 .mg-cov-dev{font-size:.78rem;color:rgba(255,255,255,.7)!important;margin-top:4px!important}
 @media (max-width:760px){.mg-cov{min-height:0;aspect-ratio:auto}.mg-cov-top{padding:14px 16px}.mg-cov-bot{padding:150px 16px 14px}.mg-badge{width:92px;height:92px;right:14px;top:120px}.mg-badge b{font-size:1.7rem}.mg-badge span{font-size:.58rem}.mg-cov-lines{grid-template-columns:1fr;gap:8px}}
 .mg-coms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.mg-com{background:var(--surface-2,#F1F5F5);border-radius:10px;padding:12px 14px}.mg-com p{margin:6px 0 0}
+.mg-rub{margin:30px -22px 14px;padding:11px 22px;border:0;background:var(--nuit)}
+.mg-rub span{color:#fff;font-size:.92rem;letter-spacing:.16em}
+#mg-reportage{background:#0D5C63}#mg-chiffres,#mg-images{background:#C4761A}#mg-actus,#mg-coms{background:#1A764A}#mg-agenda{background:#AC2434}#mg-depuis{background:#60387C}
+.mg-chiffres div{color:#fff;border-radius:12px;padding:14px}
+.mg-chiffres div b{color:#fff;font-size:2.4rem}.mg-chiffres div span{color:rgba(255,255,255,.92);font-weight:600}
+.mg-chiffres div:nth-child(6n+1){background:#0D5C63}.mg-chiffres div:nth-child(6n+2){background:#C4761A}.mg-chiffres div:nth-child(6n+3){background:#AC2434}.mg-chiffres div:nth-child(6n+4){background:#1A764A}.mg-chiffres div:nth-child(6n+5){background:#60387C}.mg-chiffres div:nth-child(6n+6){background:#16324A}
+.mg-rdv{grid-template-columns:72px minmax(0,1fr) 210px}
+.mg-jour{background:#AC2434}
+.mg-rdv h4{font-size:1.35rem}
+.mg-com{border-left:4px solid #1A764A}
+.mg-dos{margin-top:30px!important;background:var(--nuit);color:#fff;border-radius:14px;padding:22px;text-align:center;display:grid;gap:10px;justify-items:center}
+.mg-dos-k{color:#F2C58A;font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:.85rem}
+.mg-dos h3{color:#fff;font-size:1.6rem}
+.mg-fig.dos{max-width:360px;width:100%}.mg-fig.dos img{aspect-ratio:auto;object-fit:contain}.mg-fig.dos figcaption{display:none}
+.mg-dos-d{font-family:Georgia,serif;font-size:1.5rem;color:#F2C58A}
+.mg-dos p{margin:0;color:rgba(255,255,255,.85)}
+@media (max-width:760px){.mg-rub{margin-left:-14px;margin-right:-14px;padding-left:14px}.mg-rdv{grid-template-columns:58px minmax(0,1fr)}.mg-rdv .mg-fig.aff{grid-column:1/-1;max-width:none}.mg-chiffres{grid-template-columns:1fr 1fr}}
 .mg-manque summary{cursor:pointer}.mg-manque ul{margin:8px 0;padding-left:20px}
 @media (max-width:760px){.mg-une{grid-template-columns:1fr}.mg-une h3{font-size:1.6rem}.mg-mast b{font-size:1.5rem}.mg > :not(.mg-mast):not(.mg-une):not(.mg-cov){margin-left:14px;margin-right:14px}.mg-fiche{float:none;width:auto;margin:0 0 10px}.mg-rdv{grid-template-columns:54px minmax(0,1fr)}.mg-rdv .mg-fig.aff{grid-column:2;max-width:160px}.mg-som a span{min-width:0}.mg-fig.une img{min-height:220px}}
 </style>
@@ -3509,6 +3526,8 @@ function vMagazine(){
   ${sec("mandat", "Le mandat en bref")}${x.mandat.map(p => `<p class="mg-corps">${esc(p)}</p>`).join("")}${x.echeances.length ? `<p class="mg-corps"><b>Prochaines échéances du programme :</b></p><ul class="mg-list">${x.echeances.slice(0, 8).map(a => `<li>${esc(a.action)} <span class="sub2">· ${fmtDate(echeanceAction(a))}${piloteAction(a) ? " · " + esc(rubrique(piloteAction(a))) : ""}</span></li>`).join("")}${x.echeances.length > 8 ? `<li class="sub2">et ${x.echeances.length - 8} autres.</li>` : ""}</ul>` : ""}
   ${x.galerie.length ? `${sec("images", "Le mois en images")}<div class="mg-galerie">${x.galerie.map(({ p, a }) => fig(p, a)).join("")}</div>` : ""}
   ${!x.faites.length && !x.avenir.length ? `<div class="empty-state"><span>Aucune activité ni aucun événement enregistrés pour ce mois. Le numéro se remplira dès que les activités seront saisies.</span></div>` : ""}
+  ${(() => { const dos = [...x.avenir].reverse().find(a => afficheDe(a.id)); if (!dos) return ""; const ap = (x.avPh.get(dos.id) || [])[0];
+    return `<div class="mg-dos"><span class="mg-dos-k">Rendez-vous</span><h3>${esc(dos.titre || dos.type)}</h3>${fig(afficheDe(dos.id), dos, "mg-fig dos")}<b class="mg-dos-d">${esc(maj1(new Date(dayOf(dos.date) + "T00:00:00").toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" })))}</b>${ap ? `<p>${esc(legendePh(ap, dos))}</p>` : ""}</div>`; })()}
   <footer class="mg-ours"><b>${MAG_TITRE}</b> · Le magazine de la jeunesse ${esc(de(v) + v)}, N° ${numeroMag(m)}, ${esc(moisLib(m))}. Édité par la Jeunesse ${esc(de(v) + v)} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.</footer>
   </article></section>`;
 }
@@ -3551,52 +3570,96 @@ async function genererMagazine(m){
     F("helvetica", "normal", 11.5, [236, 242, 244]); aL.forEach(l => { doc.text(l, MG, yy); yy += 11.5 * .42 * 1.3; });
     if (L3.length) { const bw = (CW - (L3.length - 1) * 5) / L3.length; L3.forEach(([r2, t], i) => { const X = MG + i * (bw + 5); doc.setFillColor(...OCRE); doc.rect(X, lignesY, bw, .9, "F"); F("helvetica", "bold", 7.5, [242, 197, 138]); doc.text(r2.toUpperCase(), X, lignesY + 6); F("helvetica", "bold", 10, [255, 255, 255]); doc.text(doc.splitTextToSize(t, bw).slice(0, 2), X, lignesY + 11.5); }); }
     F("helvetica", "normal", 7.5, [200, 212, 220]); doc.text(`Le magazine de la jeunesse ${de(v)}${v} · Travail — Honneur — Unité`, MG, H - 9);
-    /* PAGE 2 : sommaire, puis les rubriques */
-    doc.addPage(); y = 20; const somY = y, somH = x.sommaire.length * 8 + 14; y += somH + 4;
+    /* PAGES INTERIEURES : bandeaux de couleur par rubrique, ouverture du reportage en grande photo, chiffres en couleur, agenda illustre, quatrieme de couverture */
+    const COL = { lag:[13, 92, 99], nuit:[22, 50, 74], ocre:[196, 118, 26], rouge:[172, 36, 52], vert:[26, 118, 74], violet:[96, 56, 124] };
+    const RUB_COL = { reportage:COL.lag, chiffres:COL.ocre, actus:COL.vert, breves:COL.nuit, agenda:COL.rouge, depuis:COL.violet, coms:COL.vert, mandat:COL.nuit, images:COL.ocre };
+    const PAL = [COL.lag, COL.ocre, COL.rouge, COL.vert, COL.violet, COL.nuit], BLANC = [255, 255, 255];
+    const nouvellePage = () => { doc.addPage(); y = 22; };
+    const bande = (t, col) => { doc.setFillColor(...col); doc.rect(0, y - 7, W, 13, "F"); doc.setFillColor(...BLANC); doc.rect(MG, y - 2.2, 3, 3, "F"); F("helvetica", "bold", 12, BLANC); doc.text(t.toUpperCase(), MG + 6, y + 1.2, { charSpace:1.2 }); y += 13; };
+    const rubC = (id, t, need) => { place((need || 40) + 16); if (y > 26) y += 5; bande(t, RUB_COL[id] || COL.nuit); pages[id] = doc.getNumberOfPages(); };
+    const kickC = (t, col) => { F("helvetica", "bold", 8.2, col || OCRE); doc.text(String(t).toUpperCase(), MG, y, { charSpace:.6 }); y += 5; };
+    const legende = (t, X, Y, w, col) => { F("helvetica", "italic", 7.8, col || MUTED); const T = doc.splitTextToSize(t, w).slice(0, 4); doc.text(T, X, Y); return T.length * 3.3; };
+    /* page 2 : sommaire illustre */
+    doc.addPage(); const somPage = doc.getNumberOfPages();
+    const phSom = x.galerie[0] ? x.galerie[0].p : x.repPh[1] || x.couv;
+    if (phSom) { const r = await imageCouv(phSom.fixe ? phSom.src : PH.hd.get(phSom.id) || phSom.mini, W / 118, "bas"); if (r) doc.addImage(r, "JPEG", 0, 0, W, 118); }
+    else { doc.setFillColor(...NAVY); doc.rect(0, 0, W, 118, "F"); }
+    F("helvetica", "bold", 9, [242, 197, 138]); doc.text("DANS CE NUMÉRO", MG, 96, { charSpace:1.5 }); F("times", "bold", 34, BLANC); doc.text("Sommaire", MG, 110);
+    if (phSom && legendePh(phSom)) legende(legendePh(phSom), MG, 124, CW, MUTED);
+    const somY0 = 138, somPas = Math.min(15, (H - 30 - somY0) / Math.max(1, x.sommaire.length));
+    x.sommaire.forEach(([id, t, d], i) => { const yy = somY0 + i * somPas; F("times", "bold", 14, NAVY); doc.text(t, MG + 16, yy); if (d) { F("helvetica", "normal", 8.5, MUTED); doc.text(doc.splitTextToSize(d, CW - 20)[0], MG + 16, yy + 5); } });
+    /* grand reportage : ouverture en grande photo */
     if (U) {
-      rub("reportage", "Grand reportage"); kick(rubrique(piloteActivite(U)));
-      bloc(U.titre || U.type, { fam:"times", st:"bold", s:22, c:NAVY, lh:1.1, after:2 }); bloc(chapo(U), { st:"bold", s:10.5, c:MUTED, after:4 });
-      const fiche = [["Date", maj1(dateLongue(U))], U.lieu && ["Lieu", U.lieu], piloteActivite(U) && ["Pilote", modLabel(piloteActivite(U))], nbPart(U) && ["Participants", fmtN(nbPart(U)) + (+U.femmes ? `, dont ${fmtN(+U.femmes)} filles et femmes` : "")], ...(U.chiffresCles || []).map(c => ["Bilan", `${fmtN(c[0])} ${c[1]}`]), x.phDe(U).length && ["Photos", String(x.phDe(U).length)]].filter(Boolean);
-      place(fiche.length * 6 + 12); doc.setFillColor(...PALE); doc.rect(MG, y - 2, CW, fiche.length * 6 + 9, "F"); doc.setFillColor(...OCRE); doc.rect(MG, y - 2, 1.4, fiche.length * 6 + 9, "F");
-      F("helvetica", "bold", 8, NAVY); doc.text("L'ESSENTIEL", MG + 5, y + 3.5); fiche.forEach(([k, t], i) => { F("helvetica", "bold", 8.8, MUTED); doc.text(k, MG + 5, y + 9.5 + i * 6); F("helvetica", "normal", 8.8, INK); doc.text(doc.splitTextToSize(t, CW - 40)[0], MG + 34, y + 9.5 + i * 6); }); y += fiche.length * 6 + 12;
-      corpsMag(U).forEach(p => bloc(p, { s:10.5, after:3 }));
-      if (x.repPh.length) { const [p0, ...reste] = x.repPh; place(100); const h = await img(p0, MG, y, CW, 95, PALE); F("helvetica", "italic", 7.5, MUTED); doc.text(legendePh(p0, U), MG, y + h + 4); y += h + 9; if (reste.length) await grille(reste.map(p => ({ p, a:U })), Math.min(4, reste.length), 52); }
+      nouvellePage(); pages.reportage = doc.getNumberOfPages();
+      const ouv = x.repPh.find(p => !x.couv || p.id !== x.couv.id) || x.repPh[0], reste = x.repPh.filter(p => p !== ouv);
+      const hO = 150;
+      if (ouv) { prog("Mise en page du reportage…"); const r = await imageCouv(ouv.fixe ? ouv.src : PH.hd.get(ouv.id) || ouv.mini, W / hO, "bas"); if (r) doc.addImage(r, "JPEG", 0, 0, W, hO); } else { doc.setFillColor(...COL.lag); doc.rect(0, 0, W, hO, "F"); }
+      F("times", "bold", 30, BLANC); const tL = doc.splitTextToSize(U.titre || U.type, CW - 6), yT = hO - 10 - (tL.length - 1) * 13;
+      const kt = `GRAND REPORTAGE · ${rubrique(piloteActivite(U)).toUpperCase()}`; F("helvetica", "bold", 8.5, BLANC); const kw = doc.getTextWidth(kt) + 8; doc.setFillColor(...COL.ocre); doc.rect(MG, yT - 17, kw, 7.5, "F"); doc.text(kt, MG + 4, yT - 12);
+      F("times", "bold", 30, BLANC); tL.forEach((l, i) => doc.text(l, MG, yT + i * 13));
+      y = hO + 5; if (ouv && legendePh(ouv, U)) y += legende(legendePh(ouv, U), MG, y, CW) + 3;
+      bloc(chapo(U), { st:"bold", s:11, c:COL.lag, after:4 });
+      const fiche = [["Date", maj1(dateLongue(U))], U.lieu && ["Lieu", U.lieu], piloteActivite(U) && ["Pilote", modLabel(piloteActivite(U))], nbPart(U) && ["Participants", fmtN(nbPart(U))], ...(U.chiffresCles || []).map(c => ["Bilan", `${fmtN(c[0])} ${c[1]}`]), x.phDe(U).length && ["Photos", String(x.phDe(U).length)]].filter(Boolean);
+      place(fiche.length * 6 + 14); doc.setFillColor(232, 243, 243); doc.rect(MG, y - 2, CW, fiche.length * 6 + 10, "F"); doc.setFillColor(...COL.lag); doc.rect(MG, y - 2, 2, fiche.length * 6 + 10, "F");
+      F("helvetica", "bold", 8.5, COL.lag); doc.text("L'ESSENTIEL", MG + 6, y + 4, { charSpace:1 }); fiche.forEach(([k, t], i) => { F("helvetica", "bold", 9, COL.lag); doc.text(k, MG + 6, y + 10 + i * 6); F("helvetica", "normal", 9, INK); doc.text(doc.splitTextToSize(t, CW - 42)[0], MG + 34, y + 10 + i * 6); }); y += fiche.length * 6 + 13;
+      corpsMag(U).forEach((p, i) => bloc(p, { s:i ? 10.5 : 11.8, st:i ? "normal" : "bold", c:i ? INK : NAVY, after:3 }));
+      if (reste.length) { y += 2; await grille(reste.map(p => ({ p, a:U })), 2, 68); }
     }
-    if (x.chiffres.length) { rub("chiffres", "Le mois en chiffres"); const n = Math.min(4, x.chiffres.length), cw = (CW - (n - 1) * 4) / n;
-      for (let i = 0; i < x.chiffres.length; i += n) { place(24); x.chiffres.slice(i, i + n).forEach(([v2, l], j) => { const X = MG + j * (cw + 4); doc.setFillColor(...PALE); doc.rect(X, y - 2, cw, 20, "F"); F("times", "bold", 20, LAG); doc.text(fmtN(v2), X + 4, y + 8); F("helvetica", "normal", 7.5, MUTED); doc.text(doc.splitTextToSize(l, cw - 8).slice(0, 2), X + 4, y + 13.5); }); y += 24; } }
-    if (x.articles.length) { rub("actus", "Actualités des commissions", 60);
-      for (const a of x.articles) { place(30); kick(rubrique(piloteActivite(a))); bloc(a.titre || a.type, { fam:"times", st:"bold", s:16, c:NAVY, lh:1.1, after:1.5 }); bloc(chapo(a), { st:"bold", s:9.5, c:MUTED, after:3 });
-        corpsMag(a).forEach(p => bloc(p, { s:10.2, after:3 }));
-        const P = x.artPh.get(a.id) || []; if (P.length === 1) { place(80); const h = await img(P[0], MG, y, CW, 80, PALE); F("helvetica", "italic", 7.5, MUTED); doc.text(legendePh(P[0], a), MG, y + h + 4); y += h + 9; } else if (P.length) await grille(P.map(p => ({ p, a })), P.length, 55);
-        y += 3; } }
-    if (x.breves.length || x.realisees.length) { rub("breves", "En bref");
-      x.breves.forEach(a => bloc(`${dateCourte(a)} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.`, { s:10, after:2.5 }));
-      x.realisees.forEach(a => bloc(`Programme — ${a.action} : action réalisée le ${fmtDate(a.realiseLe)}${piloteAction(a) ? " (" + rubrique(piloteAction(a)) + ")" : ""}.`, { s:10, after:2.5 })); }
-    if (x.avenir.length) { rub("agenda", "Agenda", afficheDe(x.avenir[0].id) ? 82 : 46);
-      for (const a of x.avenir) { const af = afficheDe(a.id), bh = af ? 64 : 28, d = new Date(dayOf(a.date) + "T00:00:00"); place(bh + 4);
-        doc.setFillColor(...NAVY); doc.rect(MG, y - 2, 22, 22, "F"); F("times", "bold", 20, [255, 255, 255]); doc.text(String(d.getDate()), MG + 11, y + 9, { align:"center" }); F("helvetica", "bold", 7.5, [242, 197, 138]); doc.text(d.toLocaleDateString("fr-FR", { month:"short" }).toUpperCase(), MG + 11, y + 15.5, { align:"center" });
-        const X = MG + 27, wT = CW - 27 - (af ? 50 : 0), y0 = y; F("helvetica", "bold", 7.8, OCRE); doc.text(rubrique(piloteActivite(a)).toUpperCase(), X, y + 1); y += 6;
-        bloc(a.titre || a.type, { x:X, w:wT, fam:"times", st:"bold", s:14, c:NAVY, lh:1.1, after:1 }); bloc([maj1(d.toLocaleDateString("fr-FR", { weekday:"long" })) + (a.heure ? ` à ${a.heure.replace(":", "h")}` : ""), a.lieu].filter(Boolean).join(" · "), { x:X, w:wT, s:9.5, c:MUTED, after:1.5 });
-        const p0 = doc.getNumberOfPages(); corpsMag(a, true).forEach(p => bloc(p, { x:X, w:wT, s:9.4, after:1.5 }));
-        if (af) { if (doc.getNumberOfPages() !== p0) doc.setPage(p0); await img(af, W - MG - 46, y0 - 2, 46, 60); doc.setPage(doc.getNumberOfPages()); }
-        y = doc.getNumberOfPages() !== p0 ? y : Math.max(y, y0 + bh); y += 2;
-        const AP = x.avPh.get(a.id) || []; for (const p of AP) { place(70); const h = await img(p, X, y, 70, 60, PALE); F("helvetica", "italic", 7.5, MUTED); doc.text(doc.splitTextToSize(legendePh(p, a), 70), X, y + h + 3.5); y += h + 10; }
-        y += 3; } }
-    if (x.depuis.length) { rub("depuis", "Depuis l'élection", 40); bloc("Avant ce premier numéro, la jeunesse avait déjà agi :", { s:10, after:2.5 });
-      x.depuis.forEach(a => bloc(`${DATE_FR(a.date)} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.${a.compteRendu ? " " + a.compteRendu : ""}`, { s:10, after:2.5 })); }
-    if (x.mods.length) { rub("coms", "Les commissions en action", 50);
-      for (const o of x.mods) { place(24); bloc(modLabel(o.k), { fam:"times", st:"bold", s:13, c:NAVY, lh:1.1, after:1 }); if (o.c && o.c.mission) bloc(o.c.mission, { s:9.8, c:MUTED, after:1.5 });
-        if (o.faits.length) bloc("Ce mois-ci : " + o.faits.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; ") + ".", { s:9.8, after:1.5 });
-        if (o.avenir.length) bloc("À venir : " + o.avenir.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; ") + ".", { s:9.8, after:1.5 }); y += 3; } }
-    rub("mandat", "Le mandat en bref", 40); x.mandat.forEach(p => bloc(p, { s:10.2, after:2.5 }));
-    if (x.echeances.length) { bloc("Prochaines échéances du programme :", { st:"bold", s:10, after:1.5 }); x.echeances.slice(0, 8).forEach(a => bloc(`•  ${a.action} — ${fmtDate(echeanceAction(a))}${piloteAction(a) ? " (" + rubrique(piloteAction(a)) + ")" : ""}`, { s:9.5, after:1.2 })); if (x.echeances.length > 8) bloc(`et ${x.echeances.length - 8} autres.`, { s:9.5, c:MUTED }); }
-    if (x.galerie.length) { rub("images", "Le mois en images", 70); await grille(x.galerie, 3, 48); }
-    place(18); y += 4; doc.setDrawColor(...NAVY); doc.setLineWidth(.3); doc.line(MG, y, W - MG, y); y += 5;
-    bloc(`Assomlan Diblimon Israel News — le magazine de la jeunesse ${de(v)}${v}, N° ${numeroMag(m)}, ${moisLib(m)}. Édité par la Jeunesse ${de(v)}${v} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.`, { s:7.8, c:MUTED });
-    /* sommaire avec numeros de page, et pieds de page */
-    doc.setPage(2); doc.setFillColor(...PALE); doc.rect(MG, somY - 2, CW, somH, "F"); F("times", "bold", 16, NAVY); doc.text("Sommaire", MG + 5, somY + 6);
-    x.sommaire.forEach(([id, t, d], i) => { const yy = somY + 14 + i * 8; F("helvetica", "bold", 10, NAVY); doc.text(t, MG + 5, yy); if (d) { F("helvetica", "normal", 8, MUTED); doc.text(doc.splitTextToSize(d, CW - 80)[0], MG + 62, yy); } F("times", "bold", 12, OCRE); doc.text(String(pages[id] || ""), W - MG - 5, yy, { align:"right" }); });
-    for (let i = 2; i <= doc.getNumberOfPages(); i++) { doc.setPage(i); F("helvetica", "normal", 7.5, MUTED); doc.text(`Assomlan Diblimon Israel News · N° ${numeroMag(m)} · ${titreMois}`, MG, H - 8); doc.text(String(i), W - MG, H - 8, { align:"right" }); }
+    if (x.chiffres.length) { rubC("chiffres", "Le mois en chiffres", Math.ceil(x.chiffres.length / 3) * 35); const n = Math.min(3, x.chiffres.length), cw = (CW - (n - 1) * 5) / n;
+      for (let i = 0; i < x.chiffres.length; i += n) { place(34); x.chiffres.slice(i, i + n).forEach(([v2, l], j) => { const X = MG + j * (cw + 5), col = PAL[(i + j) % PAL.length]; doc.setFillColor(...col); doc.roundedRect(X, y - 2, cw, 30, 3, 3, "F"); F("times", "bold", 28, BLANC); doc.text(fmtN(v2), X + 5, y + 11); F("helvetica", "bold", 8, BLANC); doc.text(doc.splitTextToSize(l, cw - 10).slice(0, 2), X + 5, y + 18); }); y += 35; } }
+    if (x.articles.length) { rubC("actus", "Actualités des commissions", 150);
+      for (const a of x.articles) { place(40); kickC(rubrique(piloteActivite(a)), COL.vert); bloc(a.titre || a.type, { fam:"times", st:"bold", s:22, c:NAVY, lh:1.1, after:2 }); bloc(chapo(a), { st:"bold", s:10, c:COL.vert, after:3 });
+        const P = x.artPh.get(a.id) || [];
+        if (P.length === 1) { /* photo a droite du texte */ place(100); const wP = 72, y0 = y - 2, pg = doc.getNumberOfPages(), h = await img(P[0], W - MG - wP, y0, wP, 96, [236, 241, 238]); const hl = legende(legendePh(P[0], a), W - MG - wP, y0 + h + 4, wP);
+          corpsMag(a).forEach((p, i) => bloc(p, { w:CW - wP - 7, s:i ? 10.3 : 11.5, st:i ? "normal" : "bold", c:i ? INK : NAVY, after:3 })); if (doc.getNumberOfPages() === pg) y = Math.max(y, y0 + h + hl + 6); }
+        else { corpsMag(a).forEach((p, i) => bloc(p, { s:i ? 10.3 : 11.5, st:i ? "normal" : "bold", c:i ? INK : NAVY, after:3 })); if (P.length) await grille(P.map(p => ({ p, a })), Math.min(3, P.length), 60); }
+        y += 4; } }
+    if (x.breves.length || x.realisees.length) { rubC("breves", "En bref", 30);
+      [...x.breves.map(a => `${dateCourte(a)} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.`), ...x.realisees.map(a => `Programme — ${a.action} : action réalisée le ${fmtDate(a.realiseLe)}${piloteAction(a) ? " (" + rubrique(piloteAction(a)) + ")" : ""}.`)].forEach(t => { place(8); doc.setFillColor(...COL.ocre); doc.rect(MG, y - 2.6, 2.4, 2.4, "F"); bloc(t, { x:MG + 5, w:CW - 5, s:10, after:2.5 }); }); }
+    if (x.avenir.length) { rubC("agenda", "Agenda", 100);
+      for (const a of x.avenir) { const af = afficheDe(a.id), d = new Date(dayOf(a.date) + "T00:00:00"), wA = af ? 72 : 0, X = MG + (af ? wA + 6 : 0), wT = CW - (af ? wA + 6 : 0);
+        place(af ? 104 : 40); const y0 = y - 3, pg0 = doc.getNumberOfPages();
+        if (af) await img(af, MG, y0, wA, 96, [246, 236, 238]);
+        doc.setFillColor(...COL.rouge); doc.rect(X, y0, 30, 22, "F"); F("times", "bold", 22, BLANC); doc.text(String(d.getDate()), X + 15, y0 + 11, { align:"center" }); F("helvetica", "bold", 8, BLANC); doc.text(d.toLocaleDateString("fr-FR", { month:"long" }).toUpperCase(), X + 15, y0 + 17.5, { align:"center" });
+        F("helvetica", "bold", 8.5, COL.rouge); doc.text([maj1(d.toLocaleDateString("fr-FR", { weekday:"long" })), a.heure ? a.heure.replace(":", "h") : ""].filter(Boolean).join(" · ").toUpperCase(), X + 34, y0 + 7); F("helvetica", "bold", 7.8, MUTED); doc.text(doc.splitTextToSize(rubrique(piloteActivite(a)).toUpperCase(), wT - 36)[0], X + 34, y0 + 13);
+        y = y0 + 30; bloc(a.titre || a.type, { x:X, w:wT, fam:"times", st:"bold", s:17, c:NAVY, lh:1.1, after:1.5 }); if (a.lieu) bloc(a.lieu, { x:X, w:wT, st:"bold", s:9.5, c:COL.rouge, after:2 });
+        corpsMag(a, true).forEach(p => bloc(p, { x:X, w:wT, s:9.6, after:1.8 }));
+        if (doc.getNumberOfPages() === pg0) y = Math.max(y, af ? y0 + 100 : y);
+        const AP = x.avPh.get(a.id) || []; for (const p of AP) { place(80); const h = await img(p, MG, y, CW / 2, 72, [246, 236, 238]); legende(legendePh(p, a), MG + CW / 2 + 5, y + 6, CW / 2 - 5, INK); y += h + 6; }
+        doc.setDrawColor(230, 214, 218); doc.setLineWidth(.4); doc.line(MG, y, W - MG, y); y += 9; } }
+    if (x.depuis.length) { rubC("depuis", "Depuis l'élection", 30); bloc("Avant ce premier numéro, la jeunesse avait déjà agi :", { st:"bold", s:10.5, c:COL.violet, after:2.5 });
+      x.depuis.forEach(a => { place(8); doc.setFillColor(...COL.violet); doc.rect(MG, y - 2.6, 2.4, 2.4, "F"); bloc(`${DATE_FR(a.date)} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.${a.compteRendu ? " " + a.compteRendu : ""}`, { x:MG + 5, w:CW - 5, s:10, after:2.5 }); }); }
+    if (x.mods.length) { rubC("coms", "Les commissions en action", 40);
+      x.mods.forEach((o, i) => { place(26); const y0 = y, pg = doc.getNumberOfPages(), col = PAL[i % PAL.length];
+        bloc(modLabel(o.k), { x:MG + 6, w:CW - 6, fam:"times", st:"bold", s:14, c:col, lh:1.1, after:1 }); if (o.c && o.c.mission) bloc(o.c.mission, { x:MG + 6, w:CW - 6, s:9.8, c:MUTED, after:1.5 });
+        if (o.faits.length) bloc("Ce mois-ci : " + o.faits.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; ") + ".", { x:MG + 6, w:CW - 6, s:9.8, after:1.5 });
+        if (o.avenir.length) bloc("À venir : " + o.avenir.map(a => `${a.titre || a.type} (${dateCourte(a)})`).join(" ; ") + ".", { x:MG + 6, w:CW - 6, s:9.8, after:1.5 });
+        if (doc.getNumberOfPages() === pg) { doc.setFillColor(...col); doc.rect(MG, y0 - 6, 2, y - y0 + 3, "F"); } y += 4; }); }
+    rubC("mandat", "Le mandat en bref", 50);
+    const inst = S.config.installation, jI = inst ? Math.round((new Date(inst + "T00:00:00") - new Date(today() + "T00:00:00")) / 864e5) : 0;
+    if (jI > 0) { place(30); doc.setFillColor(...COL.ocre); doc.roundedRect(MG, y - 3, 60, 26, 3, 3, "F"); F("times", "bold", 26, BLANC); doc.text(`J-${jI}`, MG + 30, y + 9, { align:"center" }); F("helvetica", "bold", 7.5, BLANC); doc.text("AVANT L'INVESTITURE", MG + 30, y + 17, { align:"center" });
+      const yS = y; y = y - 1; x.mandat.forEach(p => bloc(p, { x:MG + 66, w:CW - 66, s:10, after:2 })); y = Math.max(y, yS + 28); }
+    else x.mandat.forEach(p => bloc(p, { s:10.2, after:2.5 }));
+    if (x.echeances.length) { bloc("Prochaines échéances du programme", { st:"bold", s:11, c:NAVY, after:2 }); x.echeances.slice(0, 4).forEach(a => { place(8); doc.setFillColor(...COL.nuit); doc.rect(MG, y - 2.6, 2.4, 2.4, "F"); bloc(`${a.action} — ${fmtDate(echeanceAction(a))}${piloteAction(a) ? " (" + rubrique(piloteAction(a)) + ")" : ""}`, { x:MG + 5, w:CW - 5, s:9.5, after:1.4 }); }); if (x.echeances.length > 4) bloc(`et ${x.echeances.length - 4} autres échéances, à suivre dans les prochains numéros.`, { s:9.5, c:MUTED }); }
+    if (x.galerie.length) { nouvellePage(); rubC("images", "Le mois en images", 80); await grille(x.galerie, 2, 74); }
+    if (H - 16 - y > 16) { y += 4; doc.setDrawColor(...NAVY); doc.setLineWidth(.3); doc.line(MG, y, W - MG, y); y += 5; }
+    else { y = H - 14; }
+    if (y < H - 14) bloc(`${MAG_TITRE} — le magazine de la jeunesse ${de(v)}${v}, N° ${numeroMag(m)}, ${moisLib(m)}. Édité par la Jeunesse ${de(v)}${v} à partir des activités enregistrées sur sa plateforme. Travail — Honneur — Unité.`, { s:7.8, c:MUTED });
+    /* quatrieme de couverture : le prochain grand rendez-vous */
+    const dos = [...x.avenir].reverse().find(a => afficheDe(a.id));
+    doc.addPage(); const dosPage = doc.getNumberOfPages(); doc.setFillColor(...NAVY); doc.rect(0, 0, W, H, "F"); doc.setFillColor(...COL.ocre); doc.rect(0, H - 34, W, 34, "F");
+    if (dos) { const af = afficheDe(dos.id), d = new Date(dayOf(dos.date) + "T00:00:00");
+      F("helvetica", "bold", 11, [242, 197, 138]); doc.text("RENDEZ-VOUS", W / 2, 20, { align:"center", charSpace:4 });
+      F("times", "bold", 22, BLANC); doc.text(doc.splitTextToSize(dos.titre || dos.type, CW), W / 2, 31, { align:"center" });
+      await img(af, MG + 18, 48, CW - 36, 168);
+      F("times", "bold", 24, BLANC); doc.text(maj1(d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" })), W / 2, H - 50, { align:"center" });
+      const ap = (x.avPh.get(dos.id) || [])[0]; if (ap && legendePh(ap, dos)) { F("helvetica", "normal", 10, [220, 230, 235]); doc.text(doc.splitTextToSize(legendePh(ap, dos), CW), W / 2, H - 42, { align:"center" }); } }
+    else { F("times", "bold", 34, BLANC); doc.text(MAG_T1, W / 2, H / 2 - 10, { align:"center" }); F("helvetica", "bold", 14, [242, 197, 138]); doc.text(MAG_T2.toUpperCase(), W / 2, H / 2 + 2, { align:"center", charSpace:3 }); }
+    F("times", "bold", 18, BLANC); doc.text(`${MAG_T1} · ${MAG_T2}`, W / 2, H - 20, { align:"center" }); F("helvetica", "bold", 9, BLANC); doc.text(`Le magazine de la jeunesse ${de(v)}${v} · Travail — Honneur — Unité`, W / 2, H - 12, { align:"center" });
+    /* sommaire : numeros de page dans des pastilles de couleur ; en-tetes et pieds de page */
+    doc.setPage(somPage); x.sommaire.forEach(([id], i) => { const yy = somY0 + i * somPas, col = RUB_COL[id] || COL.nuit; doc.setFillColor(...col); doc.circle(MG + 5, yy - 1.5, 5, "F"); F("helvetica", "bold", 10, BLANC); doc.text(String(pages[id] || ""), MG + 5, yy + 0.3, { align:"center" }); });
+    for (let i = 2; i < dosPage; i++) { doc.setPage(i); if (i !== somPage && !(U && i === pages.reportage && pages.reportage !== pages.chiffres && false)) { }
+      F("helvetica", "normal", 7.5, MUTED); doc.text(`${MAG_TITRE} · N° ${numeroMag(m)} · ${titreMois}`, MG, H - 8); doc.setFillColor(...COL.ocre); doc.circle(W - MG - 2, H - 9.3, 3.6, "F"); F("helvetica", "bold", 7.5, BLANC); doc.text(String(i), W - MG - 2, H - 8, { align:"center" }); }
     prog("Enregistrement du fichier…");
     const ok = await saveFile(`Assomlan-Diblimon-Israel-News-N${numeroMag(m)}-${m}.pdf`, doc.output("arraybuffer"), "application/pdf");
     closeLayer(); if (ok) { toast("Magazine prêt à partager."); journal("Export", `Magazine N° ${numeroMag(m)} (${moisLib(m)}) édité en PDF.`); }
@@ -3604,12 +3667,12 @@ async function genererMagazine(m){
 }
 document.addEventListener("change", e => { if (e.target && e.target.id === "mgm") { S.filters.mgm = e.target.value; render(); } });
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("#magPdf,[data-mgjump]"); if (!t) return; if (t.id === "magPdf") { genererMagazine($("#mgm") ? $("#mgm").value : today().slice(0, 7)); return; } e.preventDefault(); const el = document.getElementById("mg-" + t.dataset.mgjump); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); });
-function imageCouv(url, ratio){ /* recadre au centre (un peu vers le haut) au format de la page */
+function imageCouv(url, ratio, mode){ /* recadre au centre (un peu vers le haut) au format de la page */
   return new Promise(ok => { const im = new Image(); im.onload = () => { const iw = im.naturalWidth, ih = im.naturalHeight; let sw = iw, sh = iw / ratio; if (sh > ih) { sh = ih; sw = ih * ratio; }
     const sx = (iw - sw) / 2, sy = Math.max(0, (ih - sh) * .35), k = Math.min(1, 1500 / sh), c = document.createElement("canvas"); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
     const g = c.getContext("2d"); g.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
     const dg = (a, b, stops) => { const lg = g.createLinearGradient(0, a * c.height, 0, b * c.height); stops.forEach(([o, al]) => lg.addColorStop(o, `rgba(8,20,30,${al})`)); g.fillStyle = lg; g.fillRect(0, a * c.height, c.width, (b - a) * c.height); };
-    dg(0, .22, [[0, .9], [.6, .45], [1, 0]]); dg(.42, 1, [[0, 0], [.35, .55], [.7, .9], [1, .96]]);
+    if (mode === "bas") dg(.45, 1, [[0, 0], [.5, .5], [1, .9]]); else { dg(0, .22, [[0, .9], [.6, .45], [1, 0]]); dg(.42, 1, [[0, 0], [.35, .55], [.7, .9], [1, .96]]); }
     try { ok(c.toDataURL("image/jpeg", .86)); } catch(e) { ok(null); } }; im.onerror = () => ok(null); im.src = url; });
 }
 
