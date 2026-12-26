@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261226194152"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261226194732"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -4618,7 +4618,7 @@ const mandatMag = () => { const t = today(), deb = debutMandat(), inst = S.confi
   const A = actions(), R = A.filter(a => a.realiseLe); if (A.length) P.push(`Le programme du mandat compte ${plural(A.length, "action")} ; ${R.length ? `${plural(R.length, "action")} ${R.length > 1 ? "sont réalisées" : "est réalisée"} à ce jour` : "aucune n'est encore marquée comme réalisée"}.`);
   return P; };
 function donneesMag(m){
-  const d1 = m === MAG_DEBUT ? MAG_N1_DEBUT : m + "-01", d2 = finMois(m), t = today(), A = M("activites").filter(actVisible);
+  const d1 = m === MAG_DEBUT ? MAG_N1_DEBUT : m + "-01", d2 = finMois(m), t = today(), A = M("activites").filter(a => a && a.date && !a.supprime && !a.retire);
   const faites = A.filter(a => dayOf(a.date) >= d1 && dayOf(a.date) <= d2 && dayOf(a.date) <= t).sort((x, y) => dayOf(x.date).localeCompare(dayOf(y.date)));
   const finAVenir = finMois(moisPlus(m, 2)), debut = d2 < t ? moisPlus(m, 1) + "-01" : t;
   const avenir = A.filter(a => { const d = dayOf(a.date); return d >= debut && d <= finAVenir && !faites.includes(a) && !(d2 >= t && d <= t); }).sort((x, y) => (dayOf(x.date) + (x.heure || "")).localeCompare(dayOf(y.date) + (y.heure || "")));
@@ -4626,7 +4626,7 @@ function donneesMag(m){
   const phDe = a => photosDe(a.id).filter(p => !p.affiche);
   const score = a => phDe(a).length * 2 + nbPart(a) + (a.compteRendu ? 6 : 0);
   const une = faites.length ? [...faites].sort((x, y) => score(y) - score(x))[0] : null;
-  const autres = faites.filter(a => a !== une), articles = autres.filter(a => a.compteRendu || phDe(a).length), breves = autres.filter(a => !a.compteRendu && !phDe(a).length);
+  const autres = faites.filter(a => a !== une), vidDe = a => (a.videos || []).filter(Boolean), articles = autres.filter(a => a.compteRendu || phDe(a).length || vidDe(a).length), breves = autres.filter(a => !a.compteRendu && !phDe(a).length && !vidDe(a).length);
   const repPh = une ? phDe(une).slice(0, 5) : [], artPh = new Map(articles.map(a => [a.id, phDe(a).slice(0, 3)]));
   const vues = new Set([...repPh, ...[...artPh.values()].flat()].map(p => p.id));
   const galerie = faites.flatMap(a => phDe(a).filter(p => !vues.has(p.id)).map(p => ({ p, a })));
@@ -4708,19 +4708,19 @@ function vMagazine(){
   const bt = m => `<button class="btn primary" data-mgk="lire" data-m="${m}">Lire</button><button class="btn" data-mgk="dl" data-m="${m}">Télécharger</button><button class="btn" data-mgk="partager" data-m="${m}">Partager</button>`;
   return `<section class="view mag mgt"><div class="view-head"><div><span class="mgt-sur">Titrologie</span><h2>Magazine</h2><p>Les unes d'${MAG_TITRE}, la revue de la jeunesse. Touchez une une pour l'agrandir. Chaque PDF est refait au moment où vous l'ouvrez, avec les dernières informations du site.</p></div></div>
   <div class="mgt-bar" role="group" aria-label="Période"><span>Période :</span><button class="mgt-ch${an ? "" : " on"}" data-mgan="">Tous les numéros</button>${ans.map(a => `<button class="mgt-ch${a === an ? " on" : ""}" data-mgan="${a}">${a}</button>`).join("")}
-    <label class="mgt-sel">Numéro <select class="field" id="mgtSel">${liste.map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>N° ${numeroMag(m)} du ${esc(moisLib(m))}</option>`).join("")}</select></label></div>
+    <label class="mgt-sel">Numéro <select class="field" id="mgtSel">${liste.map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>N° ${numeroMag(m)}, ${esc(moisLib(m))}</option>`).join("")}</select></label></div>
   <div class="mgt-feat"><button class="mgt-big" data-mgu="${sel}" aria-label="Agrandir la une du N° ${numeroMag(sel)}">${uneMag(sel, xs, true)}</button>
-    <div class="mgt-info"><span class="mgt-k">${sel === tous[0] ? "Dernier numéro" : "Numéro choisi"}</span><h3>N° ${numeroMag(sel)} du ${esc(moisLib(sel))}</h3><p class="mgt-ti">${esc(xs.couvTitre || "")}</p>
+    <div class="mgt-info"><span class="mgt-k">${sel === tous[0] ? "Dernier numéro" : "Numéro choisi"}</span><h3>N° ${numeroMag(sel)}, ${esc(moisLib(sel))}</h3><p class="mgt-ti">${esc(xs.couvTitre || "")}</p>
       ${xs.sommaire.length ? `<b class="mgt-sh">Dans ce numéro</b><ol class="mgt-som">${xs.sommaire.map(([id, t, d]) => `<li><span>${esc(t)}</span>${d ? `<small>${esc(d)}</small>` : ""}</li>`).join("")}</ol>` : ""}
       <div class="mgk-bt">${bt(sel)}</div></div></div>
   <h3 class="mgt-h">Tous les numéros</h3>
-  <div class="mgt-grid">${liste.map(m => { const x = m === sel ? xs : donneesMag(m); return `<article class="mgt-it${m === sel ? " on" : ""}"><button class="mgt-th" data-mgu="${m}" aria-label="Agrandir la une du N° ${numeroMag(m)}">${uneMag(m, x)}</button><p><b>N° ${numeroMag(m)}</b> du ${esc(moisLib(m))}</p><button class="lnkbtn" data-mgk="lire" data-m="${m}">Lire en ligne</button></article>`; }).join("")}
+  <div class="mgt-grid">${liste.map(m => { const x = m === sel ? xs : donneesMag(m); return `<article class="mgt-it${m === sel ? " on" : ""}"><button class="mgt-th" data-mgu="${m}" aria-label="Agrandir la une du N° ${numeroMag(m)}">${uneMag(m, x)}</button><p><b>N° ${numeroMag(m)}</b>, ${esc(moisLib(m))}</p><button class="lnkbtn" data-mgk="lire" data-m="${m}">Lire en ligne</button></article>`; }).join("")}
     ${liste.length < 4 ? `<div class="mgt-vide"><b>Prochain numéro</b><span>${esc(maj1(moisLib(moisPlus(dernier, 1))))}</span><small>Un numéro paraît chaque mois.</small></div>` : ""}</div>
   ${CAN() ? `<p class="mgk-adm"><button class="lnkbtn" data-mgtravail="1">Préparer les numéros (bureau)</button></p>` : ""}</section>`;
 }
 function uneEnGrand(m){
   const x = donneesMag(m), L = $("#layer");
-  L.innerHTML = `<div class="overlay mgt-ov" role="dialog" aria-modal="true" aria-label="Une du N° ${numeroMag(m)}"><div class="mgt-box"><header><b>N° ${numeroMag(m)} du ${esc(moisLib(m))}</b><button class="btn" id="mgtX">Fermer</button></header>
+  L.innerHTML = `<div class="overlay mgt-ov" role="dialog" aria-modal="true" aria-label="Une du N° ${numeroMag(m)}"><div class="mgt-box"><header><b>N° ${numeroMag(m)}, ${esc(moisLib(m))}</b><button class="btn" id="mgtX">Fermer</button></header>
     ${uneMag(m, x, true)}<div class="mgk-bt"><button class="btn primary" data-mgk="lire" data-m="${m}">Lire le numéro</button><button class="btn" data-mgk="dl" data-m="${m}">Télécharger</button><button class="btn" data-mgk="partager" data-m="${m}">Partager</button></div></div></div>`;
   $("#mgtX").onclick = closeLayer; L.querySelector(".mgt-ov").addEventListener("click", e => { if (e.target.classList.contains("mgt-ov")) closeLayer(); });
 }
@@ -4839,6 +4839,9 @@ async function genererMagazine(m, mode){
         for (let j = 0; j < (seule ? 1 : cols) && i + j < L.length; j++) { const { p, a } = L[i + j], X = MG + j * (gw + 5), ww = seule ? CW : gw; prog("Mise en page des photos…");
           if (await photo(p, X, y, ww, hh)) nl = Math.max(nl, legende(legendePh(p, a), X, y + hh + 4, ww, 2)); }
         y += hh + 6 + nl; } };
+    const videos = (a, col) => { const V = (a.videos || []).filter(Boolean); if (!V.length) return; place(8 + V.length * 5); doc.setFillColor(...col); doc.rect(MG, y, 2, 4 + V.length * 5, "F");
+      F("helvetica", "bold", 8.6, col); doc.text(V.length > 1 ? "Les vidéos à voir" : "La vidéo à voir", MG + 5, y + 3.4); y += 3.4;
+      V.forEach(u => { y += 5; F("helvetica", "normal", 8.4, [20, 90, 160]); const t = doc.splitTextToSize(u, CW - 6)[0]; doc.textWithLink(t, MG + 5, y, { url:u }); }); y += 7; };
     /* ======================= LA UNE ======================= */
     prog("Mise en page de la une…");
     const PT = 52, mast = await mastheadMag();
@@ -4889,6 +4892,7 @@ async function genererMagazine(m, mode){
       const ouv = x.repPh.find(p => !x.couv || p.id !== x.couv.id) || x.repPh[0], reste = x.repPh.filter(p => p !== ouv);
       if (ouv) { place(110); if (await photo(ouv, MG, y, CW, 96)) { y += 96 + 4; y += legende(legendePh(ouv, U), MG, y, CW, 2) + 3; } }
       colonnes(corpsMag(U).map((p, i) => ({ t:p, lettrine:i === 0, dcCol:ROUGE, st:i ? "normal" : "bold", c:i ? INK : NAVY })));
+      videos(U, ROUGE);
       const fiche = [["Date", maj1(dateLongue(U))], U.lieu && ["Lieu", U.lieu], piloteActivite(U) && ["Pilote", modLabel(piloteActivite(U))], nbPart(U) && ["Participants", fmtN(nbPart(U))], ...(U.chiffresCles || []).map(c => ["Bilan", `${fmtN(c[0])} ${c[1]}`]), x.phDe(U).length && ["Photos", String(x.phDe(U).length)]].filter(Boolean);
       const fh = fiche.length * 6 + 12; place(fh + 4); doc.setFillColor(...CREME); doc.rect(MG, y, CW, fh, "F"); doc.setFillColor(...ROUGE); doc.rect(MG, y, 2.2, fh, "F");
       F("times", "bolditalic", 12, ROUGE); doc.text("L'essentiel", MG + 6, y + 7); fiche.forEach(([k, t], i) => { F("helvetica", "bold", 8.8, NAVY); doc.text(k, MG + 6, y + 13.5 + i * 6); F("helvetica", "normal", 8.8, INK); doc.text(doc.splitTextToSize(t, CW - 42)[0], MG + 34, y + 13.5 + i * 6); }); y += fh + 7;
@@ -4908,7 +4912,7 @@ async function genererMagazine(m, mode){
       for (const [ai, a] of x.articles.entries()) { if (ai) { place(60); doc.setDrawColor(...LAG); doc.setLineWidth(.5); doc.line(MG, y, W - MG, y); y += 7; }
         titreArt(rubrique(piloteActivite(a)), a.titre || a.type, chapo(a), LAG, 22);
         colonnes(corpsMag(a).map((p, i) => ({ t:p, lettrine:i === 0, dcCol:LAG, st:i ? "normal" : "bold", c:i ? INK : NAVY })));
-        const P = x.artPh.get(a.id) || []; if (P.length) await grille(P.map(p => ({ p, a })), P.length === 1 ? 1 : 2, P.length === 1 ? 92 : 58); y += 3; } }
+        videos(a, LAG); const P = x.artPh.get(a.id) || []; if (P.length) await grille(P.map(p => ({ p, a })), P.length === 1 ? 1 : 2, P.length === 1 ? 92 : 58); y += 3; } }
     /* ======================= EN BREF ======================= */
     if (x.breves.length || x.realisees.length) { ouvrir("breves", "En bref");
       colonnes([...x.breves.map(a => ({ t:`${maj1(dateCourte(a))} — ${a.titre || a.type}${a.lieu ? ", " + a.lieu : ""}${piloteActivite(a) ? " (" + rubrique(piloteActivite(a)) + ")" : ""}.`, puce:OCRE, apres:3 })),
@@ -4923,7 +4927,7 @@ async function genererMagazine(m, mode){
         y = y0 + 28; F("helvetica", "bold", 17, NAVY); splitC(a.titre || a.type, wT).forEach(l => { y += 6.4; cond(l, X, y); }); y += 2;
         if (a.lieu) { F("helvetica", "bolditalic", 9.4, ROUGE); doc.splitTextToSize(a.lieu, wT).forEach(l => { y += 4.4; doc.text(l, X, y); }); y += 2; }
         F("helvetica", "normal", 9.2, INK); corpsMag(a, true).forEach(p => doc.splitTextToSize(p, wT).forEach((l, k, Lz) => { if (place(4.4)) F("helvetica", "normal", 9.2, INK); y += 4.4; ligneJ(l, X, y, wT, k < Lz.length - 1); }));
-        if (doc.getNumberOfPages() === pg0) y = Math.max(y + 4, af ? y0 + 100 : y);
+        if (doc.getNumberOfPages() === pg0) y = Math.max(y + 4, af ? y0 + 100 : y); videos(a, ROUGE);
         const AP = x.avPh.get(a.id) || []; for (const p of AP) { place(66); if (await photo(p, MG, y, 70, 58)) legende(legendePh(p, a), MG + 76, y + 6, CW - 76, 4); y += 63; }
         doc.setDrawColor(230, 210, 210); doc.setLineWidth(.4); doc.line(MG, y, W - MG, y); y += 8; } }
     /* ======================= RETRO, COMMISSIONS, GOUVERNANCE ======================= */
@@ -7653,7 +7657,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261226194152";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261226194732";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
