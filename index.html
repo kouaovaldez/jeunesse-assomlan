@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261226181803"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261226185549"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -104,6 +104,28 @@ main.wrap:focus{outline:none}
 
 .rec-maj dd{text-transform:uppercase}.rec-maj dd.sans-maj{text-transform:none}
 #fm input[type="text"],#fm textarea{text-transform:uppercase}
+
+.pa-panel{display:grid;gap:10px}.pa-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.pa-ring{--p:0;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--surface,#fff) 74%,transparent 75% 100%),conic-gradient(var(--lagune) calc(var(--p)*1%),var(--line,#dde5e4) 0)}
+.pa-ring b{font-size:1.05rem;line-height:1}.pa-ring span{font-size:.72rem;color:var(--muted)}
+.pa-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}.seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:.86rem}.seg button[aria-pressed="true"]{background:var(--lagune);color:#fff}
+.pa-list{display:grid;gap:8px}.pa-grp h4{margin:10px 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pa-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 110px auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--lagune);border-radius:6px;background:var(--surface,#fff)}
+.pa-row.late{border-left-color:var(--bad,#b3261e)}.pa-row.done{border-left-color:var(--ok,#1e7a4a);opacity:.85}
+.pa-t{display:grid;gap:3px}.pa-txt{font-weight:500}.pa-ech{display:grid;gap:2px}.pa-date{font-weight:700;font-variant-numeric:tabular-nums}.pa-date.bad{color:var(--bad,#b3261e)}
+@media (max-width:760px){.pa-row{grid-template-columns:1fr auto}.pa-ech{grid-column:1}.pa-s{grid-column:2;grid-row:1}}
+.at-head{display:grid;gap:2px;margin-bottom:8px}.at-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:8px;align-items:start;margin-bottom:8px}.at-n{font-weight:700;color:var(--muted);padding-top:10px;text-align:right}.at-row textarea{width:100%}.at-p{display:flex;gap:6px;align-items:center;font-size:.82rem;padding-top:10px;white-space:nowrap}
+@media (max-width:640px){.at-row{grid-template-columns:24px minmax(0,1fr)}.at-p,.at-del{grid-column:2}}
+.gp-panel{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-left:4px solid var(--ocre,#E6A04A);background:linear-gradient(90deg,rgba(230,160,74,.10),transparent 60%)}.gp-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,#E6A04A,#B86A12);flex:none}
+.vid-box{position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000}.vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.mod-g1{grid-template-columns:1fr !important}
+.mod-hero{position:relative;padding:22px 24px !important;border-radius:10px;color:#fff;background:linear-gradient(120deg,rgba(15,43,69,.94),rgba(13,92,99,.88)),url("photos/plage-assomlan-1.jpg") center/cover;box-shadow:0 10px 30px rgba(15,43,69,.18);margin-bottom:16px}
+.mod-hero.mod-c{background:linear-gradient(120deg,rgba(13,92,99,.94),rgba(30,122,74,.85)),url("photos/plage-assomlan-1.jpg") center/cover}
+.mod-hero.mod-p{background:linear-gradient(120deg,rgba(15,43,69,.94),rgba(184,106,18,.82)),url("photos/plage-assomlan-1.jpg") center/cover}
+.mod-hero h2,.mod-hero p{color:#fff !important}.mod-hero p{opacity:.92}.mod-hero .eyebrow-s{color:#F2C58A !important}
+.mod-hero .btn{background:#fff;color:var(--nuit,#0F2B45);border-color:#fff}
+.pa-row>*{min-width:0}
 </style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
@@ -1003,6 +1025,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
       <a href="#finances" data-v="finances"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg><span class="lbl">Finances</span></a>
       <a href="#bureau" data-v="bureau"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg><span class="lbl">Bureau</span></a>
       <a href="#modules" data-v="modules"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">Commissions et postes</span></a>
+      <a href="#monmodule" data-v="monmodule" id="navMonMod" hidden><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">Mon module</span></a>
       <a href="#taches" data-v="taches"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lbl">Suivi des tâches</span><span class="count" id="cRet" hidden>0</span></a>
       <a href="#bilan" data-v="bilan"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="lbl">Bilan de gestion</span></a>
       <span class="tab-sep" id="sepAdm">Contrôle</span>
@@ -1126,7 +1149,7 @@ const optLabel = (f, v) => Array.isArray(f.o && f.o[0]) ? ((f.o.find(o => o[0] =
 const S = {
   mode:"init", canWrite:true, assets:null, downloads:null, db:null,
   jeunes:new Map(), binomes:new Map(), config:{ village:"Assomlan", animation:true },
-  mod:{ partenaires:new Map(), commpub:new Map(), commcfg:new Map(), diaspora:new Map(), idees:new Map(), votes:new Map(), tachesmod:new Map(), cvjeune:new Map(), cvpj:new Map(), engagements:new Map(), objectifs:new Map(), operations:new Map(), activites:new Map(), accompagnements:new Map(), bureau:new Map(), patrimoine:new Map(), rapprochements:new Map(), budgets:new Map(), actions:new Map(), eleves:new Map(), volontaires:new Map(), seances:new Map(), evaluations:new Map() },
+  mod:{ attribs:new Map(), corbeille:new Map(), partenaires:new Map(), commpub:new Map(), commcfg:new Map(), diaspora:new Map(), idees:new Map(), votes:new Map(), tachesmod:new Map(), cvjeune:new Map(), cvpj:new Map(), engagements:new Map(), objectifs:new Map(), operations:new Map(), activites:new Map(), accompagnements:new Map(), bureau:new Map(), patrimoine:new Map(), rapprochements:new Map(), budgets:new Map(), actions:new Map(), eleves:new Map(), volontaires:new Map(), seances:new Map(), evaluations:new Map() },
   loaded:{ jeunes:false, binomes:false, comptes:false }, journal:[], comptes:new Map(), session:null, authShown:null, lastAct:0, jLimit:300, jUnsub:null, uid:null, user:null, names:{}, view:"tableau", shown:null, drawing:false, preview:null, lastMsg:null, filters:{}
 };
 
@@ -1195,7 +1218,7 @@ const SESSION_KEY = "mentorat-assomlan-session", SESSION_MAX_MIN = 30;
 /* Fonctions au sein du bureau : seules celles marquees « delivre » permettent, avec le statut d'administrateur, de delivrer les statuts. */
 const FONCTIONS = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Secrétaire général", "Secrétaire général adjoint", "Trésorier", "Trésorier adjoint", "Commissaire aux comptes", "Porte-parole", "Responsable de commission", "Adjoint au responsable de commission", "Membre de la jeunesse"];
 const FONCTIONS_DELIVRANTES = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Vice-président", "Secrétaire général"];
-const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","soutien","historique","parametres","administration"];
+const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","monmodule","soutien","historique","parametres","administration"];
 /* Fonctionnalites secondaires attribuables, une a une, aux utilisateurs. */
 const PERMS = [
   ["recensement", "Consulter le recensement, les fiches et les CV des jeunes", ["recensement", "actifs", "chomage", "cv", "cartes"]],
@@ -1214,7 +1237,7 @@ const PERM = Object.fromEntries(PERMS.map(([k, l, v]) => [k, { l, v }]));
 const PERMS_DEFAUT = ["recensement", "programme"];
 const PERM_DEP = { saisieActivites:"programme", saisieRencontres:"mentorat", saisieSoutien:"soutien" };
 const VIEWS_ROLE = {
-  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","soutien","historique"],
+  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","monmodule","soutien","historique"],
   admin:TOUTES_VUES, president:TOUTES_VUES
 };
 const role = () => S.session ? S.session.role : null;
@@ -1236,9 +1259,9 @@ const vuesCommission = c => [...VUES_GENERALES, ...VUES_COMMISSION, ...(COMM_VUE
 const GENERALES_ACT = ["Assemblée générale", "Assemblée générale d'évaluation", "Festival de la Jeunesse"];
 const actDeMaComm = a => !!maComm() && (canonComm(a.responsable || "") === maComm() || a.responsable === porteurComm(maComm()) || piloteActivite(a) === "C:" + maComm());
 const actVisible = a => !maComm() || actDeMaComm(a) || GENERALES_ACT.includes(a.type);
-const allowed = v => { if (!S.session) return false; if (v === "evenements" || v === "phototheque" || v === "magazine") return true; if (role() === "commission") return vuesCommission(maComm()).includes(v); if (role() === "utilisateur") return v === "tableau" || permsDe(monCompte()).some(p => (PERM[p] ? PERM[p].v : []).includes(v)); return (VIEWS_ROLE[role()] || []).includes(v); };
+const allowed = v => { if (!S.session) return false; if (v === "monmodule") return !!monModule(); if (v === "evenements" || v === "phototheque" || v === "magazine") return true; if (role() === "commission") return vuesCommission(maComm()).includes(v); if (role() === "utilisateur") return v === "tableau" || permsDe(monCompte()).some(p => (PERM[p] ? PERM[p].v : []).includes(v)); return (VIEWS_ROLE[role()] || []).includes(v); };
 /* Peut delivrer les statuts : le president, et les administrateurs vice-presidents ou secretaire general. */
-const FICHES_DELIVRANTES = ["JA-0001"]; /* pilier de la présidence (décision de Valdez, 26/12/2026) */
+const FICHES_DELIVRANTES = { includes:j => !!j && j === (S.config.gestionnaire === undefined ? "JA-0001" : (S.config.gestionnaire || "")) }; /* pilier de la présidence (décision de Valdez, 26/12/2026) */
 const delivre = c => !!c && c.actif !== false && (c.role === "president" || (c.role === "admin" && (FONCTIONS_DELIVRANTES.includes(c.fonction) || FICHES_DELIVRANTES.includes(c.jeuneId))));
 const canGrant = () => S.canWrite && delivre(monCompte());
 /* Saisies secondaires ouvertes aux utilisateurs habilites. */
@@ -1247,7 +1270,7 @@ const canAct = k => CAN() || (S.canWrite && (aPerm(k === "activite" ? "saisieAct
 const canExport = () => (role() !== "utilisateur" && role() !== "commission") || aPerm("exports");
 const canPact = a => CAN() || (S.canWrite && role() === "commission" && !!a && (estMaPorteur(a.porteur) || piloteAction(a) === "C:" + maComm()));
 const comptes = () => [...S.comptes.values()].sort((a, b) => ROLE_ORDRE.indexOf(a.role) - ROLE_ORDRE.indexOf(b.role) || (a.nom || "").localeCompare(b.nom || "", "fr"));
-const fonctionDe = c => c.role === "president" ? "Président de la jeunesse" : (c.fonction || "");
+const fonctionDe = c => c.role === "president" ? "Président de la jeunesse" : estGP(c) ? [c.fonction, "Gestionnaire principal du site"].filter(Boolean).join(" · ") : (c.fonction || "");
 /* Ce que l'auteur peut faire sur un compte donne. */
 function droitsSur(c){
   const me = monCompte(); if (!delivre(me)) return { ok:false, motif:"Seuls le président, les vice-présidents et le secrétaire général délivrent les statuts." };
@@ -1255,6 +1278,8 @@ function droitsSur(c){
   if (c.id === me.id) return { ok:true, soiMeme:true };
   if (me.role === "president") return { ok:true };
   if (c.role === "president") return { ok:false, motif:"Le compte du président ne peut être modifié que par lui-même." };
+  if (estGP(c)) return { ok:false, motif:"Seul le président modifie le compte du gestionnaire principal du site." };
+  if (estGP(me)) return { ok:true };
   if (delivre(c)) return { ok:false, motif:"Seul le président modifie le compte d'un vice-président ou du secrétaire général." };
   return { ok:true };
 }
@@ -1743,6 +1768,18 @@ function panneauARelier(){
       return `<tr><td><b>${esc(c.nom)}</b>${c.jeuneId ? `<div class="sub2">fiche ${esc(c.jeuneId)} retirée du recensement</div>` : ""}</td><td class="mono">${esc(c.identifiant)}</td><td>${ROLES[c.role] || ""}</td><td>${f ? `${esc(full(f))} <span class="mono sub2">${esc(f.id)}</span>` : `<span class="sub2">Aucune</span>`}</td>
         <td style="white-space:nowrap">${f ? `<button class="btn primary" data-crelier="${esc(c.id)}|${esc(f.id)}">Relier</button> ` : ""}<button class="btn ghost" data-compte="${esc(c.id)}">Choisir la fiche</button> <button class="btn ghost" data-csupp="${esc(c.id)}" style="color:var(--bad,#b3261e)">Supprimer</button></td></tr>`; }).join("")}</tbody></table></div></div>`;
 }
+
+function panneauGP(){
+  const C = comptes().filter(c => c.role === "admin" && c.jeuneId && c.actif !== false), gp = C.find(estGP), j = S.jeunes.get(gpFiche());
+  return `<div class="panel gp-panel"><div class="gp-ic" aria-hidden="true">★</div><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Gestionnaire principal du site</h3>
+    <p style="margin:0">${gp ? `<b>${esc(gp.nom)}</b>${j ? ` (${esc(full(j))}, fiche ${esc(j.id)})` : ""}` : gpFiche() ? `Fiche ${esc(gpFiche())}${j ? ` (${esc(full(j))})` : ""} — aucun compte administrateur actif relié à cette fiche.` : "Aucun."}</p>
+    <p class="sub2" style="margin:4px 0 0">Pilier de la gestion du site : il gère les comptes et les accès (sauf celui du président), les attributions, les plans d'actions, les modules, les événements et les contenus. Les actes propres au président restent au président. Seul le président peut changer ou retirer ce rôle.</p></div>
+    ${isPresident() && S.canWrite ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="gpSel" aria-label="Gestionnaire principal"><option value="">— Aucun —</option>${C.map(c => `<option value="${esc(c.jeuneId)}" ${c.jeuneId === gpFiche() ? "selected" : ""}>${esc(c.nom)} · ${esc(c.jeuneId)}</option>`).join("")}</select><button class="btn" id="gpSave">Enregistrer</button></div>` : ""}</div>`;
+}
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#btnNewEng") && CAN()) openEngagement(null); });
+document.addEventListener("click", async e => { if (!e.target.closest || !e.target.closest("#gpSave") || !isPresident()) return; const v = $("#gpSel").value;
+  await Store.putConfig({ ...S.config, gestionnaire:v }); S.config = { ...S.config, gestionnaire:v }; if (S.mode === "local") await Local.save();
+  journal("Comptes", v ? `Gestionnaire principal du site : fiche ${v}.` : "Rôle de gestionnaire principal du site retiré.", "", true); render(); });
 function vAdministration(){
   const C = comptes(), J = S.journal, F = S.filters, G = canGrant();
   const opsOf = id => J.filter(e => e.par === id);
@@ -1756,6 +1793,7 @@ function vAdministration(){
   <div class="view-head"><div><h2>Gestionnaires et statuts</h2><p>Les statuts sont délivrés par le président de la jeunesse, les vice-présidents et le secrétaire général. Les administrateurs ont accès à toutes les fonctionnalités ; les utilisateurs n'accèdent qu'aux fonctionnalités secondaires qui leur sont attribuées.</p></div>
     <div class="actions">${G ? `<button class="btn primary" id="newCompte">${ICON.plus} Créer un compte</button>` : ""}</div></div>
   ${G ? "" : `<div class="banner ro"><b>Consultation.</b> En tant qu'administrateur, vous voyez la liste des gestionnaires ; seuls le président, les vice-présidents et le secrétaire général délivrent ou retirent les statuts.</div>`}
+  ${panneauGP()}
   ${panneauARelier()}
   <div class="kpis">
     <div class="kpi ocre"><span class="lab">Délivrent les statuts</span><span class="val num">${delivreurs.length}</span><span class="hint">${delivreurs.map(c => esc(c.nom)).join(", ") || "—"}</span></div>
@@ -2269,8 +2307,8 @@ const btnAdd = (id, label, extra = "") => CAN() ? `<button class="btn primary" i
 function vProgramme(){
   const bp = bilanProgramme(), E = engagements(), O = objectifs(), F = S.filters;
   if (!E.length && !O.length) return `<section class="view"><div class="view-head"><div><h2>Programme « Assomlan d'abord »</h2><p>Les engagements de campagne et les objectifs des commissions.</p></div></div>
-    <div class="panel"><div class="empty-state"><h3>Programme non chargé</h3><span>Chargez le programme présenté pendant la campagne : ses engagements datés et ses objectifs, que chaque commission chiffrera ensuite.</span>
-    ${CAN() ? `<button class="btn primary" id="btnSeedProg">Charger le programme de campagne</button>` : ""}</div></div></section>`;
+    <div class="panel"><div class="empty-state"><h3>${S.config.engZero ? "Programme : on repart de zéro" : "Programme non chargé"}</h3><span>${S.config.engZero ? "Les anciens engagements datés ont été retirés. Ajoutez les nouveaux engagements au fur et à mesure ; les plans d'actions des fonctions sont dans « Commissions et postes »." : "Chargez le programme présenté pendant la campagne : ses engagements datés et ses objectifs, que chaque commission chiffrera ensuite."}</span>
+    ${CAN() && !S.config.engZero ? `<button class="btn primary" id="btnSeedProg">Charger le programme de campagne</button>` : ""}${CAN() && S.config.engZero ? `<button class="btn primary" id="btnNewEng">Ajouter un engagement</button>` : ""}</div></div></section>`;
   const axeF = F.paxe || "";
   const Ef = E.filter(e => !axeF || e.axe === axeF), Of = O.filter(o => !axeF || o.axe === axeF);
   const groupes = DELAI_ORDRE.map(g => [g, Ef.filter(e => delaiLabel(e) === g)]).filter(([, l]) => l.length);
@@ -2711,7 +2749,7 @@ function openActivite(id){
     + fld("Participants : jeunes hommes", inp("vH", a.hommes, "number", `min="0" ${ro}`)) + fld("Participants : jeunes filles", inp("vF", a.femmes, "number", `min="0" ${ro}`))
     + fld("Résultat chiffré (facultatif)", inp("vQte", a.quantite, "number", `min="0" step="any" ${ro}`)) + fld("Unité du résultat", inp("vUni", a.unite, "text", `maxlength="30" placeholder="arbres plantés, sacs de déchets, élèves…" ${ro}`))
     + `<label class="f full" id="vAutWrap" ${a.type === "Signalement aux autorités" || a.type === "Demande d'analyse de l'eau" ? "" : "hidden"}><span>Autorité ou service saisi (voie officielle)</span>${inp("vAut", a.autorite, "text", `maxlength="160" ${ro}`)}<small>Les activités suspectes sont signalées aux autorités compétentes ; aucun jeune n'intervient lui-même.</small></label>`
-    + fld("Compte rendu", txa("vCR", a.compteRendu, 4).replace("<textarea", `<textarea ${ro}`), "full") + fld("Décisions prises", txa("vDec", a.decisions, 2).replace("<textarea", `<textarea ${ro}`), "full"),
+    + fld("Vidéos (liens YouTube, Facebook, Google Drive… une par ligne)", txa("vVid", (a.videos || []).join("\n"), 2).replace("<textarea", `<textarea ${ro} placeholder="https://youtu.be/…"`), "full") + fld("Compte rendu", txa("vCR", a.compteRendu, 4).replace("<textarea", `<textarea ${ro}`), "full") + fld("Décisions prises", txa("vDec", a.decisions, 2).replace("<textarea", `<textarea ${ro}`), "full"),
     id && CAN() ? `<button type="button" class="btn danger" id="vDel" style="margin-right:auto">Supprimer</button>` : "", true);
   $("#vType").onchange = () => { $("#vAutWrap").hidden = !["Signalement aux autorités", "Demande d'analyse de l'eau"].includes(val("vType")); };
   $("#vType").addEventListener("change", () => { const p = $("#vPil"); if (p && !p.dataset.touche && TYPE_PILOTE[val("vType")]) p.value = TYPE_PILOTE[val("vType")]; }); $("#vPil").addEventListener("change", e => { e.target.dataset.touche = "1"; });
@@ -2720,7 +2758,7 @@ function openActivite(id){
     if (!val("vDate")) return err("Indiquez la date."); if (!val("vTit")) return err("Donnez un intitulé à l'activité.");
     const n = k => val(k) === "" ? null : +val(k);
     const d = { ...a, id:a.id || uid("ACT"), date:val("vDate"), heure:val("vHeure"), type:val("vType"), titre:val("vTit"), lieu:val("vLieu"), mode:val("vMode"), responsable:maComm() ? porteurComm(maComm()) : val("vResp"), pilote:maComm() ? "C:" + maComm() : val("vPil"), hommes:n("vH"), femmes:n("vF"), quantite:n("vQte"), unite:val("vUni"),
-      autorite:val("vAut"), compteRendu:val("vCR"), decisions:val("vDec"), zeroAlcool:a.zeroAlcool, modifie:new Date().toISOString(), saisiPar:a.saisiPar || moi().nom };
+      autorite:val("vAut"), videos:val("vVid").split(/\s+/).map(x => x.trim()).filter(x => /^https:\/\//.test(x)).slice(0, 10), compteRendu:val("vCR"), decisions:val("vDec"), zeroAlcool:a.zeroAlcool, modifie:new Date().toISOString(), saisiPar:a.saisiPar || moi().nom };
     try { await saveDoc("activites", d, "Activité", `${id ? "Activité mise à jour" : "Activité enregistrée"} : ${d.type} du ${fmtDate(d.date)} — ${d.titre}.`); } catch(x) { err(errText(x)); } };
 }
 
@@ -3493,10 +3531,16 @@ function attribTitulaire(x){
   return L.length ? L.join(" ; ") : VACANT;
 }
 function burAttributions(){
-  const G = ["Bureau exécutif", "Postes stratégiques", "Commissions", "Organes de contrôle et de conseil"];
-  return G.map(g => `<div class="panel"><h3>${g}</h3>${BUREAU_DATA.attrib.filter(x => x.groupe === g).map(x => `<details class="attr"><summary><b>${esc(x.titre)}</b><span class="sub2">${esc(x.who)} : ${esc(attribTitulaire(x))}</span></summary>
-    <p style="margin:6px 0 8px;font-style:italic">${esc(x.mission)}</p><ul style="margin:0 0 8px;padding-left:20px">${x.attrib.map(a => `<li style="margin:3px 0">${esc(a)}</li>`).join("")}</ul>
-    <p class="attr-lim"><b>Limite de compétence.</b> ${esc(x.limite)}</p></details>`).join("")}</div>`).join("");
+  const G = [["Bureau exécutif", ["Le Président de la jeunesse", "Le 1er Vice-président", "Le 2ème Vice-président", "Le 3ème Vice-président", "Le 4ème Vice-président"]],
+    ["Postes stratégiques", ["Le Secrétaire général", "Le 1er Secrétaire général adjoint", "Le 2ème Secrétaire général adjoint", "Le 3ème Secrétaire général adjoint", "Le Trésorier", "Le Trésorier adjoint", "Le Porte-parole et son adjoint"]],
+    ["Commissions", ["__commun", ...Object.keys(ATTRIB_WORD).filter(k => k.startsWith("Commission "))]],
+    ["Organes de contrôle et de conseil", ["La commission de contrôle (Commissaire aux comptes et son adjoint)", "La commission Discipline et Civisme", "Le Conseil des sages"]]];
+  const old = t => BUREAU_DATA.attrib.find(x => x.titre === t || x.titre.replace(" (intitulé à confirmer)", "") === t) || { who:"Titulaire", val:"" };
+  const modDe = t => MODULES.find(m => titreMod(m) === t);
+  return `<p class="sub2" style="margin:0 0 12px">Source : ${ATTRIB_REF}, puis les modifications faites sur le site. ${canAttr() ? "Ouvrez une fonction pour ajouter, modifier ou supprimer une attribution." : ""}</p>` + G.map(([g, L]) => `<div class="panel"><h3>${g}</h3>${L.map(t => { const A = attrDe(t); if (!A) return ""; const md = modDe(t), o = old(t), lab = t === "__commun" ? "Dispositions communes à toutes les commissions" : t;
+    return `<details class="attr"><summary><b>${esc(lab)}</b>${t === "__commun" ? "" : `<span class="sub2">${esc(o.who)} : ${esc(attribTitulaire({ ...o, titre:t }))}</span>`}<span class="chip full" style="margin-left:auto">${A.attrib.length}</span></summary>
+    ${A.mission ? `<p style="margin:6px 0 8px;font-style:italic">${esc(A.mission)}</p>` : ""}<ul style="margin:0 0 8px;padding-left:20px">${A.attrib.map(a => `<li style="margin:3px 0">${esc(a.t)}${a.prop ? ` <span class="tm-prop">à valider</span>` : ""}</li>`).join("")}</ul>
+    ${A.limite ? `<p class="attr-lim"><b>Limite de compétence.</b> ${esc(A.limite)}</p>` : ""}<p style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0">${canAttr() ? `<button class="btn ghost" data-attred="${esc(t)}">Modifier les attributions</button>` : ""}${md ? `<button class="btn ghost" data-mod="${esc(md.k)}">Plan d'actions et tâches ›</button>` : ""}</p></details>`; }).join("")}</div>`).join("");
 }
 function burPlan(){
   const F = S.filters, porteurs = [...new Set(actions().map(a => a.porteur))].filter(p => !maComm() || estMaPorteur(p)), pf = porteurs.includes(F.pPort) ? F.pPort : "", st = F.pStat || "";
@@ -3750,11 +3794,11 @@ const TM_PDF = {
 };
 const tmSlug = k => String(k).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const tmPropre = x => { const t = String(x || "").trim().replace(/\s*[;.]\s*$/, ""); return t ? t.charAt(0).toUpperCase() + t.slice(1) + "." : ""; };
-function attribMod(m){
+function attribMod_v1(m){
   if (m.type === "Commission") return BUREAU_DATA.attrib.find(x => x.titre.replace(" (intitulé à confirmer)", "") === "Commission " + m.l);
   return BUREAU_DATA.attrib.find(x => x.titre === (m.s ? m.s.att : m.att));
 }
-function tachesDe(m){
+function tachesDe_v1(m){
   const att = attribMod(m); let base = att ? att.attrib.slice() : [];
   if (m.s && m.s.att === "Les Secrétaires généraux adjoints") base = base.filter(x => x.startsWith(m.l + " :")).flatMap(x => x.slice(m.l.length + 2).split(/\s*;\s*/));
   const T = S.mod.tachesmod, L = [], pdf = TM_PDF[m.k];
@@ -3767,17 +3811,24 @@ function tachesDe(m){
   [...T.values()].filter(d => d.mod === m.k && d.src === "ajout" && !d.retiree).sort((a, b) => String(a.cree || "").localeCompare(String(b.cree || ""))).forEach(d => L.push({ statut:"À organiser", ...d }));
   return L;
 }
-const canTM = m => CAN() || (S.canWrite && role() === "commission" && m.k === "C:" + maComm());
+const canTM_v1 = m => CAN() || (S.canWrite && role() === "commission" && m.k === "C:" + maComm());
 function tachesPanel(m, att){
-  const L = tachesDe(m), ok = L.filter(t => t.statut === "Assurée").length, peut = canTM(m);
-  return `<div class="panel"><h3>${m.type === "Commission" ? "Tâches de la commission" : "Tâches de la fonction"}</h3>
-    <div class="tm-bar">${bar(L.length ? ok / L.length : 0)}<span class="num" style="font-size:.85rem;white-space:nowrap">${ok}/${L.length} assurée${ok > 1 ? "s" : ""}</span></div>
-    <p class="sub2" style="margin:0 0 4px">Toutes les tâches confiées à ${m.type === "Commission" ? "la commission" : "la fonction"} par les attributions du bureau${TM_PROPOSE[m.k] ? ", complétées par des tâches proposées à valider" : ""}. ${peut ? "Touchez « Suivre » pour indiquer où en est chaque tâche." : ""}</p>
-    ${L.length ? `<div class="tm-list">${L.map(t => `<div class="tm-row"><div class="tm-t">${esc(t.txt)}${t.src === "propose" && !t.validee ? `<span class="tm-prop">Proposée · à valider</span>` : ""}${t.src === "ajout" ? `<span class="tm-aj">Ajoutée</span>` : ""}${t.src === "commun" ? `<span class="tm-aj">Toutes les commissions</span>` : ""}${t.note ? `<span class="sub2">${esc(t.note)}</span>` : ""}</div>
-      <div class="tm-s"><span class="chip ${TM_CHIP[t.statut] || "full"}">${esc(t.statut)}</span>${t.dernier ? `<span class="sub2 num">dernière fois le ${fmtDate(t.dernier)}</span>` : ""}</div>${peut ? `<button type="button" class="btn ghost" data-tm="${esc(t.id)}" data-tmm="${esc(m.k)}">Suivre</button>` : ""}</div>`).join("")}</div>` : `<p class="muted-p">Aucune attribution écrite pour cette fonction.</p>`}
-    ${peut ? `<button type="button" class="btn ghost" data-tmadd="${esc(m.k)}">${ICON.plus} Ajouter une tâche</button>` : ""}
-    ${(TM_PDF[m.k] || att) ? `<p class="attr-lim" style="margin-top:12px"><b>Limite de compétence.</b> ${esc(TM_PDF[m.k] ? TM_PDF[m.k].lim : att.limite || "")}${m.type === "Commission" ? " " + TM_COMMUN_REGLE : ""}</p>` : ""}
-    <p class="sub2" style="margin:8px 0 0">Source : ${TM_PDF[m.k] ? `${TM_PDF_REF} (${TM_PDF[m.k].art})${TM_PDF[m.k].garder.length ? ", complété par les attributions déjà inscrites sur le site" : ""}` : "attributions inscrites sur le site"}${m.type === "Commission" ? ` ; dispositions communes du ${TM_PDF_REF}` : ""}.</p></div>`;
+  const L = tachesDe(m), ok = L.filter(t => t.statut === "Assurée").length, ret = L.filter(tmRetard).length, peut = canTM(m), ti = titreMod(m), F = S.filters, vue = F.tmVue === "cal" ? "cal" : "attr";
+  const pct = L.length ? Math.round(ok * 100 / L.length) : 0;
+  const ligne = t => `<div class="pa-row ${tmRetard(t) ? "late" : ""} ${t.statut === "Assurée" ? "done" : ""}"><div class="pa-t"><span class="pa-txt">${esc(t.txt)}</span>${t.src === "propose" && !t.validee ? `<span class="tm-prop">Proposée · à valider</span>` : ""}${t.src === "ajout" ? `<span class="tm-aj">Ajoutée</span>` : ""}${t.src === "commun" ? `<span class="tm-aj">Toutes les commissions</span>` : ""}${t.note ? `<span class="sub2">${esc(t.note)}</span>` : ""}</div>
+    <div class="pa-ech"><span class="pa-date ${tmRetard(t) ? "bad" : ""}">${esc(echLabel(t))}</span><span class="sub2">${esc(t.per || "")}${t.echPropose && t.ech ? " · proposée" : ""}</span></div>
+    <div class="pa-s"><span class="chip ${TM_CHIP[t.statut] || "full"}">${esc(t.statut)}</span></div>${peut ? `<button type="button" class="btn ghost" data-tm="${esc(t.id)}" data-tmm="${esc(m.k)}">Modifier</button>` : ""}</div>`;
+  let corps;
+  if (vue === "cal") { const G = {}; L.slice().sort((a, b) => (a.ech || "9999").localeCompare(b.ech || "9999")).forEach(t => { const k = t.ech ? t.ech.slice(0, 7) : "zz"; (G[k] = G[k] || []).push(t); });
+    corps = Object.entries(G).map(([k, l]) => `<div class="pa-grp"><h4>${k === "zz" ? "Au besoin ou à fixer" : maj1(new Date(k + "-15T12:00:00").toLocaleDateString("fr-FR", { month:"long", year:"numeric" }))}</h4>${l.map(ligne).join("")}</div>`).join(""); }
+  else corps = L.map(ligne).join("");
+  return `<div class="panel pa-panel"><div class="pa-top"><div><h3 style="margin:0">Plan d'actions de ${m.type === "Commission" ? "la commission" : "la fonction"}</h3><p class="sub2" style="margin:4px 0 0">Chaque attribution est une action à mener, avec son échéance. Les échéances marquées « proposée » sont à confirmer ou à changer.</p></div>
+    <div class="pa-ring" style="--p:${pct}"><b>${pct} %</b><span>${ok}/${L.length}</span></div></div>
+    <div class="pa-tools"><div class="seg" role="group" aria-label="Affichage"><button type="button" data-tmvue="attr" aria-pressed="${vue === "attr"}">Par attribution</button><button type="button" data-tmvue="cal" aria-pressed="${vue === "cal"}">Par échéance</button></div>${ret ? `<span class="chip bad">${ret} en retard</span>` : `<span class="chip ok">aucun retard</span>`}
+      ${peut ? `<button type="button" class="btn primary" data-tmadd="${esc(m.k)}">${ICON.plus} Ajouter une tâche</button>` : ""}${canAttr() && ti ? `<button type="button" class="btn ghost" data-attred="${esc(ti)}">Modifier les attributions</button>` : ""}</div>
+    ${L.length ? `<div class="pa-list">${corps}</div>` : `<p class="muted-p">Aucune attribution écrite pour cette fonction.</p>`}
+    ${att && att.limite ? `<p class="attr-lim" style="margin-top:12px"><b>Limite de compétence.</b> ${esc(att.limite)}</p>` : ""}
+    <p class="sub2" style="margin:8px 0 0">Source : ${S.mod.attribs.get(attrSlug(ti)) && !S.mod.attribs.get(attrSlug(ti)).supprime ? `attributions modifiées sur le site (${esc(S.mod.attribs.get(attrSlug(ti)).majPar || "")})` : ATTRIB_REF}.</p></div>`;
 }
 function outilsPanel(m){
   const V = (TM_OUTILS[m.k] || []).filter(v => allowed(v));
@@ -3793,23 +3844,111 @@ function supervisionPanel(m){
 }
 function openTacheMod(mk, id){
   const m = MODK[mk]; if (!m || !canTM(m)) return;
-  const nouv = !id, t = nouv ? { id:uid("TM"), mod:mk, src:"ajout", statut:"À organiser", txt:"" } : tachesDe(m).find(x => x.id === id); if (!t) return;
+  const nouv = !id, t = nouv ? { id:uid("TM"), mod:mk, src:"ajout", statut:"À organiser", txt:"", ech:"", per:"Une fois" } : tachesDe(m).find(x => x.id === id); if (!t) return;
+  const PER = ["Une fois", "Une fois, puis suivi", "Chaque semaine", "Chaque mois", "Chaque trimestre", "Chaque semestre", "Chaque année", "Chaque année scolaire", "En continu, mise à jour chaque mois", "En continu, bilan à chaque assemblée semestrielle", "Au besoin"];
   sheet.peut = true;
-  const err = sheet("fTm", nouv ? "Ajouter une tâche" : "Suivre une tâche",
-    (t.src === "ajout" ? fld("Tâche", txa("tmTxt", t.txt, 2), "full") : `<div class="full"><p style="margin:0 0 4px" class="sub2">${esc(modLabel(mk))}</p><p style="margin:0">${esc(t.txt)}</p>${t.src === "propose" ? `<p class="sub2" style="margin:6px 0 0">Tâche proposée pour compléter les attributions écrites${t.validee ? " · validée" : " · à valider par le bureau"}.</p>` : ""}</div>`)
+  const err = sheet("fTm", nouv ? "Ajouter une tâche" : "Modifier la tâche",
+    `<div class="full"><p style="margin:0" class="sub2">${esc(modLabel(mk))}</p>${t.attrTxt ? `<p class="sub2" style="margin:4px 0 0">Découle de l'attribution : « ${esc(t.attrTxt)} »</p>` : ""}</div>`
+    + fld("Tâche", txa("tmTxt", t.txt, 2), "full")
+    + fld("Échéance", inp("tmEch", t.ech || "", "date")) + fld("Périodicité", sel("tmPer", PER.includes(t.per) ? PER : [t.per, ...PER], t.per || "Une fois"))
     + fld("Où en est la tâche ?", sel("tmStat", TM_STAT, t.statut || "À organiser")) + fld("Dernière fois réalisée le", inp("tmDate", t.dernier, "date", `max="${today()}"`))
     + fld("Note (facultatif)", txa("tmNote", t.note, 2), "full")
-    + (CAN() && t.src === "propose" ? fld("Tâche proposée", sel("tmVal", ["À valider", "Validée", "Retirée"], t.validee ? "Validée" : "À valider"), "full") : ""),
-    !nouv && CAN() && t.src === "ajout" ? `<button type="button" class="btn danger" id="tmDel" style="margin-right:auto">Supprimer</button>` : "");
-  if ($("#tmDel")) $("#tmDel").onclick = async () => { await Store.putDoc("tachesmod", { ...t, retiree:true, majLe:new Date().toISOString(), majPar:moi().nom }); journal("Bureau", `Tâche retirée — ${modLabel(mk)} : « ${t.txt} ».`); closeLayer(); toast("Tâche retirée."); };
+    + (t.src === "propose" ? fld("Tâche proposée", sel("tmVal", ["À valider", "Validée"], t.validee ? "Validée" : "À valider"), "full") : ""),
+    !nouv ? `<button type="button" class="btn danger" id="tmDel" style="margin-right:auto">Supprimer la tâche</button>` : "");
+  if ($("#tmDel")) $("#tmDel").onclick = () => confirmBox("Supprimer cette tâche ?", `<p style="margin:0">${esc(t.txt)}</p>${t.attrTxt ? `<p class="sub2" style="margin:8px 0 0">Elle disparaît du plan d'actions. L'attribution reste écrite ; pour la retirer aussi, utilisez « Modifier les attributions ».</p>` : ""}`, "Supprimer", async () => { await Store.putDoc("tachesmod", { ...t, retiree:true, majLe:new Date().toISOString(), majPar:moi().nom }); journal("Bureau", `Tâche supprimée — ${modLabel(mk)} : « ${t.txt} ».`); toast("Tâche supprimée."); });
   $("#fTm").onsubmit = async ev => { ev.preventDefault();
-    const txt = t.src === "ajout" ? val("tmTxt").trim() : t.txt; if (!txt) return err("Décrivez la tâche.");
-    const st = val("tmStat"), dt = val("tmDate"); if (dt && dt > today()) return err("La date ne peut pas être dans le futur.");
+    const txt = val("tmTxt").trim(); if (!txt) return err("Décrivez la tâche.");
+    const st = val("tmStat"), dt = val("tmDate"); if (dt && dt > today()) return err("La date de réalisation ne peut pas être dans le futur.");
+    const ech = val("tmEch"), per = val("tmPer"); if (!ech && per !== "Au besoin") return err("Fixez une échéance (ou choisissez la périodicité « Au besoin »).");
     const v = $("#tmVal") ? val("tmVal") : null;
-    const d = { id:t.id, mod:mk, src:t.src, txt, statut:st, dernier:dt || "", note:val("tmNote").trim(), majPar:moi().nom, majLe:new Date().toISOString(), cree:t.cree || new Date().toISOString(),
-      ...(t.src === "propose" ? { validee:v ? v === "Validée" : !!t.validee, retiree:v === "Retirée" } : {}) };
-    try { await saveDoc("tachesmod", d, "Bureau", `${modLabel(mk)} — tâche « ${txt} » : ${st}${dt ? ` (le ${fmtDate(dt)})` : ""}${v === "Retirée" ? " — tâche proposée retirée" : v === "Validée" && !t.validee ? " — tâche proposée validée" : ""}.`); } catch(x) { err(errText(x)); } };
+    const d = { id:t.id, mod:mk, src:t.src, txt, statut:st, dernier:dt || "", note:val("tmNote").trim(), echeance:ech, periodicite:per, majPar:moi().nom, majLe:new Date().toISOString(), cree:t.cree || new Date().toISOString(),
+      ...(t.src !== "ajout" && txt !== t.attrTxt ? { txtMod:txt } : {}), ...(t.attrId ? { attrId:t.attrId } : {}), ...(t.src === "propose" ? { validee:v === "Validée" } : {}) };
+    try { await saveDoc("tachesmod", d, "Bureau", `${modLabel(mk)} — ${nouv ? "tâche ajoutée" : "tâche"} « ${txt} » : ${st}, échéance ${ech ? fmtDate(ech) : per.toLowerCase()}.`); } catch(x) { err(errText(x)); } };
 }
+
+
+/* =================== ATTRIBUTIONS (document Word du 26/12/2026, modifiables) =================== */
+const ATTRIB_WORD = {"Le Président de la jeunesse": {"mission": "Le Président incarne la jeunesse d'Assomlan, la représente et veille à l'exécution du programme sur lequel il a été élu.", "attrib": [{"t": "Représenter la jeunesse auprès du Chef du village, de la notabilité, des autorités administratives et des partenaires"}, {"t": "Convoquer et présider les réunions du bureau exécutif et les assemblées générales"}, {"t": "Veiller à l'exécution du programme « Assomlan d'abord » et en rendre compte lors des assemblées générales d'évaluation semestrielles"}, {"t": "Nommer les titulaires des postes stratégiques et les responsables des commissions, après avis du bureau exécutif"}, {"t": "Ordonnancer les dépenses et cosigner, avec le Trésorier, toute sortie de fonds"}, {"t": "Superviser directement les postes stratégiques"}, {"t": "Délivrer, avec les Vice-présidents et le Secrétaire général, les statuts d'accès à la plateforme de gestion"}, {"t": "Arbitrer, en dernier ressort, les différends entre commissions"}], "limite": "Le Président ne peut ni contrôler ses propres comptes ni faire obstacle aux vérifications des Commissaires aux comptes."}, "Le 1er Vice-président": {"mission": "Premier collaborateur du Président, il assure son intérim et supervise le pôle « Cohésion sociale et gouvernance ».", "attrib": [{"t": "Assurer l'intérim du Président en cas d'absence ou d'empêchement, avec l'ensemble de ses prérogatives"}, {"t": "Superviser les commissions Dialogue et Réconciliation, Organisation et Relation avec la chefferie, Sécurité, et Communication et Relations extérieures"}, {"t": "Conduire, par délégation du Président, le dialogue avec la notabilité et les aînés"}, {"t": "Veiller à l'association de tous les jeunes, sans distinction de camp, aux activités et aux instances"}], "limite": "Hors intérim, il n'ordonnance aucune dépense et ne s'exprime au nom de la jeunesse que sur mandat du Président."}, "Le 2ème Vice-président": {"mission": "Il supervise le pôle « Économie, insertion et numérique », cœur de la promesse faite aux jeunes sans emploi.", "attrib": [{"t": "Superviser les commissions Emploi-Formation et Entrepreneuriat, Mentorat et Insertion, Activités économiques, et Numérique et Innovation"}, {"t": "Coordonner la recherche de partenaires techniques et financiers pour l'emploi des jeunes et les projets économiques de la jeunesse"}, {"t": "Suivre les indicateurs d'insertion : jeunes formés, installés, financés et accompagnés"}, {"t": "Assurer l'intérim du Président en cas d'empêchement du 1er Vice-président"}], "limite": "Les fonds mobilisés pour l'emploi et les projets économiques sont tenus par le Trésorier, et non par le pôle."}, "Le 3ème Vice-président": {"mission": "Il supervise le pôle « Éducation, solidarité et famille ».", "attrib": [{"t": "Superviser les commissions Éducation et Soutien scolaire, Solidarité et Affaires sociales, et Femme et Enfant"}, {"t": "Veiller à la cohérence des actions en faveur des élèves, des familles éprouvées, des jeunes filles et des enfants"}, {"t": "Assurer l'intérim du Président en cas d'empêchement des deux premiers Vice-présidents"}], "limite": "L'attribution des aides sociales relève de la décision du bureau exécutif, sur instruction de la commission Solidarité et Affaires sociales."}, "Le 4ème Vice-président": {"mission": "Il supervise le pôle « Cadre de vie, santé et loisirs ».", "attrib": [{"t": "Superviser les commissions Santé et Environnement, et Sport, Culture et Loisirs"}, {"t": "Coordonner le calendrier des activités sanitaires, environnementales, sportives et culturelles afin d'éviter les chevauchements"}, {"t": "Veiller, avec la commission Sécurité, à la sécurité des grands rassemblements de la jeunesse"}, {"t": "Assurer l'intérim du Président en cas d'empêchement des trois premiers Vice-présidents"}], "limite": "Les mesures de sécurité des activités sont arrêtées avec la commission Sécurité, placée sous la supervision du 1er Vice-président."}, "Le Secrétaire général": {"mission": "Cheville ouvrière de l'administration de la jeunesse, il coordonne le travail des commissions et garantit la mémoire de l'organisation.", "attrib": [{"t": "Préparer, en accord avec le Président, l'ordre du jour et les convocations des réunions du bureau et des assemblées générales"}, {"t": "Rédiger et conserver les procès-verbaux, les comptes rendus et la correspondance de la jeunesse"}, {"t": "Coordonner les commissions : réunir chaque mois leurs responsables, centraliser leurs rapports et signaler les retards au bureau"}, {"t": "Tenir à jour la liste des membres du bureau et des commissions"}, {"t": "Délivrer, avec le Président et les Vice-présidents, les statuts d'accès à la plateforme de gestion"}, {"t": "Préparer le rapport d'activité semestriel présenté aux assemblées générales d'évaluation"}, {"t": "Répartir les tâches entre les Secrétaires généraux adjoints"}], "limite": "Le Secrétaire général ne prend aucune décision de fond : il prépare, consigne et coordonne."}, "Le 1er Secrétaire général adjoint": {"mission": "Il assiste le Secrétaire général.", "attrib": [{"t": "Secrétariat des réunions, procès-verbaux, correspondance et archives"}, {"t": "Remplacement du Secrétaire général en cas d'empêchement"}, {"t": "Rédiger le procès-verbal de chaque réunion du bureau et de chaque assemblée générale, et l'enregistrer dans le compte rendu de l'activité", "prop": true}, {"t": "Tenir le registre du courrier reçu et envoyé", "prop": true}, {"t": "Archiver les documents officiels (Charte, procès-verbaux, rapports) et en garder une copie numérique", "prop": true}], "limite": "Les Secrétaires généraux adjoints agissent par délégation du Secrétaire général."}, "Le 2ème Secrétaire général adjoint": {"mission": "Il assiste le Secrétaire général.", "attrib": [{"t": "Suivi des commissions et du programme de travail, tableau des échéances, relance des retards"}, {"t": "Mettre à jour chaque semaine l'état des actions dans le suivi des tâches", "prop": true}, {"t": "Relancer par écrit chaque commission ou poste dont une action est en retard", "prop": true}, {"t": "Préparer, pour la réunion mensuelle des responsables, la liste des actions réalisées et en retard", "prop": true}], "limite": "Les Secrétaires généraux adjoints agissent par délégation du Secrétaire général."}, "Le 3ème Secrétaire général adjoint": {"mission": "Il assiste le Secrétaire général.", "attrib": [{"t": "Recensement des jeunes et tenue de la plateforme de gestion, en lien avec la commission Numérique et Innovation"}, {"t": "Enregistrer chaque nouveau jeune recensé et compléter les fiches incomplètes", "prop": true}, {"t": "Créer les comptes d'accès décidés par le bureau et retirer ceux qui ne doivent plus servir", "prop": true}, {"t": "Exporter chaque mois le fichier Excel de gestion comme sauvegarde", "prop": true}], "limite": "Les Secrétaires généraux adjoints agissent par délégation du Secrétaire général."}, "Le Trésorier": {"mission": "Gardien des fonds de la jeunesse, il garantit que chaque franc est encaissé, justifié et présenté publiquement.", "attrib": [{"t": "Encaisser toutes les recettes de la jeunesse et tenir la caisse commune"}, {"t": "Tenir le journal des recettes et des dépenses et l'enregistrer dans le module Finances de la plateforme"}, {"t": "Cosigner, avec le Président, toute sortie de fonds appuyée d'une pièce justificative"}, {"t": "Élaborer le projet de budget annuel avec les commissions et en suivre l'exécution"}, {"t": "Tenir l'inventaire du patrimoine de la jeunesse"}, {"t": "Rapprocher chaque mois les soldes de caisse et de banque"}, {"t": "Établir et publier le rapport financier trimestriel"}, {"t": "Préparer l'ouverture du compte de la jeunesse à double signature"}], "limite": "Le Trésorier ne décide d'aucune dépense : il exécute celles qui sont autorisées et en rend compte."}, "Le Trésorier adjoint": {"mission": "Il assiste le Trésorier et le remplace en cas d'absence ou d'empêchement.", "attrib": [{"t": "Classer et conserver les pièces justificatives"}, {"t": "Suivre les cotisations et les recettes des activités"}, {"t": "Tenir le registre des caisses spéciales (caisse de solidarité, coopérative, fonds de garantie)"}, {"t": "Préparer, avec le Trésorier, les rapprochements mensuels"}], "limite": "Il ne cosigne une sortie de fonds qu'en remplacement du Trésorier empêché."}, "Le Porte-parole et son adjoint": {"mission": "Voix officielle de la jeunesse, le Porte-parole s'exprime au nom du bureau, sur mandat du Président.", "attrib": [{"t": "Exprimer publiquement les positions et les décisions du bureau"}, {"t": "Répondre aux sollicitations des médias, des partenaires et des autres organisations de jeunesse"}, {"t": "Préparer les déclarations officielles avec le Président et la commission Communication et Relations extérieures"}, {"t": "Démentir les informations erronées concernant la jeunesse"}], "limite": "Le Porte-parole ne s'exprime que sur les positions arrêtées par le bureau ; la diffusion de l'information relève de la commission Communication et Relations extérieures."}, "__commun": {"mission": "", "attrib": [{"t": "Présenter le programme de travail de la commission dès son installation"}, {"t": "Se réunir au moins une fois par mois et consigner le compte rendu dans la plateforme de gestion"}, {"t": "Rendre compte des résultats au bureau chaque trimestre"}, {"t": "Exécuter la partie du programme confiée à la commission, sous l'autorité du bureau exécutif"}, {"t": "La commission n'encaisse ni ne dépense aucun fonds en dehors de la trésorerie de la jeunesse"}], "limite": ""}, "Commission Santé et Environnement": {"mission": "Elle veille à la santé des jeunes et protège la lagune et le cadre de vie dont dépend le village.", "attrib": [{"t": "Organiser les Journées Assomlan Propre et le nettoyage des rives"}, {"t": "Conduire le reboisement des berges, avec l'appui des services techniques compétents"}, {"t": "Se concerter avec les villages riverains sur la préservation de la lagune"}, {"t": "Saisir les autorités compétentes pour obtenir des analyses de l'eau et un plan de restauration"}, {"t": "Signaler les atteintes à l'environnement, exclusivement par les voies officielles"}, {"t": "Organiser des campagnes de sensibilisation sur la santé des jeunes (paludisme, infections sexuellement transmissibles, drogues, hygiène) avec les agents de santé"}], "limite": "Toute action de police ou de sanction relève des autorités administratives, et non de la jeunesse. Les soins relèvent des agents de santé."}, "Commission Dialogue et Réconciliation": {"mission": "Elle rassemble la jeunesse au-delà des clivages nés de l'élection et entretient un climat de paix dans le village.", "attrib": [{"t": "Conduire des démarches de rapprochement avec les jeunes de l'autre camp et favoriser leur participation aux activités et aux instances"}, {"t": "Prévenir les différends entre jeunes, entre quartiers ou entre familles, et proposer des médiations amiables"}, {"t": "Organiser des cadres d'échange : causeries, rencontres de réconciliation, journées de cohésion"}, {"t": "Favoriser le dialogue entre les générations, avec la commission Organisation et Relation avec la chefferie"}, {"t": "Recueillir les préoccupations des jeunes et proposer au bureau des mesures d'apaisement"}], "limite": "La commission conduit la médiation préalable des différends entre membres ; la constatation des manquements à la Charte relève de la commission Discipline et Civisme, les sanctions du bureau exécutif ou de l'assemblée générale, les litiges coutumiers de la chefferie et les infractions des autorités compétentes."}, "Commission Éducation et Soutien scolaire": {"mission": "Elle accompagne les élèves du village en classe d'examen jusqu'à la réussite.", "attrib": [{"t": "Recenser les élèves du village en CM2, en 3ème et en Terminale A, C et D, avec l'accord écrit des parents"}, {"t": "Recenser les jeunes volontaires et leur répartir les classes et les matières"}, {"t": "Organiser les séances de soutien et en relever les présences"}, {"t": "Conduire les évaluations et les examens blancs, et mesurer la progression des élèves"}, {"t": "Informer les parents et consigner les résultats aux examens"}], "limite": "Les aides financières aux familles d'élèves relèvent de la commission Solidarité et affaires sociales."}, "Commission Emploi-Formation et Entrepreneuriat": {"mission": "Elle accompagne chaque jeune sans emploi, de la formation à l'installation.", "attrib": [{"t": "Accueillir, orienter et accompagner les jeunes en recherche d'emploi, à travers le guichet emploi"}, {"t": "Identifier les places d'apprentissage chez les artisans et les formations qualifiantes"}, {"t": "Accompagner les jeunes porteurs de projet, de l'idée à l'installation"}, {"t": "Monter et suivre les dossiers de financement auprès des organismes publics, des partenaires et de la diaspora"}, {"t": "Organiser les groupes d'épargne solidaire et négocier un partenariat avec une institution de microfinance"}, {"t": "Accompagner la reconversion professionnelle, le Permis Jeunes et la préparation aux concours"}], "limite": "Les projets économiques collectifs de la jeunesse relèvent de la commission Activités économiques ; les fonds, du Trésorier."}, "Commission Mentorat et Insertion": {"mission": "Elle garantit qu'aucun jeune sans emploi ne marche seul.", "attrib": [{"t": "Mobiliser et préparer les jeunes actifs à la fonction de mentor"}, {"t": "Organiser le tirage au sort public des binômes, selon la règle d'un seul mentor par filleul et d'une répartition équilibrée"}, {"t": "Veiller à la tenue d'au moins une rencontre mensuelle par binôme, pendant un an au minimum"}, {"t": "Relancer les binômes défaillants et proposer au bureau les réattributions nécessaires"}, {"t": "Évaluer l'insertion des filleuls à l'issue du mentorat"}], "limite": "La formation et le financement des filleuls relèvent de la commission Emploi, formation et entrepreneuriat."}, "Commission Sport, Culture et Loisirs": {"mission": "Elle fait vivre la jeunesse ensemble et renforce l'unité entre les quartiers.", "attrib": [{"t": "Établir et exécuter le calendrier sportif et culturel de l'année"}, {"t": "Organiser le tournoi inter-quartiers, les régates et le Festival de la Jeunesse"}, {"t": "Valoriser le patrimoine culturel du village, en lien avec les anciens"}, {"t": "Organiser, avec un jury désigné par le bureau, la remise des distinctions de la Charte lors du Festival de la Jeunesse"}], "limite": "La sécurité des manifestations est arrêtée avec la commission Sécurité ; leur budget, avec le Trésorier."}, "Commission Numérique et Innovation": {"mission": "Elle fait du numérique une compétence et une source de revenus pour les jeunes.", "attrib": [{"t": "Organiser l'Académie numérique et la formation des jeunes aux outils informatiques"}, {"t": "Accompagner les jeunes vers le travail en ligne"}, {"t": "Conduire les projets de boutique en ligne et de kiosque solaire de recharge"}, {"t": "Organiser les échanges mensuels avec les cadres de la diaspora"}, {"t": "Constituer la mémoire numérique d'Assomlan"}, {"t": "Assurer, avec le secrétariat général, le bon fonctionnement et les sauvegardes de la plateforme de gestion"}], "limite": "L'attribution des comptes d'accès à la plateforme relève du président, des vice-présidents et du secrétaire général."}, "Commission Solidarité et Affaires sociales": {"mission": "Elle veille à ce qu'aucun jeune et aucune famille ne soient oubliés.", "attrib": [{"t": "Proposer le règlement de la caisse de solidarité et en assurer l'application"}, {"t": "Instruire les demandes d'aide et les soumettre à la décision du bureau"}, {"t": "Organiser l'inscription des jeunes à la Couverture Maladie Universelle"}, {"t": "Accompagner les jeunes peu ou pas diplômés"}, {"t": "Coordonner le volontariat au service du village"}, {"t": "Garantir la confidentialité des situations familiales qui lui sont soumises"}, {"t": "Organiser l'accompagnement des jeunes dépendants à l'alcool ou à la drogue, préalable à toute sanction (Charte, article 25)"}], "limite": "Le paiement des aides relève de la trésorerie, sur double signature."}, "Commission Communication et Relations extérieures": {"mission": "Elle informe la jeunesse et fait connaître son action au-delà du village.", "attrib": [{"t": "Informer les jeunes et le village des décisions, des activités et des comptes de la jeunesse"}, {"t": "Administrer les canaux officiels d'information et publier le bulletin trimestriel"}, {"t": "Couvrir les activités, avec l'accord des personnes photographiées"}, {"t": "Préparer les convocations et la logistique des assemblées générales"}, {"t": "Entretenir les relations avec les partenaires, les sponsors et la diaspora"}], "limite": "Les prises de position officielles relèvent du Porte-parole, sur mandat du Président ; la commission en assure la diffusion."}, "Commission Organisation et Relation avec la chefferie": {"mission": "Elle structure la jeunesse et entretient une relation de respect et de concertation avec les autorités traditionnelles.", "attrib": [{"t": "Conduire et tenir à jour le recensement des jeunes de 15 à 45 ans"}, {"t": "Préparer les réunions du bureau et les assemblées générales, dont les assemblées d'évaluation semestrielles"}, {"t": "Conduire l'élaboration et l'adoption de la Charte du Jeune d'Assomlan"}, {"t": "Organiser les rencontres avec le Chef du village, ses notables et le Conseil des sages"}, {"t": "Veiller à la représentation des jeunes filles, à hauteur d'un tiers des postes du bureau"}, {"t": "Tenir à jour la liste des membres des instances et des commissions"}, {"t": "Organiser la mobilisation des jeunes par quartier pour les activités et les assemblées"}, {"t": "Faire signer à chaque membre l'acte d'engagement individuel"}], "limite": "Les décisions engageant la jeunesse devant la chefferie relèvent du président et du bureau exécutif."}, "Commission Sécurité": {"mission": "Elle assure la sécurité des activités de la jeunesse et contribue à la prévention des risques dans le village.", "attrib": [{"t": "Organiser le service d'ordre des assemblées, des tournois, des régates et des fêtes"}, {"t": "Prévenir les accidents, notamment sur la lagune : port de gilets de sauvetage, surveillance des activités nautiques"}, {"t": "Sensibiliser les jeunes aux risques d'incendie, d'accident de la route et de noyade"}, {"t": "Signaler tout incident aux autorités compétentes"}, {"t": "Tenir à jour la liste des contacts d'urgence (gendarmerie, sapeurs-pompiers, centre de santé)"}], "limite": "La commission n'exerce aucun pouvoir de police : interpellations et enquêtes relèvent exclusivement des forces de l'ordre."}, "Commission Femme et Enfant": {"mission": "Elle promeut la place des jeunes filles et des femmes dans la jeunesse et veille au bien-être des enfants du village.", "attrib": [{"t": "Encourager la participation des jeunes filles aux activités et aux instances, avec l'objectif d'un tiers des postes"}, {"t": "Conduire des actions en faveur de la scolarisation et du maintien des filles à l'école, avec la commission Éducation et Soutien scolaire"}, {"t": "Sensibiliser sur la santé des jeunes filles et la prévention des grossesses précoces, avec la commission Santé et Environnement"}, {"t": "Accompagner les jeunes femmes porteuses d'activités, avec la commission Emploi-Formation et Entrepreneuriat"}, {"t": "Organiser des activités éducatives et récréatives pour les enfants du village"}, {"t": "Orienter vers les services sociaux compétents toute situation d'enfant en danger"}], "limite": "La prise en charge des situations de maltraitance relève des services sociaux et des autorités compétentes."}, "Commission Activités économiques": {"mission": "Elle développe les activités génératrices de revenus de la jeunesse, afin qu'elle finance elle-même ses projets.", "attrib": [{"t": "Conduire la création et la gestion de la coopérative de la jeunesse, dotée d'une comptabilité et d'une caisse distinctes"}, {"t": "Mettre en valeur la parcelle communautaire, dans les conditions décidées avec la chefferie"}, {"t": "Étudier et conduire les projets collectifs : boutique en ligne d'Assomlan, kiosque solaire de recharge, autres activités rentables"}, {"t": "Organiser les manifestations et services destinés à procurer des recettes à la jeunesse"}, {"t": "Présenter au bureau, pour chaque projet, une étude de rentabilité et un compte d'exploitation"}], "limite": "Toutes les recettes sont remises au Trésorier ; l'accompagnement des projets individuels relève de la commission Emploi-Formation et Entrepreneuriat."}, "La commission de contrôle (Commissaire aux comptes et son adjoint)": {"mission": "Organe de contrôle indépendant prévu par l'article 9 de la Charte, elle garantit la régularité des comptes et la sincérité des résultats ; ses membres peuvent être choisis parmi les jeunes qui n'ont pas soutenu le Président élu.", "attrib": [{"t": "Vérifier la régularité des recettes, des dépenses et des pièces justificatives"}, {"t": "Contrôler l'inventaire et le bilan de la jeunesse"}, {"t": "Apprécier l'avancement des engagements du programme"}, {"t": "Présenter son rapport à chaque assemblée générale d'évaluation"}, {"t": "Recevoir les questions écrites des membres sur l'utilisation des fonds collectifs et y répondre dans un délai de trente jours"}, {"t": "Assister à la passation de service à chaque changement de bureau"}], "limite": "Elle n'exécute aucune action, ne prend part à aucune dépense et ne prononce aucune sanction."}, "La commission Discipline et Civisme": {"mission": "Prévue par l'article 24 de la Charte, elle veille au respect de la Charte et du règlement intérieur et promeut le civisme au sein de la jeunesse.", "attrib": [{"t": "Mener des actions de sensibilisation au civisme, aux valeurs et aux devoirs énoncés par la Charte"}, {"t": "Recevoir les signalements de manquements adressés par les membres ou par les organes de la jeunesse"}, {"t": "Constater les manquements et en apprécier le degré (léger, grave ou très grave)"}, {"t": "Notifier par écrit les faits reprochés et entendre la personne mise en cause, assistée d'un membre de son choix, après un délai d'au moins sept jours"}, {"t": "Transmettre une proposition de sanction motivée au bureau exécutif (degré léger) ou à l'assemblée générale (degrés grave et très grave)"}, {"t": "Instruire les demandes de réhabilitation et en faire rapport à l'assemblée générale"}, {"t": "Tenir le registre des procédures et des sanctions"}], "limite": "Elle propose mais ne prononce aucune sanction ; les différends entre membres relèvent d'abord de la médiation de la commission Dialogue et Réconciliation, et les recours du Conseil des sages."}, "Le Conseil des sages": {"mission": "Organe consultatif, il est le gardien moral de la Charte et le trait d'union entre la jeunesse, les aînés et la chefferie.", "attrib": [{"t": "Arbitrer les différends sur l'interprétation de la Charte (Charte, article 28)"}, {"t": "Statuer sur les recours formés contre les sanctions dans un délai de trente jours (Charte, article 11)"}, {"t": "Donner son avis avant toute sanction de degré grave ou très grave (Charte, article 24)"}, {"t": "Donner son avis avant toute modification de la Charte et du règlement intérieur"}, {"t": "Conseiller le bureau exécutif et contribuer à la médiation des différends"}], "limite": "Il ne dirige pas la jeunesse ; contre une sanction prononcée par l'assemblée générale, il ne peut que la renvoyer à une nouvelle délibération."}};
+const ATTRIB_REF = "document « Attributions des postes et des commissions » du 26 décembre 2026";
+const attrSlug = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 80);
+function attrDe(titre){
+  const w = ATTRIB_WORD[titre], o = S.mod.attribs.get(attrSlug(titre));
+  if (o && !o.supprime) return { titre, mission:o.mission || "", limite:o.limite || "", attrib:(o.attrib || []).filter(x => x && x.t), modifie:o.majLe, par:o.majPar };
+  if (!w) return null;
+  return { titre, mission:w.mission, limite:w.limite, attrib:w.attrib.map((x, i) => ({ id:"W" + i, ...x })) };
+}
+function titreMod(m){
+  if (m.type === "Commission") return "Commission " + m.l;
+  if (m.type === "Bureau exécutif") return m.att;
+  if (m.s) return ATTRIB_WORD["Le " + m.l] ? "Le " + m.l : m.s.att;
+  return m.att;
+}
+function attribMod(m){ const a = attrDe(titreMod(m)); return a ? { ...a, attrib:a.attrib.map(x => x.t) } : null; }
+/* Échéance proposée d'après la nature de l'attribution (modifiable). Mandat : 01/11/2026 → 31/10/2029 ; investiture le 13/02/2027. */
+function echProp(txt){
+  const t = String(txt || "").toLowerCase(), r = (date, per) => ({ date, per });
+  if (/int[ée]rim|en cas d'|remplac|en dernier ressort|arbitrer|statuer sur les recours|donner son avis|démentir/.test(t)) return r("", "Au besoin");
+  if (/chaque semaine/.test(t)) return r("2027-01-08", "Chaque semaine");
+  if (/chaque mois|mensuel|une fois par mois|mensuelle/.test(t)) return r("2027-01-31", "Chaque mois");
+  if (/trimestr|chaque trimestre/.test(t)) return r("2027-03-31", "Chaque trimestre");
+  if (/semestr/.test(t)) return r("2027-04-30", "Chaque semestre");
+  if (/budget|annuel|de l'ann[ée]e/.test(t)) return r("2027-02-28", "Chaque année");
+  if (/dès son installation|programme de travail/.test(t)) return r("2027-01-31", "Une fois");
+  if (/ouverture du compte|double signature|compte de la jeunesse/.test(t)) return r("2027-02-28", "Une fois");
+  if (/charte|acte d'engagement/.test(t)) return r("2027-04-30", "Une fois");
+  if (/festival/.test(t)) return r("2027-08-31", "Chaque année");
+  if (/tournoi|r[ée]gates|calendrier/.test(t)) return r("2027-02-28", "Chaque année");
+  if (/cm2|terminale|examens? blancs?/.test(t)) return r("2027-01-31", "Chaque année scolaire");
+  if (/recens|tenir à jour|registre|inventaire|liste des|archiv|classer|conserver|journal/.test(t)) return r("2027-01-31", "En continu, mise à jour chaque mois");
+  if (/veiller|superviser|coordonner|garantir|favoriser|encourager|promouvoir|signaler|exprimer|répondre|repr[ée]senter|informer|suivre|conseiller|prévenir|sensibiliser|recevoir|assister/.test(t)) return r("2027-04-30", "En continu, bilan à chaque assemblée semestrielle");
+  if (/coop[ée]rative|parcelle|boutique|kiosque|projets? collectifs?|académie|microfinance|épargne/.test(t)) return r("2027-06-30", "Une fois, puis suivi");
+  return r("2027-03-31", "Une fois, puis suivi");
+}
+const echLabel = t => t.ech ? fmtDate(t.ech) : t.per === "Au besoin" ? "Au besoin" : "À fixer";
+function tachesDe(m){
+  const ti = titreMod(m), A = attrDe(ti), T = S.mod.tachesmod, L = [], base = tmSlug(m.k);
+  const pousse = (id, txt, src, extra) => { const d = T.get(id) || {}; if (d.retiree) return; L.push({ statut:"À organiser", ...extra, ...d, id, mod:m.k, txt:d.txtMod || txt, src }); };
+  if (A) A.attrib.forEach(it => pousse(base + "-" + it.id, tmPropre(it.t), it.prop ? "propose" : "attrib", { attrId:it.id, attrTxt:tmPropre(it.t) }));
+  if (m.type === "Commission") { const C = attrDe("__commun"); if (C) C.attrib.forEach(it => pousse(base + "-C" + it.id, tmPropre(it.t), "commun", { attrId:"C" + it.id, attrTxt:tmPropre(it.t) })); }
+  [...T.values()].filter(d => d.mod === m.k && d.src === "ajout" && !d.retiree).sort((a, b) => String(a.cree || "").localeCompare(String(b.cree || ""))).forEach(d => L.push({ statut:"À organiser", ...d }));
+  return L.map(t => { const p = echProp(t.attrTxt || t.txt); return { ...t, ech:t.echeance !== undefined ? t.echeance : p.date, per:t.periodicite || p.per, echPropose:t.echeance === undefined }; });
+}
+const tmRetard = t => t.ech && t.ech < today() && t.statut !== "Assurée";
+const estGP = c => !!c && c.actif !== false && c.role === "admin" && !!c.jeuneId && c.jeuneId === gpFiche();
+const gpFiche = () => S.config.gestionnaire === undefined ? "JA-0001" : (S.config.gestionnaire || "");
+const moiGP = () => estGP(monCompte());
+/* Tâches d'un module du bureau exécutif : son titulaire, le président et le gestionnaire principal. */
+const canTM = m => {
+  if (!S.canWrite) return false;
+  if (m.type === "Bureau exécutif") { const c = monCompte(); return isPresident() || moiGP() || (!!c && c.role === "admin" && c.fonction === m.poste); }
+  return CAN() || (role() === "commission" && m.k === "C:" + maComm());
+};
+const canAttr = () => S.canWrite && (isPresident() || moiGP() || (CAN() && delivre(monCompte())));
+function openAttrib(titre){
+  if (!canAttr()) return; const A = attrDe(titre); if (!A) return;
+  let items = A.attrib.map(x => ({ ...x }));
+  const ligne = (x, i) => `<div class="at-row" data-i="${i}"><span class="at-n">${i + 1}</span><textarea rows="2" maxlength="600" data-atxt="${i}" aria-label="Attribution ${i + 1}">${esc(x.t)}</textarea><label class="at-p" title="Proposition à valider par le bureau"><input type="checkbox" data-aprop="${i}" ${x.prop ? "checked" : ""}> à valider</label><button type="button" class="btn ghost at-del" data-adel="${i}" aria-label="Supprimer l'attribution ${i + 1}">Supprimer</button></div>`;
+  const err = sheet("fAttr", "Attributions — " + esc(titre === "__commun" ? "Dispositions communes à toutes les commissions" : titre),
+    (titre === "__commun" ? "" : fld("Mission", txa("atMis", A.mission, 3), "full"))
+    + `<div class="full"><div class="at-head"><b>Attributions</b><span class="sub2">Une ligne par attribution. Chacune devient une tâche du plan d'actions, avec une échéance.</span></div><div id="atList">${items.map(ligne).join("")}</div><button type="button" class="btn ghost" id="atAdd">${ICON.plus} Ajouter une attribution</button></div>`
+    + (titre === "__commun" ? "" : fld("Limite de compétence", txa("atLim", A.limite, 2), "full")),
+    ATTRIB_WORD[titre] ? `<button type="button" class="btn ghost" id="atReset" style="margin-right:auto">Revenir au texte du document</button>` : "", true);
+  const relire = () => { items = items.map((x, i) => ({ ...x, t:($(`[data-atxt="${i}"]`) || {}).value ?? x.t, prop:!!($(`[data-aprop="${i}"]`) || {}).checked })); };
+  const redraw = () => { $("#atList").innerHTML = items.map(ligne).join(""); };
+  $("#atAdd").onclick = () => { relire(); items.push({ id:uid("AT"), t:"" }); redraw(); const z = document.querySelectorAll("#atList textarea"); z[z.length - 1].focus(); };
+  $("#atList").onclick = e => { const b = e.target.closest("[data-adel]"); if (!b) return; relire(); items.splice(+b.dataset.adel, 1); redraw(); };
+  if ($("#atReset")) $("#atReset").onclick = () => confirmBox("Revenir au texte du document ?", `<p style="margin:0">Les modifications faites sur le site pour « ${esc(titre)} » seront remplacées par le texte du document Word.</p>`, "Revenir au document", async () => { await Store.putDoc("attribs", { id:attrSlug(titre), titre, supprime:true, majLe:new Date().toISOString(), majPar:moi().nom }); journal("Bureau", `Attributions « ${titre} » : retour au texte du document.`); });
+  $("#fAttr").onsubmit = async ev => { ev.preventDefault(); relire();
+    const L = items.map(x => ({ ...x, t:String(x.t || "").trim() })).filter(x => x.t); if (!L.length) return err("Gardez au moins une attribution.");
+    const d = { id:attrSlug(titre), titre, mission:$("#atMis") ? val("atMis") : "", limite:$("#atLim") ? val("atLim") : "", attrib:L.map(x => ({ id:x.id || uid("AT"), t:x.t, ...(x.prop ? { prop:true } : {}) })), majLe:new Date().toISOString(), majPar:moi().nom };
+    const av = A.attrib.length;
+    try { await saveDoc("attribs", d, "Bureau", `Attributions « ${titre} » mises à jour (${L.length} attribution${L.length > 1 ? "s" : ""}${L.length !== av ? `, contre ${av} avant` : ""}).`); } catch(x) { err(errText(x)); } };
+}
+
+function vMonModule(){ const m = monModule(); if (!m) return `<section class="view"><div class="panel"><div class="empty-state"><h3>Aucun module</h3><span>Votre compte n'est rattaché à aucune fonction du bureau.</span></div></div></section>`; return vModule(m); }
+setInterval(() => { const a = document.getElementById("navMonMod"); if (a) { const m = S.session ? monModule() : null; a.hidden = !m; if (m) { const l = a.querySelector(".lbl"); if (l && l.textContent !== "Mon module · " + m.l) l.textContent = "Mon module · " + m.l; } } }, 1500);
+function monModule(){ const c = monCompte(); if (!c) return null; if (role() === "commission") return MODK["C:" + maComm()] || null;
+  const f = c.role === "president" ? "Président" : c.fonction || ""; return MODULES.find(m => (m.type === "Bureau exécutif" && m.poste === f) || (m.s && (m.s.postes || []).includes(f))) || null; }
 function vModule(m){
   const A = modActions(m), r = A.filter(a => a.statut === "Réalisée").length, ret = A.filter(enRetard).length, D = modDirigeants(m), J = modAffectes(m), p = modPorteur(m);
   const att = attribMod(m), TT = tachesDe(m), tok = TT.filter(t => t.statut === "Assurée").length;
@@ -3817,26 +3956,24 @@ function vModule(m){
   const sup = m.type === "Commission" ? COMM_SUPERVISION[m.l] : m.type === "Bureau exécutif" ? POLE_VP[m.poste] : (D.find(b => b.rattache) || {}).rattache;
   return `<section class="view">
   ${role() !== "commission" ? `<p style="margin:0 0 10px"><button class="btn ghost" data-mod="" style="min-height:34px">← Toutes les commissions et postes</button></p>` : ""}
-  <div class="view-head"><div><span class="eyebrow-s">${esc(m.type)}</span><h2>${esc(m.l)}</h2><p>${sup ? `${m.type === "Commission" ? "Supervision" : m.type === "Bureau exécutif" ? "Supervise" : "Rattachement"} : ${esc(sup)}.` : ""} ${att ? esc(att.mission) : ""}</p></div>
+  <div class="view-head mod-hero mod-${m.type === "Commission" ? "c" : m.type === "Bureau exécutif" ? "b" : "p"}"><div><span class="eyebrow-s">${esc(m.type)}</span><h2>${esc(m.l)}</h2><p>${sup ? `${m.type === "Commission" ? "Supervision" : m.type === "Bureau exécutif" ? "Supervise" : "Rattachement"} : ${esc(sup)}.` : ""} ${att ? esc(att.mission) : ""}</p></div>
     <div class="actions">${CAN() && avecAffectation(m) ? `<button class="btn primary" data-affecter="${esc(m.k)}">${ICON.plus} Affecter un jeune</button>` : ""}</div></div>
   <div class="kpis">
     ${avecAffectation(m) ? `<div class="kpi lag"><span class="lab">Jeunes affectés</span><span class="val num">${J.length}</span><span class="hint">membres du module</span></div>` : `<div class="kpi lag"><span class="lab">Activités</span><span class="val num">${acts.length}</span><span class="hint">pilotées par ce module</span></div>`}
     <div class="kpi nuit"><span class="lab">Tâches assurées</span><span class="val num">${tok}/${TT.length}</span><span class="hint">${D.filter(b => !b.vacant).length}/${D.length} postes pourvus dans l'équipe</span></div>
-    <div class="kpi ocre"><span class="lab">Plan d'actions</span><span class="val num">${r}/${A.length}</span><span class="hint">actions réalisées</span></div>
-    <div class="kpi"><span class="lab">En retard</span><span class="val num" style="color:${ret ? "var(--bad)" : "var(--ok)"}">${ret}</span><span class="hint">${S.config.installation ? "échéance dépassée" : "date d'installation à saisir"}</span></div></div>
+    ${(() => { const P = TT.filter(t => t.ech && t.statut !== "Assurée").sort((a, b) => a.ech.localeCompare(b.ech))[0]; return `<div class="kpi ocre"><span class="lab">Prochaine échéance</span><span class="val num" style="font-size:1.3rem">${P ? fmtDate(P.ech) : "—"}</span><span class="hint">${P ? esc(P.txt.slice(0, 60)) + (P.txt.length > 60 ? "…" : "") : "aucune tâche en attente"}</span></div>`; })()}
+    <div class="kpi"><span class="lab">En retard</span><span class="val num" style="color:${TT.filter(tmRetard).length ? "var(--bad)" : "var(--ok)"}">${TT.filter(tmRetard).length}</span><span class="hint">tâches dont l'échéance est passée</span></div></div>
   ${outilsPanel(m)}
-  <div class="grid2">
+  <div class="grid2 mod-g1">
     <div style="display:grid;gap:16px;align-content:start">
       <div class="panel"><h3>Équipe dirigeante</h3>${D.length ? `<div class="table-wrap"><table><tbody>${D.map(b => `<tr><td style="font-size:.88rem">${esc(b.poste)}</td><td style="font-size:.88rem"><b style="font-weight:600">${nomOuVacant(b.nom)}</b>${b.tel ? `<div class="sub2">${esc(b.tel)}</div>` : ""}</td><td>${CAN() ? `<button class="btn ghost" data-mbr="${esc(b.id)}">Modifier</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted-p">Composition non encore chargée : ouvrez le menu Bureau.</p>`}</div>
       ${!avecAffectation(m) ? "" : `<div class="panel"><h3>Jeunes affectés</h3>${J.length ? `<div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Téléphone</th><th>Situation</th><th></th></tr></thead><tbody>${J.map(j => `<tr><td><b style="font-weight:600">${esc(full(j))}</b><div class="sub2 mono">${esc(j.id)}</div></td><td style="font-size:.88rem">${esc(j.tel || "—")}</td><td style="font-size:.88rem">${esc(sitLib(j) || "—")}</td><td>${CAN() ? `<button class="btn ghost" data-desaff="${esc(j.id)}">Retirer</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted-p">Aucun jeune affecté pour l'instant.${CAN() ? " Utilisez « Affecter un jeune »." : ""}</p>`}</div>`}
       ${acts.length ? `<div class="panel"><h3>Dernières activités</h3><div class="jlist">${acts.slice(0, 5).map(a => `<button type="button" class="jrow fb-btn" data-bfv="${esc(a.id)}"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span><span>${esc(a.titre || "")}</span><span class="fb-go" aria-hidden="true">›</span><time>${fmtDate(a.date)}</time></button>`).join("")}</div></div>` : ""}
     </div>
-    <div style="display:grid;gap:16px;align-content:start">
-      ${tachesPanel(m, att)}
-    </div>
   </div>
+  ${tachesPanel(m, att)}
   ${supervisionPanel(m)}
-  ${actionsModule(m)}
+  ${A.length ? actionsModule(m) : ""}
   </section>`;
 }
 
@@ -4274,6 +4411,18 @@ function monterCarrousel(){
   clearInterval(PH.timer); PH.timer = setInterval(() => { if (S.view !== "tableau" || !$("#carAcc") || document.hidden || $("#phView")) return; PH.idx++; majCarrousel(); }, 5000);
 }
 /* ---------- evenements : les activites, a venir et passees ---------- */
+
+function lienVideo(u){
+  const y = String(u).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/); if (y) return { embed:"https://www.youtube-nocookie.com/embed/" + y[1], src:"YouTube" };
+  const g = String(u).match(/drive\.google\.com\/file\/d\/([\w-]+)/); if (g) return { embed:"https://drive.google.com/file/d/" + g[1] + "/preview", src:"Google Drive" };
+  if (/facebook\.com|fb\.watch/.test(u)) return { embed:"https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(u), src:"Facebook" };
+  return { embed:"", src:"lien" };
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-vid],[data-evdel]"); if (!b) return;
+  if (b.dataset.evdel) { const a = S.mod.activites.get(b.dataset.evdel); if (!a || !CAN()) return; confirmBox("Supprimer cet événement ?", `<p style="margin:0">${esc(a.titre || a.type)} du ${fmtDate(a.date)}</p><p class="sub2" style="margin:8px 0 0">Il disparaît aussi des activités. Ses photos restent dans la photothèque.</p>`, "Supprimer", async () => { await Store.delDoc("activites", a.id); journal("Activité", `Événement supprimé : ${a.titre || a.type} du ${fmtDate(a.date)}.`); }); return; }
+  const u = b.dataset.vid, v = lienVideo(u);
+  $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-label="Vidéo"><div class="sheet wide" style="max-width:900px"><header><h3>Vidéo de l'événement</h3></header><div class="form-body">${v.embed ? `<div class="vid-box"><iframe src="${esc(v.embed)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Vidéo"></iframe></div>` : ""}<p style="margin:10px 0 0"><a href="${esc(u)}" target="_blank" rel="noopener">Ouvrir la vidéo sur ${esc(v.src)} ›</a></p></div><footer><button class="btn" data-close>Fermer</button></footer></div></div>`;
+  $("#layer [data-close]").onclick = closeLayer; });
 function vEvenements(){
   ecouterPhotos();
   const F = S.filters, t = today(), tab = F.evtab === "passes" ? "passes" : "avenir";
@@ -4285,10 +4434,10 @@ function vEvenements(){
       <div class="ev-body"><span class="chip ${j === 0 ? "ok" : j > 0 ? "info" : "full"}">${j === 0 ? "Aujourd'hui" : j > 0 ? (j === 1 ? "Demain" : `Dans ${j} jours`) : "Passé"}</span>
         <h4>${esc(a.titre || a.type)}</h4><p class="sub2" style="margin:0">${esc(d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" }))}${a.heure ? ` · ${esc(a.heure.replace(":", "h"))}` : ""}${a.lieu ? ` · ${esc(a.lieu)}` : ""}</p>
         <p class="sub2" style="margin:4px 0 0">${esc(a.type)}${pil ? ` · ${esc(modLabel(pil))}` : ""}${ph.length ? ` · ${plural(ph.length, "photo")}` : ""}</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn ghost" data-act="${esc(a.id)}" style="min-height:32px;padding:4px 10px;font-size:.85rem">${canAct("activite") ? "Ouvrir ou compléter" : "Détails"}</button>${ph.length ? `<button class="btn ghost" data-phid="${esc(ph[0].id)}" data-phact="${esc(a.id)}" style="min-height:32px;padding:4px 10px;font-size:.85rem">Photos</button>` : ""}${CAN() && S.mode === "db" ? `<button class="btn ghost" data-phadd="${esc(a.id)}" style="min-height:32px;padding:4px 10px;font-size:.85rem">Ajouter des photos</button>` : ""}</div></div></article>`; };
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn ghost" data-act="${esc(a.id)}" style="min-height:32px;padding:4px 10px;font-size:.85rem">${canAct("activite") ? "Modifier" : "Détails"}</button>${ph.length ? `<button class="btn ghost" data-phid="${esc(ph[0].id)}" data-phact="${esc(a.id)}" style="min-height:32px;padding:4px 10px;font-size:.85rem">Photos</button>` : ""}${CAN() && S.mode === "db" ? `<button class="btn ghost" data-phadd="${esc(a.id)}" style="min-height:32px;padding:4px 10px;font-size:.85rem">Ajouter des photos</button>` : ""}${(a.videos || []).map((v, i) => `<button class="btn ghost ev-vid" data-vid="${esc(v)}" style="min-height:32px;padding:4px 10px;font-size:.85rem">▶ Vidéo${(a.videos || []).length > 1 ? " " + (i + 1) : ""}</button>`).join("")}${CAN() ? `<button class="btn ghost" data-evdel="${esc(a.id)}" style="min-height:32px;padding:4px 10px;font-size:.85rem;color:var(--bad)">Supprimer</button>` : ""}</div></div></article>`; };
   return `<section class="view">
-  <div class="view-head"><div><h2>Événements</h2><p>Les événements à venir de la jeunesse et le rappel des événements passés, avec leurs affiches et leurs photos. Un événement est une activité : l'enregistrer ici l'ajoute aussi aux activités et au bilan de sa commission.</p></div>
-    <div class="actions">${canAct("activite") ? `<button class="btn primary" id="newAct">${ICON.plus} Enregistrer un événement</button>` : ""}</div></div>
+  <div class="view-head"><div><h2>Événements</h2><p>Les événements à venir de la jeunesse et le rappel des événements passés, avec leurs affiches, leurs photos et leurs vidéos. Un événement est une activité : l'enregistrer ici l'ajoute aussi aux activités et au bilan de sa commission.</p></div>
+    <div class="actions">${canAct("activite") ? `<button class="btn primary" id="newAct">${ICON.plus} Ajouter un événement</button>` : ""}</div></div>
   <nav class="subtabs" aria-label="Événements"><button class="${tab === "avenir" ? "on" : ""}" data-evtab="avenir" aria-pressed="${tab === "avenir"}">À venir <span class="count">${avenir.length}</span></button><button class="${tab === "passes" ? "on" : ""}" data-evtab="passes" aria-pressed="${tab === "passes"}">Passés <span class="count">${passes.length}</span></button></nav>
   ${L.length ? `<div class="ev-grid">${L.map(carte).join("")}</div>` : `<div class="panel"><div class="empty-state"><h3>${tab === "avenir" ? "Aucun événement à venir" : "Aucun événement passé"}</h3>${tab === "avenir" && canAct("activite") ? `<span>Enregistrez le prochain avec « Enregistrer un événement ».</span>` : ""}</div></div>`}
   </section>`;
@@ -4943,7 +5092,7 @@ function panneauDiaspora(J){
     ${L.length ? `<div class="dsp-l">${L.map(([p, n]) => `<button class="chip info" data-rpaysf="${esc(p)}">${esc(p)} · ${n}</button>`).join("")}</div>` : ""}</div>`;
 }
 
-const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","soutien","historique","parametres","administration"];
+const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","monmodule","soutien","historique","parametres","administration"];
 function route(){ const h = location.hash.replace("#", ""); if (h === "modules" && S.view !== "modules") S.filters.mod = ""; S.view = VIEWS.includes(h) ? h : "tableau"; render(); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", route);
 function go(v){ if (location.hash === "#" + v) route(); else location.hash = v; }
@@ -4989,6 +5138,17 @@ async function recensementMaj(){
   journal("Recensement", `Recensement mis en lettres majuscules : ${plural(L.length, "fiche")}.`);
   render();
 }
+
+async function retraitEngagements(){
+  const E = M("engagements"); if (!E.length) { await Store.putConfig({ ...S.config, engZero:true }); S.config = { ...S.config, engZero:true }; return; }
+  await Store.putDoc("corbeille", { id:"engagements-2026-12-26", libelle:"Engagements datés du programme, retirés le 26/12/2026 (« nous partons de zéro »)", le:new Date().toISOString(), par:moi().nom, items:E }, true);
+  for (const e of E) await Store.delDoc("engagements", e.id);
+  await Store.putConfig({ ...S.config, engZero:true }); S.config = { ...S.config, engZero:true };
+  if (S.mode === "local") await Local.save();
+  journal("Programme", `Engagements datés retirés : ${plural(E.length, "engagement")} (copie gardée dans la corbeille de la plateforme). Le programme repart de zéro.`);
+  render();
+}
+async function restaurerEngagements(){ const c = S.mod.corbeille.get("engagements-2026-12-26"); if (!c || !isPresident()) return; for (const e of c.items || []) await Store.putDoc("engagements", e, true); journal("Programme", `Engagements restaurés depuis la corbeille : ${(c.items || []).length}.`); render(); }
 async function migrerCommissions(){
   const maj = [];
   M("objectifs").forEach(o => { const c = o.auto === "scolaire" && o.commission === "Solidarité et affaires sociales" ? "Éducation et Soutien scolaire" : COMM_RENOMMEES[o.commission]; if (c) maj.push(["objectifs", { ...o, commission:c }]); });
@@ -5008,6 +5168,7 @@ async function migrerCommissions(){
 function render(){
   const v = S.config.village || "Assomlan";
   if (S.session && CAN() && !S.migComm && S.loaded.jeunes && S.loaded.binomes && (S.mode !== "db" || (S.modLoaded && S.modLoaded.bureau && S.modLoaded.actions && S.modLoaded.objectifs))) { S.migComm = true; migrerCommissions().catch(() => { S.migComm = false; }); }
+  if (S.session && CAN() && S.canWrite && !S.config.engZero && !S.engZ && (S.mode !== "db" || (S.modLoaded && S.modLoaded.engagements && S.modLoaded.corbeille))) { S.engZ = true; retraitEngagements().catch(() => { S.engZ = false; }); }
   if (S.session && CAN() && S.canWrite && !S.recMaj && S.loaded.jeunes && S.jeunes.size) { S.recMaj = true; recensementMaj().catch(() => { S.recMaj = false; }); }
   if (S.session && CAN() && S.canWrite && !S.recBur && S.loaded.jeunes && S.jeunes.size && (S.mode !== "db" || (S.modLoaded && S.modLoaded.bureau && S.modLoaded.actions && S.modLoaded.activites))) { S.recBur = true; bureauRecense().catch(() => { S.recBur = false; }); }
   if (S.session && CAN() && S.canWrite && !S.veille && (S.mode !== "db" || (S.modLoaded && S.modLoaded.actions && S.modLoaded.bureau))) { S.veille = true; nettoyageVeille().catch(() => { S.veille = false; }); }
@@ -5048,7 +5209,7 @@ function render(){
   $("#banners").innerHTML = b ? `<div style="display:grid;gap:8px;margin-bottom:16px">${b}</div>` : "";
   if (!(S.loaded.jeunes && S.loaded.binomes)) { $("#app").innerHTML = `<p class="loading">Chargement des registres…</p>`; return; }
   const ae = document.activeElement, fid = ae && ae.id, pos = ae && ae.selectionStart;
-  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, evenements:vEvenements, phototheque:vPhototheque, magazine:vMagazine, cv:vCV, cartes:vCartes, communication:vComm, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
+  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, evenements:vEvenements, phototheque:vPhototheque, magazine:vMagazine, cv:vCV, cartes:vCartes, communication:vComm, monmodule:vMonModule, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
   monterCarrousel();
   if (fid) { const el = document.getElementById(fid); if (el && el !== ae) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch(e) {} } }
 }
@@ -7032,6 +7193,8 @@ document.addEventListener("click", e => {
   if (t.dataset.profacc) { openAccesProf(t.dataset.profacc); return; }
   if (t.dataset.tm) { openTacheMod(t.dataset.tmm, t.dataset.tm); return; }
   if (t.dataset.tmadd) { openTacheMod(t.dataset.tmadd, ""); return; }
+  if (t.dataset.attred) { openAttrib(t.dataset.attred); return; }
+  if (t.dataset.tmvue) { S.filters.tmVue = t.dataset.tmvue; render(); return; }
   if (t.dataset.bfclose) { closeLayer(); return; }
   if (t.dataset.bfa) { ficheActionBilan(t.dataset.bfa, t.dataset.bfr || ""); return; }
   if (t.dataset.bfv) { ficheActiviteBilan(t.dataset.bfv, t.dataset.bfr || ""); return; }
@@ -7357,7 +7520,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261226181803";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261226185549";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
