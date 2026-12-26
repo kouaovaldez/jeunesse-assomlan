@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261226194732"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261226195529"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -83,6 +83,7 @@ tr.rowlink[data-bfa]:hover td{background:rgba(13,92,99,.05)}
 .mgt-ov{place-items:start center;overflow:auto}.mgt-box{width:min(520px,100%);background:var(--surface,#fff);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:12px}
 .mgt-box header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 @media (max-width:899px){.mgt-feat{grid-template-columns:1fr;padding:14px}.mgt-big{max-width:440px;margin:0 auto}.mgt-sel{margin-left:0;width:100%}.mgt-grid{grid-template-columns:repeat(2,1fr)}}
+.guide-cr{margin-top:6px;font-size:.85rem;background:rgba(214,128,30,.08);border-left:3px solid #D6801E;border-radius:4px;padding:6px 10px}.guide-cr summary{cursor:pointer;font-weight:700;color:#9a5a10}.guide-cr ol{margin:6px 0;padding-left:18px}.guide-cr li{margin:3px 0}.guide-cr p{margin:4px 0 8px}
 .mgk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .mgk-it{background:var(--surface,#fff);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(15,43,69,.06)}
 .mgk-cov{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:210/297;padding:14px;border:0;background:#16324A;color:#fff;text-align:left;cursor:pointer;overflow:hidden;font:inherit}
@@ -2786,7 +2787,7 @@ function openActivite(id){
     + fld("Participants : jeunes hommes", inp("vH", a.hommes, "number", `min="0" ${ro}`)) + fld("Participants : jeunes filles", inp("vF", a.femmes, "number", `min="0" ${ro}`))
     + fld("Résultat chiffré (facultatif)", inp("vQte", a.quantite, "number", `min="0" step="any" ${ro}`)) + fld("Unité du résultat", inp("vUni", a.unite, "text", `maxlength="30" placeholder="arbres plantés, sacs de déchets, élèves…" ${ro}`))
     + `<label class="f full" id="vAutWrap" ${a.type === "Signalement aux autorités" || a.type === "Demande d'analyse de l'eau" ? "" : "hidden"}><span>Autorité ou service saisi (voie officielle)</span>${inp("vAut", a.autorite, "text", `maxlength="160" ${ro}`)}<small>Les activités suspectes sont signalées aux autorités compétentes ; aucun jeune n'intervient lui-même.</small></label>`
-    + fld("Vidéos (liens YouTube, Facebook, Google Drive… une par ligne)", txa("vVid", (a.videos || []).join("\n"), 2).replace("<textarea", `<textarea ${ro} placeholder="https://youtu.be/…"`), "full") + fld("Compte rendu", txa("vCR", a.compteRendu, 4).replace("<textarea", `<textarea ${ro}`), "full") + fld("Décisions prises", txa("vDec", a.decisions, 2).replace("<textarea", `<textarea ${ro}`), "full"),
+    + fld("Vidéos (liens YouTube, Facebook, Google Drive… une par ligne)", txa("vVid", (a.videos || []).join("\n"), 2).replace("<textarea", `<textarea ${ro} placeholder="https://youtu.be/…"`), "full") + fld("Compte rendu (repris tel quel dans le magazine)", txa("vCR", a.compteRendu, 6).replace("<textarea", `<textarea ${ro} placeholder="Ex. : Le samedi 19 décembre, la commission Femme et Enfant a réuni les enfants du village au Maquis Lune de Miel. 90 cadeaux ont été remis…"`) + `<details class="guide-cr"><summary>Guide de rédaction pour le magazine</summary><ol><li><b>1re phrase</b> : quand, où, qui organise, quoi (« Le samedi 19 décembre, la commission … a organisé … à … »).</li><li><b>Les faits</b> : combien de participants, ce qui a été remis ou réalisé, avec les chiffres exacts.</li><li><b>Les personnalités</b> : leur fonction en toutes lettres (« la représentante du président du comité d'organisation, madame … »). Jamais de nom d'enfant.</li><li><b>Un temps fort</b> : un discours, un moment marquant, rapporté fidèlement.</li><li><b>La suite</b> : prochaine étape, remerciements.</li></ol><p>Écrivez des phrases complètes, au passé, un paragraphe par idée (passez une ligne). Le site ne réécrit pas votre texte : il le met en page tel quel.</p>${ro ? "" : `<button type="button" class="btn ghost" id="vCRplan">Insérer le plan dans le compte rendu</button>`}</details>`, "full") + fld("Décisions prises", txa("vDec", a.decisions, 2).replace("<textarea", `<textarea ${ro}`), "full"),
     id && CAN() ? `<button type="button" class="btn danger" id="vDel" style="margin-right:auto">Supprimer</button>` : "", true);
   $("#vType").onchange = () => { $("#vAutWrap").hidden = !["Signalement aux autorités", "Demande d'analyse de l'eau"].includes(val("vType")); };
   $("#vType").addEventListener("change", () => { const p = $("#vPil"); if (p && !p.dataset.touche && TYPE_PILOTE[val("vType")]) p.value = TYPE_PILOTE[val("vType")]; }); $("#vPil").addEventListener("change", e => { e.target.dataset.touche = "1"; });
@@ -4295,33 +4296,33 @@ const PH = { docs:new Map(), charge:false, ecoute:null, hd:new Map(), idx:0, tim
 /* Photos publiees avec le site : sans metadonnees (ni position GPS) et sans aucun nom d'enfant. Retrait : bouton « Retirer du site » (liste public/amorce). */
 /* Legendes : ce que montre chaque photo, sans nom ni identite. */
 const LEG_NOEL = [
-  "Les boîtes du goûter, alignées sur la table, prêtes à être servies aux enfants.",
-  "Deux écolières posent avec leur kit scolaire, accompagnées d'un adulte.",
-  "Sous la tente, les organisateurs au milieu des tout-petits de la maternelle, goûter en main.",
-  "Trois élèves récompensés montrent fièrement leur kit scolaire.",
-  "Madame KOUAO Elodie, représentante du président du comité d'organisation, prend la parole au micro devant les enfants.",
-  "Les kits scolaires préparés pour les meilleurs élèves : cahiers, crayons de couleur et fournitures.",
-  "Les invités suivent la cérémonie, installés à l'ombre des abris.",
-  "Trois élèves récompensés reçoivent leur kit scolaire.",
-  "Parents et invités assistent à la fête, assis face à l'espace des enfants.",
-  "Au premier rang, parents et invités suivent la remise des cadeaux.",
-  "Photo de groupe : les enfants posent avec leurs cadeaux et leur goûter autour des organisateurs.",
-  "Cadeaux levés au-dessus des têtes : la joie des enfants au moment de la distribution.",
-  "Une fillette de la maternelle repart avec son paquet cadeau.",
-  "Un petit garçon reçoit son cadeau des mains d'une organisatrice."
+  "Sur une table drapée de pagne, les boîtes du goûter attendent d'être servies aux enfants, sous l'œil d'un membre de l'organisation.",
+  "Fierté partagée : deux écolières distinguées parmi les meilleurs élèves présentent leur kit scolaire, aux côtés d'un adulte.",
+  "Sous la tente d'honneur, invités et organisateurs entourent les tout-petits de la maternelle, goûter en main.",
+  "Trois lauréats du primaire brandissent fièrement leur kit scolaire, aux côtés d'un adulte : la récompense du travail bien fait.",
+  "Au micro, madame KOUAO Elodie, représentante du président du comité d'organisation, s'adresse aux enfants et à l'assistance.",
+  "Cahiers, crayons de couleur et fournitures : les kits scolaires destinés aux meilleurs élèves, disposés pour la remise.",
+  "À l'ombre des abris, les invités suivent avec attention le déroulement de la cérémonie.",
+  "Moment de fierté pour trois élèves du primaire, récompensés d'un kit scolaire en présence d'un adulte.",
+  "Installés face à l'espace réservé aux enfants, parents et invités prennent part à la fête.",
+  "Au premier rang, parents et invités suivent la distribution des cadeaux.",
+  "Photo de famille : cadeaux et goûter en main, les enfants posent devant la tente, entourés des organisateurs.",
+  "Les cadeaux brandis au-dessus des têtes : l'instant de joie de la distribution.",
+  "Paquet cadeau dans les bras, une fillette pose aux côtés d'un adulte.",
+  "Un jeune garçon reçoit son cadeau des mains d'une organisatrice."
 ];
 const FX_NOEL = { t:"Arbre de Noël de la jeunesse", s:"Samedi 19 décembre 2026 · enfants de la maternelle et 3 meilleurs élèves de chaque classe du primaire" };
 const PHOTOS_FIXES = [
   ...LEG_NOEL.map((lg, k) => { const n = String(k + 1).padStart(2, "0"); return { id:"FX-noel-" + n, act:"ACT-REPRISE-02", f:"noel-" + n, accueil:true, ...FX_NOEL, s:lg, lg }; }),
   { id:"FX-aff-noel", act:"ACT-REPRISE-02", f:"affiche-arbre-de-noel", affiche:true, accueil:true, t:"Affiche de l'arbre de Noël", s:"Samedi 19 décembre 2026 à 14h00 · Maquis Lune de Miel" },
-  ...[["Photo de groupe des jeunes devant le lieu de la cérémonie, à l'issue de la présentation."],
-      ["Des notables et des aînés suivent la cérémonie sous le préau."],
-      ["Un participant prend la parole devant l'assistance."],
-      ["Debout, feuille en main, un jeune s'adresse à l'assemblée de la jeunesse."],
-      ["Des jeunes attentifs pendant la cérémonie."],
-      ["La jeunesse et la population mobilisées pour l'événement."],
-      ["Des jeunes rassemblés sous le préau pendant la cérémonie."]].map(([lg], k) => ({ id:"FX-chefferie-" + (k + 1), act:"ACT-VISITE-CHEFFERIE-1", f:"chefferie-2026-11-12-" + String(k + 1).padStart(2, "0"), accueil:true, t:"Présentation du nouveau président à la chefferie", s:"Jeudi 12 novembre 2026 · " + lg.charAt(0).toLowerCase() + lg.slice(1, -1), lg })),
-  { id:"FX-balai-2312", act:"ACT-REPRISE-03", f:"coup-de-balai-2026-12-23", accueil:true, t:"Opération coup de balai", s:"Mercredi 23 décembre 2026 · balais en main, les jeunes nettoient une rue du village", lg:"Balais en main, des jeunes nettoient une rue du village." },
+  ...[["Photo de groupe des jeunes devant le lieu de la cérémonie, à l'issue de la présentation du nouveau président."],
+      ["Sous le préau, des notables et des aînés suivent attentivement les échanges."],
+      ["Un participant s'adresse à l'assistance au cours de la cérémonie."],
+      ["Feuille en main, un jeune prend la parole devant l'assemblée de la jeunesse."],
+      ["Visages attentifs dans l'assistance pendant les échanges."],
+      ["Jeunes et habitants, fortement mobilisés pour la présentation du nouveau président."],
+      ["Rassemblés sous le préau, les jeunes suivent le déroulement de la cérémonie."]].map(([lg], k) => ({ id:"FX-chefferie-" + (k + 1), act:"ACT-VISITE-CHEFFERIE-1", f:"chefferie-2026-11-12-" + String(k + 1).padStart(2, "0"), accueil:true, t:"Présentation du nouveau président à la chefferie", s:"Jeudi 12 novembre 2026 · " + lg.charAt(0).toLowerCase() + lg.slice(1, -1), lg })),
+  { id:"FX-balai-2312", act:"ACT-REPRISE-03", f:"coup-de-balai-2026-12-23", accueil:true, t:"Opération coup de balai", s:"Mercredi 23 décembre 2026 · balais en main, les jeunes nettoient une rue du village", lg:"Balai en main, des jeunes à pied d'œuvre dans une rue du village lors de l'opération coup de balai." },
   { id:"FX-aff-tournoi", act:"ACT-REPRISE-04", f:"affiche-tournoi-unite", affiche:true, accueil:true, t:"Tournoi de l'Unité, maracana de nuit", s:"Samedi 26 décembre 2026 à partir de 18h00" },
   { id:"FX-aff-dons", act:"ACT-REPRISE-05", f:"affiche-remise-des-dons", affiche:true, accueil:true, t:"Remise des dons", s:"Dimanche 27 décembre 2026 à 14h00" },
   { id:"FX-aff-invest", act:"ACT-REPRISE-06", f:"affiche-investiture", affiche:true, accueil:true, t:"Investiture du Président des jeunes", s:"Samedi 13 février 2027" },
@@ -4373,7 +4374,7 @@ function openAjoutPhotos(actId){
   const acts = M("activites").sort((a, b) => dayOf(b.date).localeCompare(dayOf(a.date)));
   const err = sheet("fPh", "Ajouter des photos",
     fld("Activité ou événement", `<select id="phAct">${acts.map(a => `<option value="${esc(a.id)}" ${a.id === actId ? "selected" : ""}>${fmtDate(a.date)} — ${esc(a.titre || a.type)}</option>`).join("")}</select>`, "full")
-    + fld("Photos", `<input type="file" id="phFiles" accept="image/*" multiple>`, "full") + fld("Légende (facultatif, pour toutes ces photos)", inp("phLeg", "", "text", 'maxlength="160"'), "full")
+    + fld("Photos", `<input type="file" id="phFiles" accept="image/*" multiple>`, "full") + fld("Légende (pour toutes ces photos ; ensuite « Légende » sur chaque photo)", inp("phLeg", "", "text", 'maxlength="160" placeholder="Ex. : Au micro, la représentante du comité d\'organisation s\'adresse aux enfants."'), "full") + `<p class="sub2" style="margin:-6px 0 8px;grid-column:1/-1">Une bonne légende dit qui (par sa fonction), fait quoi, et ce que montre la photo, en une phrase. Jamais de nom d'enfant.</p>`
     + `<label class="full" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="phAcc"> <span>Faire défiler ces photos dans le diaporama de l'accueil</span></label>`
     + `<label class="full" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="phAff"> <span>C'est l'affiche de l'événement</span></label>`
     + `<p class="full sub2" style="margin:0">Les photos ajoutées ici ne sont visibles que par les comptes connectés. Elles sont réduites avant l'envoi. Ne mettez aucun nom d'enfant dans la légende.</p>`);
@@ -4604,7 +4605,40 @@ const phraseCommission = a => { const k = piloteActivite(a), c = attribDe(k); if
   return `Cette action relève de la ${laCom(k)}.${c.mission ? " " + c.mission.replace(/^Elle /, "Cette commission ").replace(/^Il /, "Il ") : ""}${at ? ` Parmi ses attributions : ${at}.` : ""}`; };
 const serieMag = a => { const deb = debutMandat(), L = M("activites").filter(actVisible).filter(b => b.id !== a.id && b.type === a.type && (a.type !== "Autre activité" || (b.titre || "") === (a.titre || "")) && dayOf(b.date) < dayOf(a.date) && (!deb || dayOf(b.date) >= deb)).sort((x, y) => dayOf(x.date).localeCompare(dayOf(y.date)));
   if (!L.length) return ""; const n = L.length + 1; return `C'est la ${n === 2 ? "deuxième" : n === 3 ? "troisième" : n + "e"} action de ce type depuis l'élection du bureau, après ${L.map(b => `celle du ${DATE_FR(b.date)}`).join(", ")}.`; };
-const corpsMag = (a, avenir) => { const P = [];
+
+/* ---------- articles rediges du N°1 (26/12/2026) : uniquement les faits enregistres, ecriture de magazine ---------- */
+const REDAC = {
+  "ACT-REPRISE-02":{ chapo:"Le samedi 19 décembre 2026, l'Union des Jeunes d'Assomlan a offert aux enfants du village un après-midi de fête et de reconnaissance au Maquis Lune de Miel : cadeaux, kits scolaires et goûter étaient au rendez-vous.",
+    p:["La majorité des enfants d'Assomlan ont répondu présent à l'arbre de Noël organisé par l'Union des Jeunes d'Assomlan, sous le pilotage de la commission Femme et Enfant. Deux publics étaient mis à l'honneur : les 83 élèves des classes de maternelle et les 36 meilleurs élèves de l'école primaire, distingués à raison de trois par classe sur les douze classes.",
+      "Au total, 90 cadeaux ont été remis, répartis à parts égales entre 45 garçons et 45 filles. Les 36 meilleurs élèves ont en outre reçu chacun un kit scolaire. Ces présents ont été rendus possibles par la contribution de la jeunesse et de généreux donateurs.",
+      "La cérémonie s'est déroulée en présence du Président de la jeunesse, des 2e et 3e Vice-présidents, de madame KOUAO Elodie, représentante du président du comité d'organisation, et du parrain de la cérémonie, monsieur KOUAO Aboidjé Serge Cédrick.",
+      "Par cette initiative, la commission Femme et Enfant reste fidèle à sa mission : promouvoir la place des jeunes filles et des femmes dans la jeunesse et veiller au bien-être des enfants du village."],
+    si:["La majorité des enfants d'Assomlan étaient présents.", "Organisé par l'Union des Jeunes d'Assomlan pour tous les enfants", "Les cadeaux ont été offerts par la jeunesse et de généreux donateurs."] },
+  "ACT-VISITE-CHEFFERIE-1":{ chapo:"Le jeudi 12 novembre 2026, la chefferie d'Assomlan a accueilli la présentation du nouveau président des jeunes et de son bureau, devant une forte mobilisation de la jeunesse et de la population.",
+    p:["Initialement prévue le mardi 10 novembre, la cérémonie a été reportée par la chefferie au jeudi 12 novembre, à la suite de quelques contretemps. Jeunes et habitants se sont alors retrouvés à la chefferie pour ce moment fort de la vie du village.",
+      "Kadjané Landry, dit Tanoh La boule, a officiellement présenté le nouveau président à l'ensemble de la jeunesse. Le président a ensuite présenté son bureau, que les notables ont validé. La cérémonie s'est déroulée dans la paix et la concorde.",
+      "La jeunesse adresse ses remerciements à Nanan Angoua, conseiller du Chef, à Nanan Bezeme Ketoulé 2, au protocole Kacou Kouamé et à l'ensemble de la chefferie, et tout particulièrement à Nanan Tanoh Kadjané, chef adjoint de Nanan Assanvo Assemien (ADI).",
+      "La liste officielle et complète du bureau sera dévoilée lors de l'investiture du président, le 13 février 2027. Les membres qui n'y figurent pas encore seront contactés personnellement par le président.",
+      "D'après le compte rendu du chargé à l'information."],
+    si:["Prévue le mardi 10 novembre 2026", "a officiellement présenté le nouveau président", "a été officiellement présenté à toute la jeunesse", "La jeunesse remercie Nanan Angoua", "La liste officielle et complète du bureau", "Source : compte rendu du chargé à l'information."] },
+  "ACT-REPRISE-03":{ chapo:"Le mercredi 23 décembre 2026, les jeunes d'Assomlan ont pris les balais pour rendre au village sa propreté, à l'approche des fêtes de fin d'année.",
+    p:["Menée sous le pilotage de la commission Santé et Environnement, l'opération coup de balai a permis de nettoyer toutes les artères du village.",
+      "Il s'agit de la deuxième opération de ce type depuis l'élection du bureau, après celle du 2 novembre 2026, organisée au lendemain de la victoire.",
+      "Une action qui s'inscrit dans la mission de la commission Santé et Environnement : veiller à la santé des jeunes et protéger la lagune et le cadre de vie dont dépend le village."],
+    si:["Toutes les artères du village ont été nettoyées."] },
+  "ACT-REPRISE-04":{ chapo:"Organisé par La Génération Unie (GU) en partenariat avec l'Union des Jeunes d'Assomlan (UJA), le Tournoi de l'Unité a inscrit sa première édition au calendrier le samedi 26 décembre 2026, sous la forme d'un maracana de nuit.",
+    p:["Le coup d'envoi était programmé à 18 heures, pour des rencontres jusqu'à l'aube et une grande finale le soir même. Les équipes pouvaient s'inscrire jusqu'au 23 décembre, moyennant une participation de 3 000 F CFA.",
+      "Pilotée par la commission Sport, Culture et Loisirs, la compétition répond à sa vocation : faire vivre la jeunesse ensemble et renforcer l'unité entre les quartiers."],
+    si:["Organisé par La Génération Unie (GU) en partenariat avec l'Union des Jeunes d'Assomlan (UJA)."] }
+};
+const redacDe = a => { const r = a && REDAC[a.id]; if (!r) return null; const L = String(a.compteRendu || "").split(/\n+/).map(z => z.trim()).filter(Boolean);
+  if (!L.length) return r; /* toute phrase nouvelle saisie sur le site redonne la main au compte rendu */
+  return L.every(l => r.si.some(k => l.includes(k) || k.includes(l))) ? r : null; };
+const chapoMag = a => { const r = redacDe(a); return r ? r.chapo : chapo(a); };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#vCRplan"); if (!b) return; const t = document.getElementById("vCR"); if (!t) return;
+  const plan = "Le [jour et date], la [commission] a organisé [l'activité] à [lieu].\n\n[Les faits : participants, ce qui a été remis ou réalisé, chiffres.]\n\n[Les personnalités présentes, par leur fonction.]\n\n[Un temps fort de la journée.]\n\n[La suite et les remerciements.]";
+  t.value = t.value.trim() ? t.value.trim() + "\n\n" + plan : plan; t.focus(); });
+const corpsMagBrut = (a, avenir) => { const P = [];
   if (a.compteRendu) P.push(...String(a.compteRendu).split(/\n+/).map(z => z.trim()).filter(Boolean));
   else if (!avenir) P.push(`${maj1(dateLongue(a))}, « ${a.titre || a.type} » a eu lieu${a.lieu ? ` à ${a.lieu}` : ""}${piloteActivite(a) ? `, sous le pilotage de la ${laCom(piloteActivite(a))}` : ""}.`);
   if (!avenir && nbPart(a)) P.push(`${fmtN(nbPart(a))} participants ont été comptés${+a.femmes ? `, dont ${fmtN(+a.femmes)} filles et femmes` : ""}.`);
@@ -4612,6 +4646,7 @@ const corpsMag = (a, avenir) => { const P = [];
   if (a.decisions) P.push("Décisions et suites : " + a.decisions);
   if (!avenir) { const sr = serieMag(a); if (sr) P.push(sr); }
   const c = phraseCommission(a); if (c) P.push(c); return P; };
+const corpsMag = (a, avenir) => { const r = !avenir && redacDe(a); return r ? r.p.slice() : corpsMagBrut(a, avenir); };
 const mandatMag = () => { const t = today(), deb = debutMandat(), inst = S.config.installation, fin = finMandat(), P = [];
   if (deb) P.push(`Le bureau de la jeunesse a été élu le ${DATE_FR(deb)}${fin ? `, pour un mandat qui s'achèvera le ${DATE_FR(fin)}` : ""}.`);
   if (inst) { const j = Math.round((new Date(inst + "T00:00:00") - new Date(t + "T00:00:00")) / 864e5); P.push(j > 0 ? `L'investiture du Président aura lieu le ${DATE_FR(inst)}, dans ${plural(j, "jour")}. Le plan d'actions du bureau démarre à cette date.` : j === 0 ? "L'investiture du Président a lieu aujourd'hui." : `Le Président a été investi le ${DATE_FR(inst)}.`); }
@@ -4888,7 +4923,7 @@ async function genererMagazine(m, mode){
     x.sommaire.forEach(([id, t, d], i) => { const yy2 = sY0 + i * sPas; F("helvetica", "bold", 15, NAVY); cond(t, sX + 13, yy2); if (d) { F("helvetica", "normal", 8.2, MUTED); doc.text(doc.splitTextToSize(d, W - MG - sX - 13)[0], sX + 13, yy2 + 4.8); } });
     /* ======================= A L'AFFICHE : le grand reportage ======================= */
     if (U) { ouvrir("reportage"); prog("Mise en page du reportage…");
-      titreArt(rubrique(piloteActivite(U)), U.titre || U.type, chapo(U), ROUGE, 27);
+      titreArt(rubrique(piloteActivite(U)), U.titre || U.type, chapoMag(U), ROUGE, 27);
       const ouv = x.repPh.find(p => !x.couv || p.id !== x.couv.id) || x.repPh[0], reste = x.repPh.filter(p => p !== ouv);
       if (ouv) { place(110); if (await photo(ouv, MG, y, CW, 96)) { y += 96 + 4; y += legende(legendePh(ouv, U), MG, y, CW, 2) + 3; } }
       colonnes(corpsMag(U).map((p, i) => ({ t:p, lettrine:i === 0, dcCol:ROUGE, st:i ? "normal" : "bold", c:i ? INK : NAVY })));
@@ -4910,7 +4945,7 @@ async function genererMagazine(m, mode){
     /* ======================= ACTUALITES DES COMMISSIONS ======================= */
     if (x.articles.length) { ouvrir("actus");
       for (const [ai, a] of x.articles.entries()) { if (ai) { place(60); doc.setDrawColor(...LAG); doc.setLineWidth(.5); doc.line(MG, y, W - MG, y); y += 7; }
-        titreArt(rubrique(piloteActivite(a)), a.titre || a.type, chapo(a), LAG, 22);
+        titreArt(rubrique(piloteActivite(a)), a.titre || a.type, chapoMag(a), LAG, 22);
         colonnes(corpsMag(a).map((p, i) => ({ t:p, lettrine:i === 0, dcCol:LAG, st:i ? "normal" : "bold", c:i ? INK : NAVY })));
         videos(a, LAG); const P = x.artPh.get(a.id) || []; if (P.length) await grille(P.map(p => ({ p, a })), P.length === 1 ? 1 : 2, P.length === 1 ? 92 : 58); y += 3; } }
     /* ======================= EN BREF ======================= */
@@ -7657,7 +7692,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261226194732";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261226195529";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
