@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261226061545"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261226072659"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -92,6 +92,15 @@ main.wrap:focus{outline:none}
 #toTop{position:fixed;right:18px;bottom:22px;z-index:900;width:46px;height:46px;border-radius:50%;border:0;background:#16324A;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:1.3rem;cursor:pointer;display:none;align-items:center;justify-content:center}
 #toTop.on{display:flex}
 @media (max-width:820px){#toTop{bottom:84px;right:12px}}
+
+.cm-aff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.cm-aff{grid-template-columns:1fr}}
+.cm-list{display:grid;gap:12px}.cm-rap{display:grid;gap:8px}.cm-rap.urg{border-left:4px solid var(--ocre,#E6A04A)}
+.cm-rap-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cm-rap textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px}
+.comm a.btn,a.btn.wa,#layer a.btn{text-decoration:none}
+.cm-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cm-faits{margin:0;padding-left:18px;display:grid;gap:4px}
+.cm-idee,.cm-sond{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
+.cm-bar{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 34px;gap:8px;align-items:center}.cm-bar-f{background:var(--surface2,#eef2f4);border-radius:6px;height:12px;overflow:hidden}.cm-bar-f i{display:block;height:100%;background:var(--lagune,#0D5C63)}
 </style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
@@ -987,6 +996,7 @@ dl.regles dt{font-weight:700;color:var(--lagune)} dl.regles dd{margin:0}
       <a href="#evenements" data-v="evenements"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span class="lbl">Événements</span></a>
       <a href="#phototheque" data-v="phototheque"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span class="lbl">Photothèque</span></a>
       <a href="#magazine" data-v="magazine"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a2 2 0 0 1 2 2v13a1 1 0 0 0 2 0V8"/><path d="M4 4v14a2 2 0 0 0 2 2h14"/><path d="M8 8h6M8 12h6M8 16h4"/></svg><span class="lbl">Magazine</span></a>
+      <a href="#communication" data-v="communication"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="lbl">Communication</span></a>
       <a href="#finances" data-v="finances"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5h.01M18 15.5h.01"/></svg><span class="lbl">Finances</span></a>
       <a href="#bureau" data-v="bureau"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg><span class="lbl">Bureau</span></a>
       <a href="#modules" data-v="modules"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">Commissions et postes</span></a>
@@ -1112,7 +1122,7 @@ const optLabel = (f, v) => Array.isArray(f.o && f.o[0]) ? ((f.o.find(o => o[0] =
 const S = {
   mode:"init", canWrite:true, assets:null, downloads:null, db:null,
   jeunes:new Map(), binomes:new Map(), config:{ village:"Assomlan", animation:true },
-  mod:{ tachesmod:new Map(), cvjeune:new Map(), cvpj:new Map(), engagements:new Map(), objectifs:new Map(), operations:new Map(), activites:new Map(), accompagnements:new Map(), bureau:new Map(), patrimoine:new Map(), rapprochements:new Map(), budgets:new Map(), actions:new Map(), eleves:new Map(), volontaires:new Map(), seances:new Map(), evaluations:new Map() },
+  mod:{ partenaires:new Map(), commpub:new Map(), commcfg:new Map(), diaspora:new Map(), idees:new Map(), votes:new Map(), tachesmod:new Map(), cvjeune:new Map(), cvpj:new Map(), engagements:new Map(), objectifs:new Map(), operations:new Map(), activites:new Map(), accompagnements:new Map(), bureau:new Map(), patrimoine:new Map(), rapprochements:new Map(), budgets:new Map(), actions:new Map(), eleves:new Map(), volontaires:new Map(), seances:new Map(), evaluations:new Map() },
   loaded:{ jeunes:false, binomes:false, comptes:false }, journal:[], comptes:new Map(), session:null, authShown:null, lastAct:0, jLimit:300, jUnsub:null, uid:null, user:null, names:{}, view:"tableau", shown:null, drawing:false, preview:null, lastMsg:null, filters:{}
 };
 
@@ -1181,7 +1191,7 @@ const SESSION_KEY = "mentorat-assomlan-session", SESSION_MAX_MIN = 30;
 /* Fonctions au sein du bureau : seules celles marquees « delivre » permettent, avec le statut d'administrateur, de delivrer les statuts. */
 const FONCTIONS = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Secrétaire général", "Secrétaire général adjoint", "Trésorier", "Trésorier adjoint", "Commissaire aux comptes", "Porte-parole", "Responsable de commission", "Adjoint au responsable de commission", "Membre de la jeunesse"];
 const FONCTIONS_DELIVRANTES = ["1er Vice-président", "2ème Vice-président", "3ème Vice-président", "4ème Vice-président", "Vice-président", "Secrétaire général"];
-const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","soutien","historique","parametres","administration"];
+const TOUTES_VUES = ["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","soutien","historique","parametres","administration"];
 /* Fonctionnalites secondaires attribuables, une a une, aux utilisateurs. */
 const PERMS = [
   ["recensement", "Consulter le recensement, les fiches et les CV des jeunes", ["recensement", "actifs", "chomage", "cv", "cartes"]],
@@ -1200,7 +1210,7 @@ const PERM = Object.fromEntries(PERMS.map(([k, l, v]) => [k, { l, v }]));
 const PERMS_DEFAUT = ["recensement", "programme"];
 const PERM_DEP = { saisieActivites:"programme", saisieRencontres:"mentorat", saisieSoutien:"soutien" };
 const VIEWS_ROLE = {
-  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","soutien","historique"],
+  controle:["tableau","recensement","actifs","chomage","accompagnements","tirage","binomes","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","soutien","historique"],
   admin:TOUTES_VUES, president:TOUTES_VUES
 };
 const role = () => S.session ? S.session.role : null;
@@ -1444,6 +1454,214 @@ setInterval(() => { try {
   const u = firebase.auth().currentUser; if (!u || !u.multiFactor || DA.vu === u.uid || DA.actif(u)) return;
   DA.vu = u.uid; DA.exiger({ user:u, ident:S.session.identifiant, deconnexion:() => logout() });
 } catch(e) {} }, 1500);
+
+/* =================== COMMISSION COMMUNICATION ET RELATIONS EXTERIEURES =================== */
+const CM_TABS = [["affiches", "Studio d'affiches"], ["rappels", "Rappels de publication"], ["partenaires", "Partenaires et sponsors"], ["diaspora", "Diaspora"], ["idees", "Idées et sondages"], ["promis", "Promis, tenu"]];
+const CMW = () => S.canWrite && (isAdmin() || (role() !== "utilisateur" && allowed("communication")));
+const CM_COMM = "C:Communication et Relations extérieures";
+const cmAct = () => M("activites").filter(a => a.date);
+const cmJours = d => Math.round((new Date(dayOf(d) + "T00:00:00") - new Date(today() + "T00:00:00")) / 864e5);
+const cmHeure = a => a.heure ? " à " + a.heure.replace(":", "h") : "";
+const cmDate = a => maj1(new Date(dayOf(a.date) + "T12:00:00").toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" }));
+const cmWa = t => "https://wa.me/?text=" + encodeURIComponent(t);
+const cmFb = u => "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(u);
+const cmPub = (a, k) => S.mod.commpub.get(a.id + "-" + k);
+const cmCfg = id => S.mod.commcfg.get(id) || { id };
+function cmTexteAnnonce(a){ return `📣 ${a.titre || a.type}\n🗓 ${cmDate(a)}${cmHeure(a)}${a.lieu ? "\n📍 " + a.lieu : ""}${piloteActivite(a) ? "\n👥 " + modLabel(piloteActivite(a)) : ""}${a.description || a.objectif ? "\n\n" + (a.description || a.objectif) : ""}\n\nToute la jeunesse est attendue. Travail — Honneur — Unité.\n${lienSite()}`; }
+function cmTexteCR(a){ return `📰 Retour sur : ${a.titre || a.type} (${fmtDate(dayOf(a.date))})${a.lieu ? ", " + a.lieu : ""}\n\n${a.compteRendu || "[Compte rendu à compléter dans Activités]"}${(a.chiffresCles || []).length ? "\n\n" + a.chiffresCles.map(c => `• ${fmtN(c[0])} ${c[1]}`).join("\n") : ""}\n\nMerci à toutes et à tous. Photos et magazine : ${lienSite()}`; }
+function vComm(){
+  const tab = CM_TABS.some(t => t[0] === S.filters.cmtab) ? S.filters.cmtab : "affiches";
+  const nb = { rappels:cmRappels().filter(r => r.urgent || r.due).length, partenaires:cmPart().filter(p => p.relance && p.relance <= today() && p.statut !== "Inactif").length, diaspora:M("diaspora").filter(d => d.statut === "nouveau").length, idees:M("idees").filter(d => !d.reponse && !d.ecartee).length };
+  setTimeout(cmApres, 0);
+  return `<section class="view comm"><div class="view-head"><div><h2>Communication et Relations extérieures</h2><p>Les outils de la commission : affiches, publications, partenaires, diaspora, idées des jeunes et redevabilité publique.</p></div></div>
+  <nav class="subtabs" aria-label="Outils de la communication">${CM_TABS.map(([k, l]) => `<button class="${k === tab ? "on" : ""}" data-cmtab="${k}" aria-pressed="${k === tab}">${l}${nb[k] ? ` <span class="count">${nb[k]}</span>` : ""}</button>`).join("")}</nav>
+  <div id="cmZone">${({ affiches:cmVAffiches, rappels:cmVRappels, partenaires:cmVPart, diaspora:cmVDiaspora, idees:cmVIdees, promis:cmVPromis })[tab]()}</div></section>`;
+}
+function cmApres(){ if (S.view !== "communication") return; if (S.filters.cmtab === "affiches" || !S.filters.cmtab) cmDessinerAffiche(); cmPublierPublic(); }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-cmtab]"); if (b) { S.filters.cmtab = b.dataset.cmtab; render(); } });
+
+/* ---------- 1. Studio d'affiches ---------- */
+const CM_THEMES = { nuit:{ fond:"#16324A", acc:"#E6A04A", txt:"#FFFFFF" }, lagune:{ fond:"#0D5C63", acc:"#F2C58A", txt:"#FFFFFF" }, ocre:{ fond:"#B86A12", acc:"#16324A", txt:"#FFFFFF" } };
+function cmVAffiches(){
+  const t = today(), L = cmAct().sort((a, b) => dayOf(a.date).localeCompare(dayOf(b.date))), av = L.filter(a => dayOf(a.date) >= t), pa = L.filter(a => dayOf(a.date) < t).reverse().slice(0, 12);
+  const F = S.filters, a = S.mod.activites.get(F.cmAff) || av[0] || pa[0];
+  if (a && F.cmAffPour !== a.id) { F.cmAffPour = a.id; F.cmT = a.titre || a.type; F.cmS = piloteActivite(a) ? modLabel(piloteActivite(a)) : "Jeunesse d'Assomlan"; F.cmD = cmDate(a) + cmHeure(a); F.cmL = a.lieu || "Assomlan"; F.cmM = "Toute la jeunesse est attendue !"; }
+  return `<div class="cm-aff"><div class="panel" style="display:grid;gap:10px;align-content:start">
+    <label class="f"><span>Activité</span><select id="cmAff">${av.length ? `<optgroup label="À venir">${av.map(x => `<option value="${esc(x.id)}" ${a && x.id === a.id ? "selected" : ""}>${esc(fmtDate(dayOf(x.date)) + " · " + (x.titre || x.type))}</option>`).join("")}</optgroup>` : ""}${pa.length ? `<optgroup label="Passées">${pa.map(x => `<option value="${esc(x.id)}" ${a && x.id === a.id ? "selected" : ""}>${esc(fmtDate(dayOf(x.date)) + " · " + (x.titre || x.type))}</option>`).join("")}</optgroup>` : ""}</select></label>
+    ${fld("Titre", inp("cmT", F.cmT || "", "text", 'maxlength="90"'))}${fld("Organisateur", inp("cmS", F.cmS || "", "text", 'maxlength="70"'))}${fld("Date et heure", inp("cmD", F.cmD || "", "text", 'maxlength="70"'))}${fld("Lieu", inp("cmL", F.cmL || "", "text", 'maxlength="70"'))}${fld("Message", inp("cmM", F.cmM || "", "text", 'maxlength="90"'))}
+    <label class="f"><span>Couleurs</span><select id="cmTh">${Object.keys(CM_THEMES).map(k => `<option value="${k}" ${F.cmTh === k ? "selected" : ""}>${({ nuit:"Bleu nuit et ocre", lagune:"Lagune", ocre:"Ocre" })[k]}</option>`).join("")}</select></label>
+    <label class="f"><span>Image de fond</span><select id="cmImg"><option value="plage">Plage d'Assomlan</option>${a ? photosDe(a.id).filter(p => p.fixe).map(p => `<option value="${esc(p.src)}" ${F.cmImg === p.src ? "selected" : ""}>${esc((p.legende || p.id).slice(0, 50))}</option>`).join("") : ""}</select></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="cmDl">Télécharger l'affiche</button><button class="btn" id="cmShare">Partager</button>${a ? `<a class="btn" target="_blank" rel="noopener" href="${cmWa(cmTexteAnnonce(a))}">Texte WhatsApp</a>` : ""}</div>
+    <p class="sub2" style="margin:0">Format 1080 × 1350, idéal pour WhatsApp, Facebook et l'impression. Sur téléphone, « Partager » envoie directement l'image.</p></div>
+    <div class="panel" style="display:grid;place-items:center"><canvas id="cmCv" width="1080" height="1350" style="width:100%;max-width:420px;height:auto;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)" aria-label="Aperçu de l'affiche"></canvas></div></div>`;
+}
+const cmImgCache = {};
+const cmImage = src => cmImgCache[src] || (cmImgCache[src] = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; }));
+async function cmDessinerAffiche(){
+  const c = $("#cmCv"); if (!c) return; const g = c.getContext("2d"), W = 1080, H = 1350, F = S.filters, th = CM_THEMES[F.cmTh] || CM_THEMES.nuit;
+  const fond = await cmImage(F.cmImg && F.cmImg !== "plage" ? F.cmImg : "photos/plage-assomlan-1.jpg"), logo = await cmImage("logo/logo-192.png");
+  g.fillStyle = th.fond; g.fillRect(0, 0, W, H);
+  if (fond) { const k = Math.max(W / fond.width, 900 / fond.height); g.drawImage(fond, (W - fond.width * k) / 2, 0, fond.width * k, fond.height * k); }
+  const tg = g.createLinearGradient(0, 0, 0, 240); tg.addColorStop(0, "rgba(8,20,30,.75)"); tg.addColorStop(1, "rgba(8,20,30,0)"); g.fillStyle = tg; g.fillRect(0, 0, W, 240);
+  if (logo) { g.save(); g.beginPath(); g.arc(120, 120, 72, 0, 7); g.fillStyle = "#fff"; g.fill(); g.clip(); g.drawImage(logo, 52, 52, 136, 136); g.restore(); }
+  g.textBaseline = "alphabetic"; g.fillStyle = "#fff"; g.font = "800 44px Inter, system-ui, sans-serif"; g.fillText("JEUNESSE D'ASSOMLAN", 220, 112); g.fillStyle = th.acc; g.font = "700 26px Inter, system-ui, sans-serif"; g.fillText("TRAVAIL — HONNEUR — UNITÉ", 222, 154);
+  const lignes = (t, w, font) => { g.font = font; const m = String(t || "").split(/\s+/), L = []; let l = ""; m.forEach(x => { const e = l ? l + " " + x : x; if (g.measureText(e).width > w && l) { L.push(l); l = x; } else l = e; }); if (l) L.push(l); return L; };
+  const dz = 44, Ld = lignes(F.cmD, W - 140, `700 ${dz}px Inter, system-ui, sans-serif`).slice(0, 2), Ll = lignes(F.cmL, W - 140, `700 ${dz}px Inter, system-ui, sans-serif`).slice(0, 2);
+  const infoH = 2 * 34 + (Ld.length + Ll.length) * 54 + 30, bas = H - 150;
+  let tz = 96, TL, lh; do { TL = lignes(F.cmT, W - 140, `900 ${tz}px Georgia, 'Times New Roman', serif`).slice(0, 4); lh = tz * 1.1; tz -= 4; } while ((TL.length * lh + 60 + infoH > bas - 690) && tz > 46);
+  tz += 4; let y = bas - infoH - 60 - TL.length * lh - 40;
+  { const y0 = Math.max(300, y - 480), y1 = y - 60, lg = g.createLinearGradient(0, y0, 0, y1); lg.addColorStop(0, "rgba(0,0,0,0)"); lg.addColorStop(1, th.fond); g.fillStyle = lg; g.fillRect(0, y0, W, y1 - y0 + 1); g.fillStyle = th.fond; g.fillRect(0, y1, W, H - y1); }
+  g.fillStyle = th.acc; g.font = "800 30px Inter, system-ui, sans-serif"; const org = String(F.cmS || "").toUpperCase(), ow = Math.min(W - 140, g.measureText(org).width + 40); g.fillRect(70, y - 42, ow, 56); g.fillStyle = th.fond; g.fillText(org, 90, y - 4, ow - 40);
+  y += 40 + tz * 0.9; g.fillStyle = th.txt; g.font = `900 ${tz}px Georgia, 'Times New Roman', serif`; TL.forEach(l => { g.fillText(l, 70, y); y += lh; });
+  y += 10 - lh + 40; g.fillStyle = th.acc; g.fillRect(70, y, 120, 8); y += 50;
+  const info = (lab, L) => { g.fillStyle = th.acc; g.font = "800 26px Inter, system-ui, sans-serif"; g.fillText(lab, 70, y); y += 52; g.fillStyle = th.txt; g.font = `700 ${dz}px Inter, system-ui, sans-serif`; L.forEach(l => { g.fillText(l, 70, y); y += 54; }); y += 4; };
+  info("QUAND", Ld); info("OÙ", Ll);
+  g.fillStyle = th.acc; g.fillRect(0, H - 120, W, 120); g.fillStyle = th.fond; g.font = "800 40px Inter, system-ui, sans-serif"; g.textAlign = "center"; g.fillText(F.cmM || "", W / 2, H - 50); g.textAlign = "left";
+}
+document.addEventListener("input", e => { const t = e.target; if (!t || !["cmT", "cmS", "cmD", "cmL", "cmM"].includes(t.id)) return; S.filters[t.id] = t.value; cmDessinerAffiche(); });
+document.addEventListener("change", e => { const t = e.target; if (!t) return; if (t.id === "cmAff") { S.filters.cmAff = t.value; S.filters.cmImg = ""; render(); } if (t.id === "cmTh" || t.id === "cmImg") { S.filters[t.id] = t.value; cmDessinerAffiche(); } });
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("#cmDl,#cmShare"); if (!b) return; const c = $("#cmCv"); if (!c) return;
+  const nom = `Affiche-${slugify(S.filters.cmT || "activite")}.png`, blob = await new Promise(ok => c.toBlob(ok, "image/png"));
+  if (b.id === "cmShare" && navigator.canShare) { const f = new File([blob], nom, { type:"image/png" }); if (navigator.canShare({ files:[f] })) { try { await navigator.share({ files:[f], title:S.filters.cmT || "Affiche", text:(S.filters.cmT || "") + " — " + lienSite() }); journal("Communication", `Affiche partagée : ${S.filters.cmT}.`); return; } catch(x) { return; } } }
+  await saveFile(nom, blob, "image/png"); journal("Communication", `Affiche créée : ${S.filters.cmT}.`); if (b.id === "cmShare") toast("Affiche téléchargée : joignez-la à votre message WhatsApp ou Facebook."); });
+
+/* ---------- 2. Rappels de publication ---------- */
+function cmRappels(){
+  const R = [];
+  cmAct().forEach(a => { const j = cmJours(a.date);
+    if (j >= 0 && j <= 7 && !cmPub(a, "annonce")) R.push({ a, k:"annonce", j, due:true, urgent:j <= 2, texte:cmTexteAnnonce(a), lib:j === 0 ? "Aujourd'hui" : j === 1 ? "Demain" : `Dans ${j} jours` });
+    if (j < 0 && j >= -10 && !cmPub(a, "cr")) R.push({ a, k:"cr", j, due:true, urgent:j <= -2, texte:cmTexteCR(a), lib:j === -1 ? "Hier" : `Il y a ${-j} jours`, retard:j < -2 }); });
+  return R.sort((x, y) => (y.urgent - x.urgent) || Math.abs(x.j) - Math.abs(y.j));
+}
+function cmVRappels(){
+  const R = cmRappels(), faits = M("commpub").sort((a, b) => String(b.le).localeCompare(String(a.le))).slice(0, 8);
+  return `<p class="sub2" style="margin:0 0 12px">Le site repère les activités à annoncer dans les 7 jours et les comptes rendus à publier dans les 48 heures qui suivent. Chaque message est déjà rédigé : relisez, envoyez, puis cliquez sur « Publié ».</p>
+  ${R.length ? `<div class="cm-list">${R.map(r => `<article class="panel cm-rap ${r.urgent ? "urg" : ""}"><div class="cm-rap-h"><span class="chip ${r.k === "annonce" ? "info" : r.retard ? "warn" : "ok"}">${r.k === "annonce" ? "Annonce" : "Compte rendu"}</span><b>${esc(r.a.titre || r.a.type)}</b><span class="sub2">${esc(r.lib)}${r.retard ? " · délai de 48 h dépassé" : ""}</span></div>
+    <textarea rows="${r.k === "annonce" ? 7 : 6}" data-cmtxt="${esc(r.a.id + "-" + r.k)}">${esc(r.texte)}</textarea>
+    <div class="cm-btns"><a class="btn wa" target="_blank" rel="noopener" data-cmwa="${esc(r.a.id + "-" + r.k)}" href="${cmWa(r.texte)}">WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="${cmFb(lienSite())}">Facebook</a><button class="btn" data-cmcopie="${esc(r.a.id + "-" + r.k)}">Copier</button>${r.k === "annonce" ? `<button class="btn" data-cmaff="${esc(r.a.id)}">Faire l'affiche</button>` : ""}${CMW() ? `<button class="btn primary" data-cmfait="${esc(r.a.id + "|" + r.k)}">Publié</button>` : ""}</div></article>`).join("")}</div>`
+    : `<div class="empty-state">Rien à publier pour le moment : toutes les annonces et tous les comptes rendus récents sont faits.</div>`}
+  ${faits.length ? `<h3 style="margin:18px 0 8px">Dernières publications</h3><ul class="cm-faits">${faits.map(f => `<li>${esc(fmtDate(dayOf(f.le)))} · ${esc(f.k === "annonce" ? "Annonce" : "Compte rendu")} — ${esc(f.titre || "")} <span class="sub2">(${esc(f.par || "")})</span></li>`).join("")}</ul>` : ""}`;
+}
+document.addEventListener("input", e => { const t = e.target; if (!t || !t.dataset || !t.dataset.cmtxt) return; const a = document.querySelector(`[data-cmwa="${t.dataset.cmtxt}"]`); if (a) a.href = cmWa(t.value); });
+document.addEventListener("click", async e => { const t = e.target.closest && e.target.closest("[data-cmcopie],[data-cmfait],[data-cmaff]"); if (!t) return;
+  if (t.dataset.cmcopie) { const x = document.querySelector(`[data-cmtxt="${t.dataset.cmcopie}"]`); try { await navigator.clipboard.writeText(x.value); toast("Message copié."); } catch(_) { x.select(); document.execCommand("copy"); toast("Message copié."); } return; }
+  if (t.dataset.cmaff) { S.filters.cmtab = "affiches"; S.filters.cmAff = t.dataset.cmaff; render(); return; }
+  if (t.dataset.cmfait && CMW()) { const [id, k] = t.dataset.cmfait.split("|"), a = S.mod.activites.get(id); await Store.putDoc("commpub", { id:id + "-" + k, act:id, k, titre:a ? a.titre || a.type : "", le:new Date().toISOString(), par:moi().nom }); journal("Communication", `${k === "annonce" ? "Annonce" : "Compte rendu"} publié : ${a ? a.titre || a.type : id}.`); toast("Noté comme publié."); render(); } });
+
+/* ---------- 3. Partenaires et sponsors ---------- */
+const CM_PTYPES = ["Entreprise", "Commerce local", "Mairie, préfecture, État", "ONG ou association", "Fondation", "Fils ou fille du village", "Diaspora", "Autre"];
+const CM_PSTAT = ["Prospect", "Contacté", "Promesse", "Partenaire", "Inactif"];
+const cmPart = () => M("partenaires").filter(p => !p.retire);
+const cmSomme = L => (L || []).reduce((t, x) => t + (+x.montant || 0), 0);
+function cmVPart(){
+  const L = cmPart().sort((a, b) => (a.relance || "9999").localeCompare(b.relance || "9999") || a.nom.localeCompare(b.nom, "fr")), rel = L.filter(p => p.relance && p.relance <= today() && p.statut !== "Inactif");
+  const prom = L.reduce((t, p) => t + cmSomme(p.promesses), 0), recu = L.reduce((t, p) => t + cmSomme(p.dons), 0);
+  return `<div class="kpis" style="margin-bottom:14px"><div class="kpi"><span class="k">Partenaires</span><b>${L.filter(p => p.statut === "Partenaire").length}</b><small>sur ${L.length} contacts</small></div><div class="kpi"><span class="k">Promis</span><b>${fmtF(prom)}</b><small>promesses en cours</small></div><div class="kpi"><span class="k">Reçu</span><b>${fmtF(recu)}</b><small>dons et contributions</small></div><div class="kpi"><span class="k">À relancer</span><b>${rel.length}</b><small>aujourd'hui ou en retard</small></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${CMW() ? `<button class="btn primary" data-cmpart="">Ajouter un partenaire</button>` : ""}</div>
+  ${rel.length ? `<div class="panel" style="border-left:4px solid var(--ocre);margin-bottom:12px"><b>À relancer :</b> ${rel.map(p => `<button class="btn ghost" data-cmpart="${esc(p.id)}">${esc(p.nom)} (${esc(fmtDate(p.relance))})</button>`).join(" ")}</div>` : ""}
+  ${L.length ? `<div class="table-wrap"><table><thead><tr><th>Partenaire</th><th>Type</th><th>Statut</th><th>Contact</th><th>Promis</th><th>Reçu</th><th>Relance</th><th></th></tr></thead><tbody>${L.map(p => `<tr><td><b>${esc(p.nom)}</b>${p.interlocuteur ? `<div class="sub2">${esc(p.interlocuteur)}</div>` : ""}</td><td>${esc(p.type || "")}</td><td><span class="chip ${({ Partenaire:"ok", Promesse:"ocre", Contacté:"info", Prospect:"full", Inactif:"full" })[p.statut] || "full"}">${esc(p.statut || "Prospect")}</span></td><td>${esc([p.tel, p.email].filter(Boolean).join(" · "))}</td><td class="num">${fmtF(cmSomme(p.promesses))}</td><td class="num">${fmtF(cmSomme(p.dons))}</td><td>${p.relance ? esc(fmtDate(p.relance)) : "—"}</td><td><button class="btn ghost" data-cmpart="${esc(p.id)}">Ouvrir</button></td></tr>`).join("")}</tbody></table></div>`
+    : `<div class="empty-state">Aucun partenaire pour l'instant. Ajoutez les entreprises, autorités, ONG et ressortissants à solliciter, par exemple pour l'investiture du 13 février.</div>`}`;
+}
+function cmLignes(L){ return (L || []).map(x => `${fmtDate(x.date)} — ${x.objet || ""}${+x.montant ? " (" + fmtF(+x.montant) + ")" : ""}`).join("\n"); }
+function cmParse(t){ return String(t || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*[—-]\s*(.*?)(?:\s*\(([\d\s .]+)\s*F?\s*(?:CFA)?\))?$/i); if (!m) return { date:today(), objet:l, montant:0 }; return { date:`${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`, objet:m[4], montant:+(String(m[5] || "0").replace(/\D/g, "")) }; }); }
+function cmOuvrirPart(id){
+  const p = id ? S.mod.partenaires.get(id) : { statut:"Prospect", type:"Entreprise", promesses:[], dons:[] };
+  const err = sheet("fCmP", id ? esc(p.nom) : "Ajouter un partenaire",
+    fld("Nom du partenaire", inp("cpNom", p.nom, "text", 'maxlength="120"'), "full") + fld("Type", sel("cpType", CM_PTYPES, p.type)) + fld("Statut", sel("cpStat", CM_PSTAT, p.statut))
+    + fld("Interlocuteur", inp("cpInt", p.interlocuteur, "text", 'maxlength="100"')) + fld("Téléphone / WhatsApp", inp("cpTel", p.tel, "tel", 'maxlength="40"')) + fld("E-mail", inp("cpMail", p.email, "email", 'maxlength="120"')) + fld("Prochaine relance", inp("cpRel", p.relance, "date"))
+    + fld("Promesses (une par ligne : jj/mm/aaaa — objet (montant))", txa("cpProm", cmLignes(p.promesses), 3), "full") + fld("Dons reçus (une par ligne : jj/mm/aaaa — objet (montant))", txa("cpDons", cmLignes(p.dons), 3), "full")
+    + fld("Notes (échanges, contreparties, visibilité promise…)", txa("cpNote", p.notes, 3), "full")
+    + (id ? `<div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="cpLettre">Lettre de demande (PDF)</button><button type="button" class="btn" id="cpMerci">Lettre de remerciement (PDF)</button>${p.tel ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${String(p.tel).replace(/\D/g, "").replace(/^0/, "225")}?text=${encodeURIComponent(`Bonjour${p.interlocuteur ? " " + p.interlocuteur : ""}, ici la commission Communication et Relations extérieures de la Jeunesse d'Assomlan. `)}">Écrire sur WhatsApp</a>` : ""}</div>` : ""),
+    id && CMW() ? `<button type="button" class="btn danger" id="cpDel" style="margin-right:auto">Retirer</button>` : "", true);
+  if ($("#cpLettre")) $("#cpLettre").onclick = () => cmLettre(p, "demande");
+  if ($("#cpMerci")) $("#cpMerci").onclick = () => cmLettre(p, "merci");
+  if ($("#cpDel")) $("#cpDel").onclick = async () => { await Store.putDoc("partenaires", { ...p, retire:true }); journal("Communication", `Partenaire retiré : ${p.nom}.`); closeLayer(); };
+  $("#fCmP").onsubmit = async ev => { ev.preventDefault(); if (!CMW()) return; const nom = val("cpNom"); if (!nom) return err("Indiquez le nom du partenaire.");
+    const d = { ...p, id:p.id || uid("PART"), nom, type:val("cpType"), statut:val("cpStat"), interlocuteur:val("cpInt"), tel:val("cpTel"), email:val("cpMail"), relance:val("cpRel"), promesses:cmParse(val("cpProm")), dons:cmParse(val("cpDons")), notes:val("cpNote"), majLe:new Date().toISOString(), majPar:moi().nom };
+    await saveDoc("partenaires", d, "Communication", `${id ? "Partenaire mis à jour" : "Partenaire ajouté"} : ${nom} (${d.statut}).`); };
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-cmpart]"); if (b) cmOuvrirPart(b.dataset.cmpart || null); });
+async function cmLettre(p, genre){
+  try { const jsPDF = await loadPDF(), doc = new jsPDF({ unit:"mm", format:"a4" }), W = 210, MG = 22, v = S.config.village || "Assomlan";
+    doc.setFillColor(22, 50, 74); doc.rect(0, 0, W, 34, "F"); await logoPdf(doc, MG - 4, 5, 24); doc.setTextColor(255); doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.text("JEUNESSE D'ASSOMLAN", MG + 24, 16); doc.setFontSize(9); doc.setTextColor(242, 197, 138); doc.text("Commission Communication et Relations extérieures · Travail — Honneur — Unité", MG + 24, 23);
+    doc.setTextColor(19, 37, 43); doc.setFont("helvetica", "normal"); doc.setFontSize(10.5);
+    let y = 50; doc.text(`${v}, le ${new Date().toLocaleDateString("fr-FR", { day:"numeric", month:"long", year:"numeric" })}`, W - MG, y, { align:"right" }); y += 12;
+    doc.setFont("helvetica", "bold"); doc.text(["À l'attention de", (p.interlocuteur ? p.interlocuteur + ", " : "") + p.nom], MG, y); y += 16;
+    const prochain = cmAct().filter(a => dayOf(a.date) >= today()).sort((a, b) => dayOf(a.date).localeCompare(dayOf(b.date)))[0];
+    const promis = (p.promesses || []).map(x => x.objet).filter(Boolean).join(", "), dons = (p.dons || []).map(x => x.objet + (+x.montant ? " (" + fmtF(+x.montant) + ")" : "")).join(", ");
+    const objet = genre === "merci" ? "Objet : remerciements" : `Objet : demande de partenariat${prochain ? " — " + (prochain.titre || prochain.type) : ""}`;
+    doc.text(objet, MG, y); y += 10; doc.setFont("helvetica", "normal");
+    const corps = genre === "merci"
+      ? [`Madame, Monsieur,`, `Au nom de la Jeunesse d'Assomlan, nous vous adressons nos plus sincères remerciements pour votre soutien${dons ? " : " + dons : ""}.`, `Votre geste contribue directement aux actions que nous menons pour l'emploi, la solidarité, l'éducation et la vie de notre village. Il sera mentionné dans nos publications et dans notre magazine, Assomlan Diblimon Israel News, sauf avis contraire de votre part.`, `Nous restons à votre disposition pour vous rendre compte de l'utilisation de votre contribution, et serons honorés de vous compter parmi nos partenaires lors de nos prochaines activités.`, `Veuillez agréer, Madame, Monsieur, l'expression de notre profonde gratitude.`]
+      : [`Madame, Monsieur,`, `La Jeunesse d'Assomlan (sous-préfecture d'Adiaké) rassemble les jeunes de 15 à 45 ans du village autour d'un programme d'action pour l'emploi, le mentorat, le soutien scolaire, la protection de la lagune et la solidarité.`, prochain ? `Dans ce cadre, nous organisons « ${prochain.titre || prochain.type} », le ${cmDate(prochain).toLowerCase()}${prochain.lieu ? ", " + prochain.lieu : ""}. Nous sollicitons votre soutien, sous la forme qui vous conviendra : contribution financière, dons en nature ou appui logistique.` : `Nous sollicitons votre soutien pour nos prochaines activités, sous la forme qui vous conviendra : contribution financière, dons en nature ou appui logistique.`, promis ? `Nous vous remercions par avance de la promesse déjà faite (${promis}).` : `En contrepartie, votre soutien sera mis en valeur sur nos affiches, nos publications et dans notre magazine, et un compte rendu de son utilisation vous sera remis.`, `Dans l'attente de votre réponse, nous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.`];
+    corps.forEach(par => { const L = doc.splitTextToSize(par, W - 2 * MG); L.forEach(l => { doc.text(l, MG, y); y += 5.6; }); y += 3.5; });
+    y += 10; doc.setFont("helvetica", "bold"); doc.text("Pour la Commission Communication et Relations extérieures", W - MG, y, { align:"right" }); y += 6; doc.setFont("helvetica", "normal"); doc.text("Le Président de la jeunesse", W - MG, y, { align:"right" });
+    doc.setFontSize(8); doc.setTextColor(96, 112, 118); doc.text(`Jeunesse d'Assomlan · ${lienSite()}`, W / 2, 287, { align:"center" });
+    await saveFile(`${genre === "merci" ? "Remerciement" : "Demande-partenariat"}-${slugify(p.nom)}.pdf`, doc.output("arraybuffer"), "application/pdf"); journal("Communication", `${genre === "merci" ? "Lettre de remerciement" : "Lettre de demande"} préparée pour ${p.nom}.`);
+  } catch(x) { toast(errText(x)); }
+}
+
+/* ---------- 4. Diaspora ---------- */
+function cmVDiaspora(){
+  const L = M("diaspora").sort((a, b) => String(b.cree).localeCompare(String(a.cree))), cfg = cmCfg("diaspora"), lien = lienSite() + "diaspora.html";
+  return `<div class="panel" style="display:grid;gap:8px;margin-bottom:14px"><b>Page publique : <a href="${esc(lien)}" target="_blank" rel="noopener">${esc(lien)}</a></b><span class="sub2">Les fils et filles du village à l'étranger s'y présentent et disent comment aider. Leurs coordonnées ne sont visibles que par les comptes du bureau, jamais en public.</span>
+    <div class="cm-btns"><a class="btn wa" target="_blank" rel="noopener" href="${cmWa("🌍 Fils et filles d'Assomlan de la diaspora : présentez-vous et rejoignez les projets de la jeunesse ici : " + lien)}">Partager sur WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="${cmFb(lien)}">Facebook</a></div></div>
+  ${CMW() ? `<form class="panel" id="cmDiaF" style="display:grid;gap:8px;margin-bottom:14px"><b>Projets présentés sur la page publique</b><span class="sub2">Un projet par ligne : titre — besoin (ex. « Kits scolaires de la rentrée — fournitures pour 120 élèves »).</span><textarea id="cmDiaP" rows="4" maxlength="2000">${esc((cfg.projets || []).map(x => x.titre + (x.besoin ? " — " + x.besoin : "")).join("\n"))}</textarea><div><button class="btn primary">Publier les projets</button></div></form>` : ""}
+  <h3 style="margin:6px 0 8px">Présentations reçues (${L.length})</h3>
+  ${L.length ? `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Pays, ville</th><th>Métier</th><th>Comment aider</th><th>Contact</th><th>Reçu le</th><th>Suivi</th></tr></thead><tbody>${L.map(d => `<tr><td><b>${esc(d.nom)}</b>${d.message ? `<div class="sub2">${esc(d.message)}</div>` : ""}</td><td>${esc([d.pays, d.ville].filter(Boolean).join(", "))}</td><td>${esc(d.metier || "")}</td><td>${esc((d.aide || []).join(", "))}</td><td>${esc(d.contact || "")}</td><td>${esc(fmtDate(dayOf(d.cree)))}</td><td>${CMW() ? `<select data-cmdia="${esc(d.id)}">${["nouveau", "contacté", "engagé", "classé"].map(x => `<option ${d.statut === x ? "selected" : ""}>${x}</option>`).join("")}</select>` : esc(d.statut)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty-state">Aucune présentation pour l'instant. Partagez le lien de la page dans les groupes WhatsApp de la diaspora.</div>`}`;
+}
+document.addEventListener("submit", async e => { if (!e.target || e.target.id !== "cmDiaF") return; e.preventDefault(); if (!CMW()) return;
+  const projets = val("cmDiaP").split("\n").map(l => l.trim()).filter(Boolean).slice(0, 20).map(l => { const [t, ...b] = l.split(/\s+[—-]\s+/); return { titre:t.slice(0, 120), besoin:b.join(" — ").slice(0, 300) }; });
+  await Store.putDoc("commcfg", { ...cmCfg("diaspora"), projets, majLe:new Date().toISOString() }); journal("Communication", `Projets de la page diaspora mis à jour (${projets.length}).`); toast("Projets publiés."); cmPublierPublic(true); });
+document.addEventListener("change", async e => { const t = e.target; if (!t || !t.dataset || !t.dataset.cmdia || !CMW()) return; const d = S.mod.diaspora.get(t.dataset.cmdia); if (!d) return; if (S.mode === "db") await S.db.doc("diaspora/" + d.id).set({ ...d, statut:t.value }); else await Store.putDoc("diaspora", { ...d, statut:t.value }); journal("Communication", `Diaspora — ${d.nom} : ${t.value}.`); });
+
+/* ---------- 5. Idées et sondages ---------- */
+function cmVIdees(){
+  const I = M("idees").sort((a, b) => String(b.cree).localeCompare(String(a.cree))), cfg = cmCfg("sondages"), SD = cfg.liste || [], V = M("votes");
+  const res = sd => sd.options.map((o, i) => V.filter(v => v.sondage === sd.id && v.choix === i).length);
+  return `<p class="sub2" style="margin:0 0 12px">Les jeunes proposent leurs idées et votent depuis leur téléphone, dans « Ma situation » (avec le code donné par le bureau : un seul vote par jeune). Les réponses de la commission et les résultats sont publiés pour tous.</p>
+  <div class="grid2"><div class="panel"><h3 style="margin:0 0 10px">Boîte à idées (${I.length})</h3>${I.length ? I.map(d => `<div class="cm-idee"><div><span class="chip ${d.reponse ? "ok" : d.ecartee ? "full" : "warn"}">${d.reponse ? "Répondue" : d.ecartee ? "Écartée" : "Nouvelle"}</span> <span class="sub2">${esc(fmtDate(dayOf(d.cree)))}${d.theme ? " · " + esc(d.theme) : ""}${S.jeunes.get(d.jeuneId) ? " · " + esc(full(S.jeunes.get(d.jeuneId))) : ""}</span></div><p style="margin:6px 0">${esc(d.texte)}</p>${d.reponse ? `<p class="sub2" style="margin:0"><b>Réponse :</b> ${esc(d.reponse)}</p>` : ""}${CMW() ? `<div class="cm-btns"><button class="btn ghost" data-cmrep="${esc(d.id)}">${d.reponse ? "Modifier la réponse" : "Répondre"}</button>${!d.reponse && !d.ecartee ? `<button class="btn ghost" data-cmecart="${esc(d.id)}">Écarter</button>` : ""}</div>` : ""}</div>`).join("") : `<div class="empty-state">Aucune idée pour l'instant.</div>`}</div>
+  <div class="panel"><h3 style="margin:0 0 10px">Sondages</h3>${CMW() ? `<button class="btn primary" data-cmsond="">Nouveau sondage</button>` : ""}${SD.length ? SD.slice().reverse().map(sd => { const r = res(sd), tot = r.reduce((a, b) => a + b, 0); return `<div class="cm-sond"><b>${esc(sd.question)}</b> <span class="chip ${sd.ouvert && (!sd.fin || sd.fin >= today()) ? "ok" : "full"}">${sd.ouvert && (!sd.fin || sd.fin >= today()) ? "Ouvert" + (sd.fin ? " jusqu'au " + fmtDate(sd.fin) : "") : "Clos"}</span>${sd.options.map((o, i) => `<div class="cm-bar"><span>${esc(o)}</span><span class="cm-bar-f"><i style="width:${tot ? Math.round(r[i] * 100 / tot) : 0}%"></i></span><b>${r[i]}</b></div>`).join("")}<div class="sub2">${plural(tot, "vote")}</div>${CMW() ? `<div class="cm-btns"><button class="btn ghost" data-cmclos="${esc(sd.id)}">${sd.ouvert ? "Clore" : "Rouvrir"}</button></div>` : ""}</div>`; }).join("") : `<div class="empty-state" style="margin-top:10px">Aucun sondage.</div>`}</div></div>`;
+}
+document.addEventListener("click", async e => { const t = e.target.closest && e.target.closest("[data-cmrep],[data-cmecart],[data-cmsond],[data-cmclos]"); if (!t || !CMW()) return;
+  const majIdee = async d => { if (S.mode === "db") await S.db.doc("idees/" + d.id).set(d); else await Store.putDoc("idees", d); render(); cmPublierPublic(true); };
+  if (t.dataset.cmrep) { const d = S.mod.idees.get(t.dataset.cmrep); if (!d) return; const err = sheet("fCmR", "Répondre à l'idée", `<p class="full" style="margin:0">${esc(d.texte)}</p>` + fld("Réponse de la commission (publiée, sans le nom du jeune)", txa("crTxt", d.reponse, 4), "full"));
+    $("#fCmR").onsubmit = async ev => { ev.preventDefault(); const r = val("crTxt"); if (!r) return err("Écrivez la réponse."); await majIdee({ ...d, reponse:r, reponduLe:today(), reponduPar:moi().nom }); journal("Communication", "Réponse publiée à une idée des jeunes."); closeLayer(); }; return; }
+  if (t.dataset.cmecart) { const d = S.mod.idees.get(t.dataset.cmecart); if (d) await majIdee({ ...d, ecartee:true }); return; }
+  if (t.dataset.cmsond !== undefined) { const err = sheet("fCmS", "Nouveau sondage", fld("Question", inp("csQ", "", "text", 'maxlength="160"'), "full") + fld("Réponses possibles (une par ligne, 2 à 6)", txa("csO", "Oui\nNon", 4), "full") + fld("Clôture le", inp("csF", "", "date")));
+    $("#fCmS").onsubmit = async ev => { ev.preventDefault(); const q = val("csQ"), o = val("csO").split("\n").map(x => x.trim()).filter(Boolean).slice(0, 6); if (!q) return err("Écrivez la question."); if (o.length < 2) return err("Il faut au moins deux réponses.");
+      const c = cmCfg("sondages"); await Store.putDoc("commcfg", { ...c, liste:[...(c.liste || []), { id:"SD" + Date.now().toString(36), question:q, options:o, ouvert:true, fin:val("csF"), cree:today() }] }); journal("Communication", `Sondage ouvert : ${q}`); closeLayer(); cmPublierPublic(true); }; return; }
+  if (t.dataset.cmclos) { const c = cmCfg("sondages"); await Store.putDoc("commcfg", { ...c, liste:(c.liste || []).map(x => x.id === t.dataset.cmclos ? { ...x, ouvert:!x.ouvert } : x) }); render(); cmPublierPublic(true); } });
+
+/* ---------- 6. Promis, tenu ---------- */
+function cmPromisItems(){
+  const ph = cmCfg("promis").photos || {};
+  return M("engagements").filter(e => e.libelle).map(e => { const s = engEtat(e), ax = AXES.find(a => a[0] === e.axe); return { id:e.id, titre:e.libelle, axe:ax ? ax[1] : "", echeance:echeance(e) || "", etat:s.k, le:s.date || "", photo:ph[e.id] || "" }; })
+    .sort((a, b) => (a.etat === "Réalisé" ? 0 : 1) - (b.etat === "Réalisé" ? 0 : 1) || String(a.echeance).localeCompare(String(b.echeance)));
+}
+function cmVPromis(){
+  const L = cmPromisItems(), tenus = L.filter(x => x.etat === "Réalisé").length, lien = lienSite() + "promis.html", PH2 = photos().filter(p => p.fixe);
+  return `<div class="panel" style="display:grid;gap:8px;margin-bottom:14px"><b>Page publique : <a href="${esc(lien)}" target="_blank" rel="noopener">${esc(lien)}</a></b><span class="sub2">Chaque engagement du programme, son échéance et son état, avec une photo à l'appui quand il est tenu. Mise à jour automatique depuis le Programme.</span>
+    <div class="cm-btns"><a class="btn wa" target="_blank" rel="noopener" href="${cmWa(`✅ Promis, tenu : ${tenus} engagement${tenus > 1 ? "s" : ""} sur ${L.length} déjà réalisé${tenus > 1 ? "s" : ""} par le bureau de la jeunesse. À suivre ici : ${lien}`)}">Partager sur WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="${cmFb(lien)}">Facebook</a></div></div>
+  <div class="kpis" style="margin-bottom:14px"><div class="kpi"><span class="k">Tenus</span><b>${tenus}</b><small>sur ${L.length} engagements</small></div><div class="kpi"><span class="k">En cours ou à venir</span><b>${L.length - tenus}</b><small>suivis publiquement</small></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Engagement</th><th>État</th><th>Échéance</th><th>Photo à l'appui (photos publiques)</th></tr></thead><tbody>${L.map(x => `<tr><td>${esc(x.titre)}<div class="sub2">${esc(x.axe)}</div></td><td><span class="chip ${x.etat === "Réalisé" ? "ok" : x.etat === "En retard" ? "warn" : "info"}">${esc(x.etat)}</span>${x.le ? `<div class="sub2">${esc(fmtDate(x.le))}</div>` : ""}</td><td>${x.echeance ? esc(fmtDate(x.echeance)) : "—"}</td><td>${x.etat === "Réalisé" && CMW() ? `<select data-cmph="${esc(x.id)}"><option value="">— aucune —</option>${PH2.map(p => `<option value="${esc(p.src)}" ${x.photo === p.src ? "selected" : ""}>${esc((p.legende || p.id).slice(0, 60))}</option>`).join("")}</select>` : x.photo ? "✓" : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+document.addEventListener("change", async e => { const t = e.target; if (!t || !t.dataset || !t.dataset.cmph || !CMW()) return; const c = cmCfg("promis"); await Store.putDoc("commcfg", { ...c, photos:{ ...(c.photos || {}), [t.dataset.cmph]:t.value } }); cmPublierPublic(true); });
+
+/* ---------- publication des pages publiques (aucune donnée personnelle) ---------- */
+const CM_DERNIER = {};
+async function cmPublierPublic(force){
+  if (S.mode !== "db" || !S.db || !S.session || !S.canWrite) return;
+  const ech = d => (d.statut === "Réalisé" || d.etat === "Réalisé");
+  const docs = {
+    promis:{ maj:today(), items:cmPromisItems().map(({ id, ...x }) => x) },
+    diaspora:{ maj:today(), projets:cmCfg("diaspora").projets || [] },
+    sondages:{ maj:today(), liste:(cmCfg("sondages").liste || []).map(sd => ({ ...sd, ouvert:!!sd.ouvert && (!sd.fin || sd.fin >= today()), resultats:sd.options.map((o, i) => M("votes").filter(v => v.sondage === sd.id && v.choix === i).length) })) },
+    idees:{ maj:today(), liste:M("idees").filter(d => d.reponse).sort((a, b) => String(b.reponduLe).localeCompare(String(a.reponduLe))).slice(0, 30).map(d => ({ texte:d.texte, theme:d.theme || "", reponse:d.reponse, le:d.reponduLe || "" })) }
+  };
+  for (const [k, d] of Object.entries(docs)) { const j = JSON.stringify({ ...d, maj:"" }); if (!force && CM_DERNIER[k] === j) continue; try { await firebase.firestore().doc("public/" + k).set(d); CM_DERNIER[k] = j; } catch(x) {} }
+}
+setInterval(() => { try { if (S.session && S.mode === "db" && S.canWrite) cmPublierPublic(false); } catch(e) {} }, 60000);
 function openPwd(force){
   const c = S.comptes.get(S.session.id);
   $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="pwT"><form class="sheet" id="${force ? "pwdForce" : "pwdForm"}" style="max-width:480px" novalidate>
@@ -3476,7 +3694,7 @@ const TM_OUTILS = {
   "P:Trésorier":["finances", "bilan"],
   "P:Trésorier adjoint":["finances"],
   "P:Commissaire aux comptes et son adjoint":["finances", "programme", "bilan"],
-  "P:Porte-parole et son adjoint":["magazine", "evenements", "phototheque"],
+  "P:Porte-parole et son adjoint":["communication", "magazine", "evenements", "phototheque"],
   "C:Santé et Environnement":["activites", "evenements", "phototheque"],
   "C:Dialogue et Réconciliation":["activites", "historique"],
   "C:Éducation et Soutien scolaire":["soutien", "activites"],
@@ -3485,7 +3703,7 @@ const TM_OUTILS = {
   "C:Sport, Culture et Loisirs":["evenements", "activites", "phototheque"],
   "C:Numérique et Innovation":["recensement", "phototheque", "magazine"],
   "C:Solidarité et Affaires sociales":["activites", "evenements"],
-  "C:Communication et Relations extérieures":["magazine", "phototheque", "evenements"],
+  "C:Communication et Relations extérieures":["communication", "magazine", "phototheque", "evenements"],
   "C:Organisation et Relation avec la chefferie":["recensement", "bureau", "activites"],
   "C:Sécurité":["evenements", "activites"],
   "C:Femme et Enfant":["soutien", "evenements", "phototheque"],
@@ -4711,7 +4929,7 @@ function panneauDiaspora(J){
     ${L.length ? `<div class="dsp-l">${L.map(([p, n]) => `<button class="chip info" data-rpaysf="${esc(p)}">${esc(p)} · ${n}</button>`).join("")}</div>` : ""}</div>`;
 }
 
-const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","soutien","historique","parametres","administration"];
+const VIEWS = ["tableau","recensement","tirage","actifs","chomage","binomes","accompagnements","programme","activites","finances","bureau","modules","taches","bilan","evenements","phototheque","magazine","cv","cartes","communication","soutien","historique","parametres","administration"];
 function route(){ const h = location.hash.replace("#", ""); if (h === "modules" && S.view !== "modules") S.filters.mod = ""; S.view = VIEWS.includes(h) ? h : "tableau"; render(); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", route);
 function go(v){ if (location.hash === "#" + v) route(); else location.hash = v; }
@@ -4775,7 +4993,7 @@ function render(){
   $("#banners").innerHTML = b ? `<div style="display:grid;gap:8px;margin-bottom:16px">${b}</div>` : "";
   if (!(S.loaded.jeunes && S.loaded.binomes)) { $("#app").innerHTML = `<p class="loading">Chargement des registres…</p>`; return; }
   const ae = document.activeElement, fid = ae && ae.id, pos = ae && ae.selectionStart;
-  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, evenements:vEvenements, phototheque:vPhototheque, magazine:vMagazine, cv:vCV, cartes:vCartes, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
+  $("#app").innerHTML = ({ tableau:vTableau, recensement:vRecensement, tirage:vTirage, actifs:() => vRegistre("actif"), chomage:() => vRegistre("chomage"), binomes:vBinomes, accompagnements:vAccompagnements, programme:vProgramme, activites:vActivites, finances:vFinances, bureau:vBureau, modules:vModules, taches:vTaches, bilan:vBilan, evenements:vEvenements, phototheque:vPhototheque, magazine:vMagazine, cv:vCV, cartes:vCartes, communication:vComm, soutien:vSoutien, historique:vHistorique, parametres:vParametres, administration:vAdministration })[S.view]();
   monterCarrousel();
   if (fid) { const el = document.getElementById(fid); if (el && el !== ae) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch(e) {} } }
 }
@@ -7084,7 +7302,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261226061545";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261226072659";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){

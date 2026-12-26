@@ -6,7 +6,7 @@ service cloud.firestore {
     function fondateur() { return request.auth != null && request.auth.token.email == "valdo@jeunesse-assomlan.app" && !amorce(); }
     match /public/{d} {
       allow read: if true;
-      allow create: if fondateur();
+      allow create: if fondateur() || membre();
       allow update, delete: if membre();
     }
     match /annuaire/{id} {
@@ -62,6 +62,33 @@ service cloud.firestore {
       allow create: if membre() || (prof() && seanceOk(request.resource.data));
       allow update: if membre() || (prof() && resource.data.profUid == request.auth.uid && seanceOk(request.resource.data));
       allow delete: if membre();
+    }
+    /* Commission Communication (26/12/2026) : diaspora (formulaire public, lecture bureau seulement),
+       idées et votes des jeunes (code « Ma situation » valable, un vote par sondage). */
+    function espJ() { return get(/databases/$(db)/documents/espace/$(request.auth.uid)).data; }
+    function jeuneCode() { return request.auth != null && exists(/databases/$(db)/documents/espace/$(request.auth.uid)) && request.auth.token.auth_time < espJ().codeExpire; }
+    function ch(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+    match /diaspora/{id} {
+      allow create: if request.resource.data.keys().hasOnly(["nom","pays","ville","metier","aide","message","contact","statut","cree"])
+        && request.resource.data.nom is string && request.resource.data.nom.size() > 1 && request.resource.data.statut == "nouveau"
+        && ch(request.resource.data,"nom",120) && ch(request.resource.data,"pays",80) && ch(request.resource.data,"ville",80) && ch(request.resource.data,"metier",120)
+        && ch(request.resource.data,"message",800) && ch(request.resource.data,"contact",120) && ch(request.resource.data,"cree",40)
+        && request.resource.data.aide is list && request.resource.data.aide.size() <= 8;
+      allow read, update, delete: if membre();
+    }
+    match /idees/{id} {
+      allow create: if membre() || (jeuneCode() && request.resource.data.keys().hasOnly(["texte","theme","jeuneId","cree"])
+        && request.resource.data.jeuneId == espJ().jeuneId && request.resource.data.texte is string && request.resource.data.texte.size() <= 600
+        && ch(request.resource.data,"theme",60) && ch(request.resource.data,"cree",40));
+      allow read: if membre() || (jeuneCode() && resource.data.jeuneId == espJ().jeuneId);
+      allow update, delete: if membre();
+    }
+    match /votes/{id} {
+      allow create: if membre() || (jeuneCode() && request.resource.data.keys().hasOnly(["sondage","choix","jeuneId","le"])
+        && request.resource.data.jeuneId == espJ().jeuneId && id == request.resource.data.sondage + "_" + espJ().jeuneId
+        && request.resource.data.choix is int && request.resource.data.choix >= 0 && request.resource.data.choix < 6 && ch(request.resource.data,"sondage",40));
+      allow read: if membre() || (jeuneCode() && resource.data.jeuneId == espJ().jeuneId);
+      allow update, delete: if membre();
     }
     match /{col}/{doc} {
       allow read, write: if membre();
