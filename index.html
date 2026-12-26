@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261225232918"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261226010507"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -5409,11 +5409,13 @@ function vCartes(){
   : `<div class="panel"><div class="empty-state"><h3>Aucun jeune recensé</h3><span>Les cartes apparaîtront ici dès l'enregistrement des premières fiches du recensement.</span>${CAN() ? `<div style="margin-top:12px"><button class="btn primary" data-go="recensement">Aller au recensement</button></div>` : ""}</div></div>`}
   </section>`;
 }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#layer [data-close]"); if (b && !b.onclick) closeLayer(); });
 function proposerCarte(j){
   $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="pcT"><div class="sheet" style="max-width:460px"><header><h3 id="pcT">Fiche enregistrée</h3></header>
     <div class="confirm-box"><p style="margin:0">La carte de membre de <b>${esc(full(j))}</b> est prête : elle a été établie automatiquement à partir de sa fiche.</p></div>
     <footer><button class="btn" data-close="1">Fermer</button><button class="btn primary" id="pcVoir">Voir la carte</button></footer></div></div>`;
   $("#pcVoir").onclick = () => openCarte([j.id]);
+  $("#layer [data-close]").onclick = closeLayer;
 }
 async function openCarte(ids){
   const J = ids.map(i => S.jeunes.get(i)).filter(j => j && !j.profVol); if (!J.length) return toast("Aucun jeune recensé à imprimer.");
@@ -5424,7 +5426,7 @@ async function openCarte(ids){
     <div id="caPrev" class="ca-prev"><p class="sub2">Préparation de l'aperçu…</p></div></div>
     <footer><button class="btn" data-close="1">Fermer</button>${canDownload() ? `${un ? `<button class="btn" id="caImg">Télécharger l'image</button>` : ""}<button class="btn primary" id="caPdf">${un ? "PDF à imprimer" : "Planche A4 (PDF)"}</button>` : ""}</footer></div></div>`;
   const ap = async () => { const c = await dessinerCarte(J[0], $("#caPh").checked); const z = $("#caPrev"); if (!z) return; z.innerHTML = ""; [c.recto, c.verso].forEach((cv, i) => { const im = document.createElement("img"); im.alt = i ? "Verso de la carte" : "Recto de la carte"; try { im.src = cv.toDataURL("image/jpeg", .9); } catch(e) { im.alt = "Aperçu indisponible"; } z.appendChild(im); }); };
-  $("#caPh").onchange = ap; ap();
+  $("#layer [data-close]").onclick = closeLayer; $("#caPh").onchange = ap; ap();
   if ($("#caImg")) $("#caImg").onclick = async () => { const c = await dessinerCarte(J[0], $("#caPh").checked), o = document.createElement("canvas"); o.width = CARTE_W * 2 + 60; o.height = CARTE_H + 40; const g = o.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height); g.drawImage(c.recto, 20, 20); g.drawImage(c.verso, CARTE_W + 40, 20);
     o.toBlob(b => saveFile(`Carte-membre-${J[0].id}.png`, b, "image/png"), "image/png"); };
   if ($("#caPdf")) $("#caPdf").onclick = () => cartesPdf(J, $("#caPh").checked);
@@ -7018,7 +7020,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261225232918";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261226010507";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
