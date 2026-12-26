@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261226181554"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261226181803"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -101,6 +101,9 @@ main.wrap:focus{outline:none}
 .cm-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cm-faits{margin:0;padding-left:18px;display:grid;gap:4px}
 .cm-idee,.cm-sond{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
 .cm-bar{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 34px;gap:8px;align-items:center}.cm-bar-f{background:var(--surface2,#eef2f4);border-radius:6px;height:12px;overflow:hidden}.cm-bar-f i{display:block;height:100%;background:var(--lagune,#0D5C63)}
+
+.rec-maj dd{text-transform:uppercase}.rec-maj dd.sans-maj{text-transform:none}
+#fm input[type="text"],#fm textarea{text-transform:uppercase}
 </style><style id="modulesCss">
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .mod-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
@@ -1116,6 +1119,7 @@ const FIELDS = [
   { sec:"Engagement et observations", k:"observations", l:"Observations", t:"textarea", w:30, full:true }
 ];
 const SECTIONS = [...new Set(FIELDS.map(f => f.sec))];
+const MAJ_T = ["text", "textarea"]; const enMaj = (f, v) => MAJ_T.includes(f.t) && typeof v === "string" ? v.toLocaleUpperCase("fr-FR") : v;
 FIELDS.forEach(f => { if (f.o === "__PAYS__") Object.defineProperty(f, "o", { get:() => PAYS }); });
 const optLabel = (f, v) => Array.isArray(f.o && f.o[0]) ? ((f.o.find(o => o[0] === v) || [])[1] || v || "") : (v || "");
 
@@ -4975,6 +4979,16 @@ async function bureauRecense(){
   if (nr && S.session) toast(`${nr} nom(s) de jeunes non recensés retirés du bureau. Les postes sont « À désigner ».`);
   render();
 }
+
+async function recensementMaj(){
+  const L = [];
+  S.jeunes.forEach(j => { let ch = false; const d = { ...j }; FIELDS.forEach(f => { const v = enMaj(f, j[f.k]); if (v !== j[f.k]) { d[f.k] = v; ch = true; } }); if (ch) L.push(d); });
+  if (!L.length) return;
+  if (S.mode === "local") { L.forEach(d => S.jeunes.set(d.id, d)); await Local.save(); }
+  else for (const d of L) await Store.putJeune(d);
+  journal("Recensement", `Recensement mis en lettres majuscules : ${plural(L.length, "fiche")}.`);
+  render();
+}
 async function migrerCommissions(){
   const maj = [];
   M("objectifs").forEach(o => { const c = o.auto === "scolaire" && o.commission === "Solidarité et affaires sociales" ? "Éducation et Soutien scolaire" : COMM_RENOMMEES[o.commission]; if (c) maj.push(["objectifs", { ...o, commission:c }]); });
@@ -4994,6 +5008,7 @@ async function migrerCommissions(){
 function render(){
   const v = S.config.village || "Assomlan";
   if (S.session && CAN() && !S.migComm && S.loaded.jeunes && S.loaded.binomes && (S.mode !== "db" || (S.modLoaded && S.modLoaded.bureau && S.modLoaded.actions && S.modLoaded.objectifs))) { S.migComm = true; migrerCommissions().catch(() => { S.migComm = false; }); }
+  if (S.session && CAN() && S.canWrite && !S.recMaj && S.loaded.jeunes && S.jeunes.size) { S.recMaj = true; recensementMaj().catch(() => { S.recMaj = false; }); }
   if (S.session && CAN() && S.canWrite && !S.recBur && S.loaded.jeunes && S.jeunes.size && (S.mode !== "db" || (S.modLoaded && S.modLoaded.bureau && S.modLoaded.actions && S.modLoaded.activites))) { S.recBur = true; bureauRecense().catch(() => { S.recBur = false; }); }
   if (S.session && CAN() && S.canWrite && !S.veille && (S.mode !== "db" || (S.modLoaded && S.modLoaded.actions && S.modLoaded.bureau))) { S.veille = true; nettoyageVeille().catch(() => { S.veille = false; }); }
   if (S.session && CAN() && S.canWrite && !S.reprise && S.loaded.jeunes && (S.mode !== "db" || (S.modLoaded && S.modLoaded.activites))) { S.reprise = true; repriseInitiale().catch(() => { S.reprise = false; }); }
@@ -5385,7 +5400,7 @@ function openFiche(id){
   const a = age(j.naissance), b = binOfFilleul(j.id), mb = binsOfMentor(j.id);
   const secs = SECTIONS.map(sec => { const items = FIELDS.filter(f => f.sec === sec && !f.prec && (!f.show || f.show(j.categorie)) && j[f.k] !== undefined && j[f.k] !== "" && j[f.k] !== null);
     if (!items.length) return "";
-    return `<section class="fiche-sec"><h4>${esc(sec)}</h4><dl>${items.map(f => `<dt>${esc(f.l)}</dt><dd>${f.k === "naissance" ? esc(fmtDate(j.naissance)) + (a !== "" ? ` (${a} ans)` : "") : f.k === "categorie" ? esc(sitLib(j) || "") : esc(j[f.k + "Prec"] && /^autre/i.test(j[f.k]) ? j[f.k + "Prec"] : optLabel(f, j[f.k]))}</dd>`).join("")}</dl></section>`; }).join("");
+    return `<section class="fiche-sec"><h4>${esc(sec)}</h4><dl class="rec-maj">${items.map(f => `<dt>${esc(f.l)}</dt><dd${f.t === "email" ? ' class="sans-maj"' : ""}>${f.k === "naissance" ? esc(fmtDate(j.naissance)) + (a !== "" ? ` (${a} ans)` : "") : f.k === "categorie" ? esc(sitLib(j) || "") : esc(j[f.k + "Prec"] && /^autre/i.test(j[f.k]) ? j[f.k + "Prec"] : optLabel(f, j[f.k]))}</dd>`).join("")}</dl></section>`; }).join("");
   const ment = b ? (() => { const m = S.jeunes.get(b.mentorId); return `<div class="ment">${avatar(m, "m")}<div><b>Mentor : ${esc(full(m) || b.mentorId)}</b><span>Binôme n° ${b.num} · formé le ${fmtDate(b.date)} · ${esc(b.statut || "Actif")}</span></div><button class="btn ghost" data-show="${esc(b.id)}">Voir le binôme</button></div>`; })()
     : mb.length ? `<div class="ment" style="display:grid;gap:8px"><b>Mentor de ${plural(mb.length, "filleul")}</b>${mb.map(x => { const f = S.jeunes.get(x.id); return `<div style="display:flex;gap:10px;align-items:center">${avatar(f)}<span style="flex:1;min-width:0">${esc(full(f) || x.id)} · binôme n° ${x.num}</span><button class="btn ghost" data-show="${esc(x.id)}">Voir</button></div>`; }).join("")}</div>` : "";
   const src = photoSrc(j);
@@ -5464,7 +5479,7 @@ function openForm(cat, id){
     try {
       const rec = { id:j ? j.id : nextId(), cree:j && j.cree || new Date().toISOString(), modifie:new Date().toISOString(), consentement:true, ...(j && j.affectation && !pv ? { affectation:j.affectation } : {}), ...(pv ? { profVol:true } : {}) };
       FIELDS.forEach(f => { if (f.k === "categorie" && lk) { rec.categorie = j.categorie; return; }
-        const v = g(f.k); if (!f.show || f.show(g("categorie"))) rec[f.k] = f.t === "number" && v !== "" ? Number(v) : (f.k === "nom" ? v.toUpperCase() : v); });
+        const v = g(f.k); if (!f.show || f.show(g("categorie"))) rec[f.k] = f.t === "number" && v !== "" ? Number(v) : enMaj(f, v); });
       if (photo.file) { const p = await preparePhoto(photo.file);
         if (p.blob) { const up = await S.assets.upload(p.blob, { type:"image/jpeg" }); rec.photoAsset = up.id; } else rec.photoData = p.data; }
       else { if (photo.keepAsset) rec.photoAsset = photo.keepAsset; if (photo.keepData) rec.photoData = photo.keepData; }
@@ -5506,7 +5521,7 @@ async function importerFormulaire(file){
     FIELDS.forEach(f => { let v = o[f.k] || "";
       if (f.k === "categorie" && !SIT[v]) v = "autre";
       if (f.k === "sexe" && !["M", "F"].includes(v)) v = "";
-      if (f.k === "nom") v = v.toUpperCase();
+      v = enMaj(f, v);
       if (f.o && !Array.isArray(f.o[0]) && v && !f.o.includes(v)) v = "";
       if (f.show && !f.show(o.categorie)) return;
       rec[f.k] = f.t === "number" && v !== "" && !isNaN(Number(v)) ? Number(v) : v; });
@@ -7342,7 +7357,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261226181554";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261226181803";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
