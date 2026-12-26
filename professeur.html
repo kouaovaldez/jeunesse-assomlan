@@ -99,6 +99,8 @@ button.wa,a.b.wa{background:#1E8E4E}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="double-auth.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -125,7 +127,7 @@ function connexion(msg){
   $("lg").onsubmit = async e => { e.preventDefault(); const id = $("lid").value.trim().toLowerCase().replace(/^prof\./, ""), pw = $("lpw").value; if (!id || !pw) { $("lmsg").textContent = "Indiquez l'identifiant et le mot de passe."; return; }
     $("lgo").disabled = true; let email = "prof." + id + "@" + DOMAINE;
     try { const a = await fs.doc("annuaire/prof." + id).get(); if (a.exists && a.data().email) email = a.data().email; } catch(x) {}
-    try { await auth.signInWithEmailAndPassword(email, pw); } catch(x) { $("lgo").disabled = false; $("lmsg").textContent = "Identifiant ou mot de passe incorrect."; } };
+    try { if (window.DA) await DA.connexion(auth, email, pw); else await auth.signInWithEmailAndPassword(email, pw); } catch(x) { $("lgo").disabled = false; $("lmsg").textContent = x && x.code === "auth/annule" ? "Connexion annulée : le code de l'application est demandé." : "Identifiant, mot de passe ou code incorrect."; } };
 }
 auth.onAuthStateChanged(async u => {
   if (!u) { connexion(); return; }
@@ -133,6 +135,7 @@ auth.onAuthStateChanged(async u => {
   try { const s = await fs.doc("profs/" + UID).get(); P = s.exists ? s.data() : null; } catch(e) { P = null; }
   if (!P || P.actif !== true) { await auth.signOut(); connexion("Cet accès n'est pas (ou plus) actif. Adressez-vous au bureau de la jeunesse."); return; }
   $("out").hidden = false; $("sous").textContent = P.nom || "";
+  if (window.DA) DA.exiger({ user:u, ident:"prof." + (u.email || "").split("@")[0].replace(/^prof\./, ""), deconnexion:() => auth.signOut() });
   await charger(); rendre();
 });
 async function charger(){
