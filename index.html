@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261226011723"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261226012401"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -1034,6 +1034,7 @@ const NIVEAUX = ["Sans diplôme","Primaire","CEPE","BEPC","CAP / BT","BAC","BTS 
 const STATUTS = ["Actif","Suspendu","Terminé"];
 const SITUATIONS = [["actif","En activité"],["chomage","Au chômage"],["eleve","Élève"],["etu","Étudiant"],["formation","Apprentissage / formation"],["autre","Autre situation"]];
 const SIT = { ...Object.fromEntries(SITUATIONS), etudiant:"Élève ou étudiant (à préciser)" };
+const sitLib = j => j && j.categorie === "autre" && j.categoriePrec ? j.categoriePrec : SIT[j && j.categorie];
 const SIT_CHIP = { actif:"info", chomage:"warn", eleve:"ok", etu:"ok", etudiant:"warn", formation:"ok", autre:"full" };
 /* ancienne valeur commune « etudiant » : gardée tant que le bureau ne l'a pas précisée */
 const SITS = () => [...S.jeunes.values()].some(j => j.categorie === "etudiant") ? [...SITUATIONS, ["etudiant", SIT.etudiant]] : SITUATIONS;
@@ -1082,22 +1083,22 @@ const FIELDS = [
   { sec:"Famille et contact d'urgence", k:"mere", l:"Nom de la mère", t:"text", w:18 },
   { sec:"Famille et contact d'urgence", k:"urgenceNom", l:"Personne à prévenir", t:"text", w:18 },
   { sec:"Famille et contact d'urgence", k:"urgenceTel", l:"Téléphone de cette personne", t:"tel", w:15 },
-  { sec:"Formation et compétences", k:"niveau", l:"Niveau d'études", t:"select", o:NIVEAUX, w:12 },
+  { sec:"Formation et compétences", k:"niveau", l:"Niveau d'études", t:"select", o:NIVEAUX, w:12 }, { sec:"Formation et compétences", k:"niveauPrec", l:"Niveau d'études : précisez", t:"text", prec:"niveau", w:12 },
   { sec:"Formation et compétences", k:"diplome", l:"Diplôme le plus élevé", t:"text", w:20 },
   { sec:"Formation et compétences", k:"specialite", l:"Filière / spécialité", t:"text", w:20 },
   { sec:"Formation et compétences", k:"etablissement", l:"Établissement (actuel ou dernier)", t:"text", w:22 },
   { sec:"Formation et compétences", k:"competences", l:"Compétences et savoir-faire", t:"textarea", w:30, full:true },
   { sec:"Formation et compétences", k:"langues", l:"Langues parlées", t:"text", w:18 },
-  { sec:"Formation et compétences", k:"permis", l:"Permis de conduire", t:"select", o:["Aucun","Moto (A)","Voiture (B)","Poids lourd (C)","Autre"], w:12 },
-  { sec:"Situation professionnelle", k:"categorie", l:"Situation actuelle", t:"select", o:SITUATIONS, req:true, w:16 },
+  { sec:"Formation et compétences", k:"permis", l:"Permis de conduire", t:"select", o:["Aucun","Moto (A)","Voiture (B)","Poids lourd (C)","Autre"], w:12 }, { sec:"Formation et compétences", k:"permisPrec", l:"Permis de conduire : précisez", t:"text", prec:"permis", w:12 },
+  { sec:"Situation professionnelle", k:"categorie", l:"Situation actuelle", t:"select", o:SITUATIONS, req:true, w:16 }, { sec:"Situation professionnelle", k:"categoriePrec", l:"Situation : précisez", t:"text", prec:"categorie", w:16 },
   { sec:"Situation professionnelle", k:"activite", l:"Profession / activité", t:"text", show:c => c === "actif", w:20 },
   { sec:"Situation professionnelle", k:"employeur", l:"Employeur ou structure", t:"text", show:c => c === "actif", w:20 },
-  { sec:"Situation professionnelle", k:"secteur", l:"Secteur d'activité", t:"select", o:SECTEURS, show:c => c === "actif", w:18 },
+  { sec:"Situation professionnelle", k:"secteur", l:"Secteur d'activité", t:"select", o:SECTEURS, show:c => c === "actif", w:18 }, { sec:"Situation professionnelle", k:"secteurPrec", l:"Secteur d'activité : précisez", t:"text", prec:"secteur", show:c => c === "actif", w:18 },
   { sec:"Situation professionnelle", k:"typeEmploi", l:"Type d'emploi", t:"select", o:["Fonctionnaire / agent public","Salarié du privé","Travailleur indépendant","Exploitant agricole / pêcheur","Activité informelle","Stage / contrat temporaire"], show:c => c === "actif", w:18 },
   { sec:"Situation professionnelle", k:"lieu", l:"Lieu d'exercice", t:"text", show:c => c === "actif", w:16 },
   { sec:"Situation professionnelle", k:"debutActivite", l:"En activité depuis (année)", t:"number", show:c => c === "actif", w:10 },
   { sec:"Situation professionnelle", k:"chomageDepuis", l:"Sans emploi depuis (année)", t:"number", show:c => c === "chomage", w:10 },
-  { sec:"Projet et accompagnement", k:"domaine", l:"Domaine d'insertion souhaité", t:"select", o:SECTEURS, show:notActif, w:18 },
+  { sec:"Projet et accompagnement", k:"domaine", l:"Domaine d'insertion souhaité", t:"select", o:SECTEURS, show:notActif, w:18 }, { sec:"Projet et accompagnement", k:"domainePrec", l:"Domaine d'insertion souhaité : précisez", t:"text", prec:"domaine", w:18 },
   { sec:"Projet et accompagnement", k:"projet", l:"Projet professionnel", t:"textarea", w:30, full:true },
   { sec:"Projet et accompagnement", k:"appui", l:"Appui souhaité", t:"select", o:["Recherche d'emploi","Stage","Formation qualifiante","Financement d'un projet","Orientation scolaire","Conseil et parrainage","Aucun pour l'instant"], w:18 },
   { sec:"Engagement et observations", k:"interets", l:"Centres d'intérêt, talents, sport", t:"text", w:22 },
@@ -1148,7 +1149,7 @@ const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: 
 const today = () => new Date().toISOString().slice(0, 10);
 function avatar(j, cls = "s"){ const src = photoSrc(j), c = j && j.categorie === "actif" ? "act" : "cho";
   return src ? `<img class="av ${cls}" src="${esc(src)}" alt="" loading="lazy">` : `<span class="av ${cls} ${c}" aria-hidden="true">${esc(initials(j))}</span>`; }
-const sitChip = j => `<span class="chip ${SIT_CHIP[j.categorie] || "full"}">${esc(SIT[j.categorie] || "—")}</span>`;
+const sitChip = j => `<span class="chip ${SIT_CHIP[j.categorie] || "full"}">${esc(sitLib(j) || "—")}</span>`;
 
 /* ---------------- stockage ---------------- */
 const IDB = {
@@ -1420,6 +1421,22 @@ function openIdent(){
     } catch(x) { err(errText(x)); }
   };
 }
+
+/* ---- « Autre » : toujours précisé ---- */
+function majPrec(){ const fm = document.getElementById("fm"); if (!fm) return;
+  FIELDS.filter(f => f.prec).forEach(f => { const lab = fm.querySelector(`label[data-k="${f.k}"]`), par = document.getElementById("fm-" + f.prec), plab = fm.querySelector(`label[data-k="${f.prec}"]`); if (!lab) return;
+    const on = !!par && /^autre/i.test(par.value) && !(plab && plab.hidden); lab.hidden = !on; const inp = lab.querySelector("input"); if (inp) { inp.required = on; inp.placeholder = on ? "Obligatoire : précisez" : ""; } }); }
+document.addEventListener("change", e => { if (e.target.closest && e.target.closest("#fm") && e.target.matches("select")) majPrec(); });
+const AUTRE_PAIRES = [["vType", "vTit", "Pour « Autre activité », précisez l'activité dans le champ « Intitulé »."], ["tNat", "tLib", "Pour « Autre », précisez la nature dans le champ « Libellé »."], ["pCat", "pLib", "Pour « Autres recettes / dépenses », précisez dans le champ « Libellé »."], ["rTheme", "rThemePrec", "Précisez le thème de la rencontre."]];
+document.addEventListener("change", e => { const t = e.target; if (!t || t.id !== "rTheme") return; let p = document.getElementById("rThemePrec");
+  if (/^autre/i.test(t.value)) { if (!p) { t.insertAdjacentHTML("afterend", '<input type="text" id="rThemePrec" maxlength="80" placeholder="Obligatoire : précisez le thème" style="margin-top:6px">'); p = document.getElementById("rThemePrec"); } p.hidden = false; p.focus(); } else if (p) { p.hidden = true; p.value = ""; } });
+document.addEventListener("submit", e => { const f = e.target; if (!f || !f.querySelector) return;
+  const bloque = t => { e.preventDefault(); e.stopImmediatePropagation(); const er = f.querySelector(".form-err"); if (er) { er.textContent = t; er.hidden = false; er.scrollIntoView({ block:"nearest" }); } else toast(t); };
+  if (f.id === "fm") { majPrec(); const vide = FIELDS.filter(x => x.prec).find(x => { const lab = f.querySelector(`label[data-k="${x.k}"]`), inp = document.getElementById("fm-" + x.k); if (!lab || !inp) return false; if (lab.hidden) { inp.value = ""; return false; } return !inp.value.trim(); });
+    if (vide) { bloque(`Vous avez choisi « Autre » : précisez-le (${vide.l.replace(" : précisez", "")}).`); const i = document.getElementById("fm-" + vide.k); if (i) i.focus(); } return; }
+  for (const [s1, s2, msg] of AUTRE_PAIRES) { const a = f.querySelector("#" + s1); if (!a || !/^autre/i.test(a.value)) continue; const b = f.querySelector("#" + s2);
+    if (!b || !b.value.trim()) { bloque(msg); if (b) b.focus(); return; }
+    if (s1 === "rTheme") { const o = a.options[a.selectedIndex]; o.value = b.value.trim(); } } }, true);
 function openPwd(force){
   const c = S.comptes.get(S.session.id);
   $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="pwT"><form class="sheet" id="${force ? "pwdForce" : "pwdForm"}" style="max-width:480px" novalidate>
@@ -3572,7 +3589,7 @@ function vModule(m){
   <div class="grid2">
     <div style="display:grid;gap:16px;align-content:start">
       <div class="panel"><h3>Équipe dirigeante</h3>${D.length ? `<div class="table-wrap"><table><tbody>${D.map(b => `<tr><td style="font-size:.88rem">${esc(b.poste)}</td><td style="font-size:.88rem"><b style="font-weight:600">${nomOuVacant(b.nom)}</b>${b.tel ? `<div class="sub2">${esc(b.tel)}</div>` : ""}</td><td>${CAN() ? `<button class="btn ghost" data-mbr="${esc(b.id)}">Modifier</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted-p">Composition non encore chargée : ouvrez le menu Bureau.</p>`}</div>
-      ${!avecAffectation(m) ? "" : `<div class="panel"><h3>Jeunes affectés</h3>${J.length ? `<div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Téléphone</th><th>Situation</th><th></th></tr></thead><tbody>${J.map(j => `<tr><td><b style="font-weight:600">${esc(full(j))}</b><div class="sub2 mono">${esc(j.id)}</div></td><td style="font-size:.88rem">${esc(j.tel || "—")}</td><td style="font-size:.88rem">${esc(SIT[j.categorie] || "—")}</td><td>${CAN() ? `<button class="btn ghost" data-desaff="${esc(j.id)}">Retirer</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted-p">Aucun jeune affecté pour l'instant.${CAN() ? " Utilisez « Affecter un jeune »." : ""}</p>`}</div>`}
+      ${!avecAffectation(m) ? "" : `<div class="panel"><h3>Jeunes affectés</h3>${J.length ? `<div class="table-wrap"><table><thead><tr><th>Jeune</th><th>Téléphone</th><th>Situation</th><th></th></tr></thead><tbody>${J.map(j => `<tr><td><b style="font-weight:600">${esc(full(j))}</b><div class="sub2 mono">${esc(j.id)}</div></td><td style="font-size:.88rem">${esc(j.tel || "—")}</td><td style="font-size:.88rem">${esc(sitLib(j) || "—")}</td><td>${CAN() ? `<button class="btn ghost" data-desaff="${esc(j.id)}">Retirer</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted-p">Aucun jeune affecté pour l'instant.${CAN() ? " Utilisez « Affecter un jeune »." : ""}</p>`}</div>`}
       ${acts.length ? `<div class="panel"><h3>Dernières activités</h3><div class="jlist">${acts.slice(0, 5).map(a => `<button type="button" class="jrow fb-btn" data-bfv="${esc(a.id)}"><span class="chip ${AG_CHIP[AGROUPE[a.type]] || "full"}">${esc(a.type)}</span><span>${esc(a.titre || "")}</span><span class="fb-go" aria-hidden="true">›</span><time>${fmtDate(a.date)}</time></button>`).join("")}</div></div>` : ""}
     </div>
     <div style="display:grid;gap:16px;align-content:start">
@@ -5101,9 +5118,9 @@ function accompHtml(jid){
 function openFiche(id){
   const j = S.jeunes.get(id); if (!j) return;
   const a = age(j.naissance), b = binOfFilleul(j.id), mb = binsOfMentor(j.id);
-  const secs = SECTIONS.map(sec => { const items = FIELDS.filter(f => f.sec === sec && (!f.show || f.show(j.categorie)) && j[f.k] !== undefined && j[f.k] !== "" && j[f.k] !== null);
+  const secs = SECTIONS.map(sec => { const items = FIELDS.filter(f => f.sec === sec && !f.prec && (!f.show || f.show(j.categorie)) && j[f.k] !== undefined && j[f.k] !== "" && j[f.k] !== null);
     if (!items.length) return "";
-    return `<section class="fiche-sec"><h4>${esc(sec)}</h4><dl>${items.map(f => `<dt>${esc(f.l)}</dt><dd>${f.k === "naissance" ? esc(fmtDate(j.naissance)) + (a !== "" ? ` (${a} ans)` : "") : f.k === "categorie" ? esc(SIT[j.categorie] || "") : esc(optLabel(f, j[f.k]))}</dd>`).join("")}</dl></section>`; }).join("");
+    return `<section class="fiche-sec"><h4>${esc(sec)}</h4><dl>${items.map(f => `<dt>${esc(f.l)}</dt><dd>${f.k === "naissance" ? esc(fmtDate(j.naissance)) + (a !== "" ? ` (${a} ans)` : "") : f.k === "categorie" ? esc(sitLib(j) || "") : esc(j[f.k + "Prec"] && /^autre/i.test(j[f.k]) ? j[f.k + "Prec"] : optLabel(f, j[f.k]))}</dd>`).join("")}</dl></section>`; }).join("");
   const ment = b ? (() => { const m = S.jeunes.get(b.mentorId); return `<div class="ment">${avatar(m, "m")}<div><b>Mentor : ${esc(full(m) || b.mentorId)}</b><span>Binôme n° ${b.num} · formé le ${fmtDate(b.date)} · ${esc(b.statut || "Actif")}</span></div><button class="btn ghost" data-show="${esc(b.id)}">Voir le binôme</button></div>`; })()
     : mb.length ? `<div class="ment" style="display:grid;gap:8px"><b>Mentor de ${plural(mb.length, "filleul")}</b>${mb.map(x => { const f = S.jeunes.get(x.id); return `<div style="display:flex;gap:10px;align-items:center">${avatar(f)}<span style="flex:1;min-width:0">${esc(full(f) || x.id)} · binôme n° ${x.num}</span><button class="btn ghost" data-show="${esc(x.id)}">Voir</button></div>`; }).join("")}</div>` : "";
   const src = photoSrc(j);
@@ -5131,7 +5148,7 @@ function fieldHtml(f, j, cat){
   else if (f.t === "date") ctl = `<input type="date" id="${id}" value="${esc(v)}" ${f.req ? "required" : ""} min="${new Date().getFullYear() - 60}-01-01" max="${today()}">`;
   else if (f.t === "number") ctl = `<input type="number" id="${id}" value="${esc(v)}" min="0" max="${f.k === "enfants" ? 20 : new Date().getFullYear()}" inputmode="numeric">`;
   else ctl = `<input type="${f.t === "tel" ? "tel" : f.t === "email" ? "email" : "text"}" id="${id}" value="${esc(v)}" maxlength="120" ${f.req ? "required" : ""} ${f.t === "tel" ? 'placeholder="07 00 00 00 00"' : ""}>`;
-  const hide = f.show && !f.show(cat);
+  const hide = (f.show && !f.show(cat)) || (f.prec && !/^autre/i.test(String(j ? (j[f.prec] ?? "") : (f.prec === "categorie" ? cat || "" : ""))));
   return `<label class="f ${f.full ? "full" : ""}" data-k="${f.k}" ${hide ? "hidden" : ""}><span>${esc(f.l)}${req}</span>${ctl}${f.hint ? `<small>${esc(f.hint)}</small>` : ""}${lock ? `<small>Situation verrouillée : ce jeune appartient déjà à un binôme.</small>` : ""}</label>`;
 }
 
@@ -5188,7 +5205,7 @@ function openForm(cat, id){
       else { if (photo.keepAsset) rec.photoAsset = photo.keepAsset; if (photo.keepData) rec.photoData = photo.keepData; }
       if (!j && S.jeunes.has(rec.id)) rec.id = nextId();
       await Store.putJeune(rec);
-      if (!j) journal("Recensement", `Recensement de ${rec.nom} ${rec.prenoms} (${rec.id}), situation : ${SIT[rec.categorie] || "—"}.`, rec.id);
+      if (!j) journal("Recensement", `Recensement de ${rec.nom} ${rec.prenoms} (${rec.id}), situation : ${sitLib(rec) || "—"}.`, rec.id);
       else { const ch = diffFiche(j, rec); if (ch.length) journal("Modification", `Fiche de ${rec.nom} ${rec.prenoms} (${rec.id}) mise à jour : ${ch.join(", ")}.`, rec.id); }
       closeLayer(); toast(j ? "Fiche mise à jour." : `${rec.prenoms} ${rec.nom} recensé(e) sous ${rec.id}.`); if (!rec.profVol) { S.jeunes.set(rec.id, rec); proposerCarte(rec); }
     } catch(x) { $("#fmSave").disabled = false; $("#fmSave").textContent = "Enregistrer la fiche"; err(errText(x)); }
@@ -5273,7 +5290,7 @@ async function lancerTirage(){
 /* ---------------- export CSV ---------------- */
 async function exporter(kind){
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const val = (j, f) => f.k === "naissance" ? fmtDate(j.naissance) : f.k === "categorie" ? SIT[j.categorie] || "" : optLabel(f, j[f.k]);
+  const val = (j, f) => f.k === "naissance" ? fmtDate(j.naissance) : f.k === "categorie" ? sitLib(j) || "" : optLabel(f, j[f.k]);
   let rows, name;
   if (kind === "binomes") { name = "binomes"; rows = [["N°","Date","ID filleul","Filleul(e)","ID mentor","Mentor","Statut","Observations"], ...bins().map(b => [b.num, fmtDate(b.date), b.id, full(S.jeunes.get(b.id)), b.mentorId, full(S.jeunes.get(b.mentorId)), b.statut, b.obs])]; }
   else { const src = kind === "recensement" ? all() : list(kind); name = kind === "recensement" ? "recensement-jeunesse" : kind === "actif" ? "jeunes-en-activite" : "jeunes-au-chomage";
@@ -5385,7 +5402,7 @@ async function dessinerCarte(j, avecPhoto){
   B.out.forEach(o => {
     if (o[0] === "t") ecrit(g, o[1], x, y0 + o[2], o[3], o[4]);
     else if (o[0] === "f") { ombre(g, false); g.fillStyle = OCRE; rrect(g, x, y0 + o[2], o[3], o[4], 8); g.fill(); o[1].forEach((l, i) => ecrit(g, l, x + 18, y0 + o[2] + 10 + o[5] + i * (o[5] + 7), `700 ${o[5]}px ${FONT}`, NAVY, "1px")); ombre(g, true); }
-    else { ecrit(g, "SITUATION", x, y0 + o[1], `700 18px ${FONT}`, OCRE, "2px"); ecrit(g, SIT[j.categorie] || "—", x + 140, y0 + o[1], `500 26px ${FONT}`, "#fff"); }
+    else { ecrit(g, "SITUATION", x, y0 + o[1], `700 18px ${FONT}`, OCRE, "2px"); ecrit(g, sitLib(j) || "—", x + 140, y0 + o[1], `500 26px ${FONT}`, "#fff"); }
   });
   ombre(g, false);
   /* pied */
@@ -5417,7 +5434,7 @@ async function dessinerCarte(j, avecPhoto){
 /* ---------- rubrique Cartes de membre : une carte par jeune recensé, toujours à jour (dessinée à partir de la fiche) ---------- */
 const CARTE_CACHE = new Map();
 const cleCarte = j => JSON.stringify([j.id, j.nom, j.prenoms, j.categorie, j.photoAsset || "", (j.photoData || "").length, (j.photoData || "").slice(-24), fonctionCarte(j), finMandat(), debutMandat(), S.config.village]);
-const manqueCarte = j => [!photoSrc(j) && "sans photo", !j.categorie && "situation non renseignée", j.categorie === "etudiant" && "situation à préciser"].filter(Boolean);
+const manqueCarte = j => [!photoSrc(j) && "sans photo", !j.categorie && "situation non renseignée", (j.categorie === "etudiant" || (j.categorie === "autre" && !j.categoriePrec)) && "situation à préciser"].filter(Boolean);
 async function remplirCartes(){
   if (S.remplissage) return; S.remplissage = true;
   try { for (const im of [...document.querySelectorAll("img[data-cimg]")]) { if (!im.isConnected || im.dataset.ok) continue; const j = S.jeunes.get(im.dataset.cimg); if (!j) continue;
@@ -5586,7 +5603,7 @@ async function genererPDF(){
     doc.autoTable({
       startY:84, margin:{ left:M, right:M, top:16, bottom:16 },
       head:[["N°", "Identifiant", "Nom et prénoms", "Sexe", "Âge", "Situation", "Formation", "Téléphone", "Quartier / résidence", "Mentorat"]],
-      body:J.map((j, i) => { const a = age(j.naissance); return [i + 1, j.id, full(j), j.sexe || "", a !== "" ? a : "", SIT[j.categorie] || "", [j.niveau, j.diplome].filter(Boolean).join(" · "), j.tel || "", [j.quartier, residenceDe(j)].filter(Boolean).join(" · "), roleOf(j) || "—"]; }),
+      body:J.map((j, i) => { const a = age(j.naissance); return [i + 1, j.id, full(j), j.sexe || "", a !== "" ? a : "", sitLib(j) || "", [j.niveau, j.diplome].filter(Boolean).join(" · "), j.tel || "", [j.quartier, residenceDe(j)].filter(Boolean).join(" · "), roleOf(j) || "—"]; }),
       styles:{ font:"helvetica", fontSize:7.2, cellPadding:1.5, textColor:INK, lineColor:LINE, lineWidth:0.1, valign:"middle" },
       headStyles:{ fillColor:NAVY, textColor:255, fontStyle:"bold", fontSize:7.2 },
       alternateRowStyles:{ fillColor:[248, 250, 250] },
@@ -5610,11 +5627,11 @@ async function genererPDF(){
       doc.setFont("helvetica", "bold"); doc.setFontSize(15);
       const nameLines = doc.splitTextToSize(full(j), W - M - x); doc.setTextColor(...INK); doc.text(nameLines, x, py + 6);
       let y = py + 6 + nameLines.length * 6.2;
-      const meta = [["Identifiant", j.id], ["Situation", SIT[j.categorie] || "—"], ["Âge", a !== "" ? `${a} ans (${tranche(a)})` : "—"], ["Recensé le", fmtDate(j.cree) || "—"], ["Mentorat", roleOf(j) || "Aucun binôme"]];
+      const meta = [["Identifiant", j.id], ["Situation", sitLib(j) || "—"], ["Âge", a !== "" ? `${a} ans (${tranche(a)})` : "—"], ["Recensé le", fmtDate(j.cree) || "—"], ["Mentorat", roleOf(j) || "Aucun binôme"]];
       meta.forEach(([l, v]) => { txt(l, x, y, { s:7.5, c:MUTED }); txt(v, x + 22, y, { s:8.5, b:l === "Situation" }); y += 4.6; });
       let sy = Math.max(py + ph, y) + 3;
-      const sections = [...SECTIONS.map(sec => [sec, FIELDS.filter(f => f.sec === sec && (!f.show || f.show(j.categorie))).map(f => [f.l,
-        f.k === "naissance" ? (fmtDate(j.naissance) + (a !== "" ? ` (${a} ans)` : "")) : f.k === "categorie" ? (SIT[j.categorie] || "") : String(optLabel(f, j[f.k]) ?? "")])])];
+      const sections = [...SECTIONS.map(sec => [sec, FIELDS.filter(f => f.sec === sec && !f.prec && (!f.show || f.show(j.categorie))).map(f => [f.l,
+        f.k === "naissance" ? (fmtDate(j.naissance) + (a !== "" ? ` (${a} ans)` : "")) : f.k === "categorie" ? (sitLib(j) || "") : String((j[f.k + "Prec"] && /^autre/i.test(j[f.k]) ? j[f.k + "Prec"] : optLabel(f, j[f.k])) ?? "")])])];
       const b = binOfFilleul(j.id), mb = binsOfMentor(j.id), suivi = [];
       if (b) { const m = S.jeunes.get(b.mentorId); suivi.push(["Mentor", `${full(m) || b.mentorId} (${b.mentorId})`], ["Binôme", `N° ${b.num}, formé le ${fmtDate(b.date)}`], ["Statut du binôme", b.statut || "Actif"], ["Observations", b.obs || ""]); }
       mb.forEach(x2 => { const f = S.jeunes.get(x2.id); suivi.push([`Filleul · binôme n° ${x2.num}`, `${full(f) || x2.id} (${x2.id}) · formé le ${fmtDate(x2.date)} · ${x2.statut || "Actif"}${x2.obs ? " · " + x2.obs : ""}`]); });
@@ -5952,7 +5969,7 @@ async function construireClasseur(prog, opts = {}){
       ws.getRow(5).height = 42;
       J.forEach((j, i) => {
         const r = 6 + i, row = ws.getRow(r); row.height = 36;
-        const vals = [null, j.id, ...FIELDS.map(f => f.k === "naissance" ? isoDay(j.naissance) : f.k === "categorie" ? SITL[j.categorie] || "" : (f.t === "number" && j[f.k] !== "" && j[f.k] != null ? Number(j[f.k]) : (j[f.k] || null))),
+        const vals = [null, j.id, ...FIELDS.map(f => f.k === "naissance" ? isoDay(j.naissance) : f.k === "categorie" ? (j.categorie === "autre" && j.categoriePrec ? j.categoriePrec : SITL[j.categorie]) || "" : (f.t === "number" && j[f.k] !== "" && j[f.k] != null ? Number(j[f.k]) : (j[f.k] || null))),
           { formula:`IF(${recCol("naissance")}${r}="","",DATEDIF(${recCol("naissance")}${r},TODAY(),"y"))`, result:age(j.naissance) },
           { formula:`IF(${recAge}${r}="","",IF(${recAge}${r}<15,"Moins de 15 ans",IF(${recAge}${r}<=19,"15–19 ans",IF(${recAge}${r}<=24,"20–24 ans",IF(${recAge}${r}<=29,"25–29 ans",IF(${recAge}${r}<=34,"30–34 ans",IF(${recAge}${r}<=39,"35–39 ans",IF(${recAge}${r}<=45,"40–45 ans","Plus de 45 ans"))))))))`, result:tranche(age(j.naissance)) },
           roleOf(j) || null, isoDay(j.cree)];
@@ -5982,7 +5999,7 @@ async function construireClasseur(prog, opts = {}){
       for (const j of sorted) {
         const a = age(j.naissance), col = j.categorie === "actif" ? C.nuit2 : C.lag;
         fs.getRow(r).height = 26;
-        band(fs, `B${r}:J${r}`, `${full(j)}   ·   ${j.id}   ·   ${SITL[j.categorie] || ""}${a !== "" ? `   ·   ${a} ans` : ""}`, col, { s:11, h:"left" });
+        band(fs, `B${r}:J${r}`, `${full(j)}   ·   ${j.id}   ·   ${(j.categorie === "autre" && j.categoriePrec ? j.categoriePrec : SITL[j.categorie]) || ""}${a !== "" ? `   ·   ${a} ans` : ""}`, col, { s:11, h:"left" });
         const top = r + 1;
         for (let k = 0; k < 9; k++) fs.getRow(top + k).height = 20;
         fs.mergeCells(`B${top}:E${top + 8}`);
@@ -5995,7 +6012,7 @@ async function construireClasseur(prog, opts = {}){
         if (bf) lines.push(["Mentor", `${full(S.jeunes.get(bf.mentorId)) || bf.mentorId} (${bf.mentorId})`, "Binôme", `N° ${bf.num} · ${fmtDate(bf.date)} · ${bf.statut || "Actif"}`]);
         binsOfMentor(j.id).forEach(x => lines.push(["__long", `Filleul · binôme n° ${x.num}`, `${full(S.jeunes.get(x.id)) || x.id} (${x.id}) · formé le ${fmtDate(x.date)} · ${x.statut || "Actif"}`]));
         SECTIONS.forEach(sec => {
-          const items = FIELDS.filter(f => f.sec === sec && (!f.show || f.show(j.categorie))).map(f => [f.l, f.k === "naissance" ? fmtDate(j.naissance) : f.k === "categorie" ? (SITL[j.categorie] || "") : String(optLabel(f, j[f.k]) ?? ""), f.t === "textarea"]);
+          const items = FIELDS.filter(f => f.sec === sec && !f.prec && (!f.show || f.show(j.categorie))).map(f => [f.l, f.k === "naissance" ? fmtDate(j.naissance) : f.k === "categorie" ? ((j.categorie === "autre" && j.categoriePrec ? j.categoriePrec : SITL[j.categorie]) || "") : String((j[f.k + "Prec"] && /^autre/i.test(j[f.k]) ? j[f.k + "Prec"] : optLabel(f, j[f.k])) ?? ""), f.t === "textarea"]);
           lines.push(["__sec", sec]);
           const shortI = items.filter(x => !x[2]), longI = items.filter(x => x[2]);
           for (let k = 0; k < shortI.length; k += 2) lines.push([shortI[k][0], shortI[k][1] || "—", shortI[k + 1] ? shortI[k + 1][0] : "", shortI[k + 1] ? (shortI[k + 1][1] || "—") : ""]);
@@ -6923,7 +6940,7 @@ S.cotisSent = {};
 let cotisT = null;
 function planSyncEspaces(){ clearTimeout(cotisT); cotisT = setTimeout(syncEspaces, 2500); }
 function carteEspace(j){ const ph = j.photoData && j.photoData.length < 400000 ? j.photoData : "";
-  return { nom:j.nom || "", prenoms:j.prenoms || "", situation:SIT[j.categorie] || "", fonction:fonctionCarte(j), valide:finMandat() || "", mandat:anneeMandat() || "", village:S.config.village || "Assomlan", photo:ph }; }
+  return { nom:j.nom || "", prenoms:j.prenoms || "", situation:sitLib(j) || "", fonction:fonctionCarte(j), valide:finMandat() || "", mandat:anneeMandat() || "", village:S.config.village || "Assomlan", photo:ph }; }
 async function syncEspaces(){
   if (!window.FB || S.mode !== "db" || !S.session || !CAN() || S.canWrite === false) return;
   if (!S.loaded.jeunes || !(S.modLoaded && S.modLoaded.operations)) return;
@@ -7060,7 +7077,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261226011723";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261226012401";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
