@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="build" content="20261226010507"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="fr"><head><meta name="build" content="20261226011723"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .fb-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%}
 .jrow.fb-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;font-size:.88rem;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:4px}
 .jrow.fb-btn:hover,.jrow.fb-btn:focus-visible{background:rgba(13,92,99,.07);outline:2px solid transparent}
@@ -1381,13 +1381,52 @@ function logout(motif){
 setInterval(() => { if (S.session && Date.now() - (S.lastAct || 0) > SESSION_MAX_MIN * 60000) { logout(`inactivité de ${SESSION_MAX_MIN} minutes`); toast("Session fermée après une période d'inactivité."); } }, 30000);
 ["click", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, () => { if (S.session) { S.lastAct = Date.now(); saveSession(); } }, { passive:true }));
 
+
+function openIdent(){
+  const c = S.comptes.get(S.session.id); if (!c) return;
+  $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="idT"><form class="sheet" id="idForm" style="max-width:480px" novalidate>
+    <header><h3 id="idT">Changer mon identifiant</h3></header>
+    <div class="confirm-box">
+      <p style="margin:0">Identifiant actuel : <b class="mono">${esc(c.identifiant)}</b>. Votre mot de passe, vos accès et toutes les données restent inchangés ; seul le nom de connexion change.</p>
+      <label class="f"><span>Nouvel identifiant</span><input type="text" id="idNew" maxlength="40" autocapitalize="none" spellcheck="false" autocomplete="username"><small>Lettres sans accent, chiffres, point ou tiret (3 à 40 caractères).</small></label>
+      <label class="f"><span>Mot de passe actuel (pour confirmer)</span><input type="password" id="idPwd" autocomplete="current-password"></label>
+      <p class="form-err" id="idErr" role="alert" hidden></p>
+    </div>
+    <footer><button type="button" class="btn" data-close="1">Annuler</button><button type="submit" class="btn primary" id="idSave">Changer l'identifiant</button></footer></form></div>`;
+  $("#layer [data-close]").onclick = () => openPwd(false);
+  const err = t => { const e = $("#idErr"); e.textContent = t; e.hidden = false; $("#idSave").disabled = false; };
+  $("#idNew").focus();
+  $("#idForm").onsubmit = async e => {
+    e.preventDefault(); $("#idSave").disabled = true;
+    const cur = S.comptes.get(S.session.id), ancien = cur.identifiant, nv = $("#idNew").value.trim().toLowerCase();
+    if (!/^[a-z0-9._-]{3,40}$/.test(nv) || nv.startsWith("prof.")) return err("L'identifiant doit compter 3 à 40 caractères : lettres sans accent, chiffres, point, tiret (et ne pas commencer par « prof. »).");
+    if (nv === ancien) return err("C'est déjà votre identifiant.");
+    if ([...S.comptes.values()].some(x => x.identifiant === nv)) return err("Cet identifiant est déjà utilisé par un autre compte.");
+    const h = await hashPwd($("#idPwd").value, cur.sel, cur.iter || 150000); if (h.hash !== cur.hash) return err("Mot de passe actuel incorrect.");
+    try {
+      if (S.mode === "db" && window.firebase && firebase.firestore) { const fs = firebase.firestore();
+        if ((await fs.doc("annuaire/" + nv).get()).exists) return err("Cet identifiant est déjà utilisé.");
+        const an = await fs.doc("annuaire/" + ancien).get();
+        /* 1. le nouvel identifiant pointe vers le même accès (même adresse de connexion, même mot de passe) ; l'ancien marche encore */
+        if (an.exists) await fs.doc("annuaire/" + nv).set(an.data());
+        /* 2. le compte porte le nouvel identifiant */
+        const c2 = { ...cur, identifiant:nv, identifiantAvant:ancien }; await Store.putCompte(c2); S.comptes.set(c2.id, c2);
+        /* 3. l'ancien identifiant est libéré, une fois tout le reste fait */
+        if (an.exists) await fs.doc("annuaire/" + ancien).delete().catch(() => {});
+      } else { const c2 = { ...cur, identifiant:nv, identifiantAvant:ancien }; await Store.putCompte(c2); S.comptes.set(c2.id, c2); }
+      S.session.identifiant = nv; saveSession();
+      journal("Comptes", `Identifiant de connexion changé : « ${ancien} » devient « ${nv} » (${cur.nom}).`);
+      closeLayer(); render(); toast(`Votre identifiant est maintenant « ${nv} ». Utilisez-le à la prochaine connexion.`);
+    } catch(x) { err(errText(x)); }
+  };
+}
 function openPwd(force){
   const c = S.comptes.get(S.session.id);
   $("#layer").innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="pwT"><form class="sheet" id="${force ? "pwdForce" : "pwdForm"}" style="max-width:480px" novalidate>
     <header><h3 id="pwT">${force ? "Choisissez votre mot de passe" : "Mon compte"}</h3></header>
     <div class="confirm-box">
       ${force ? `<p style="margin:0;color:var(--muted)">Votre mot de passe a été attribué par le président. Choisissez-en un personnel avant de continuer.</p>` :
-        `<p style="margin:0"><b>${esc(c.nom)}</b> · <span class="mono">${esc(c.identifiant)}</span>${fonctionDe(c) ? ` · ${esc(fonctionDe(c))}` : ""}<br><span class="chip ${ROLE_CHIP[c.role]}" style="margin-top:6px">${ROLES[c.role]}</span>${delivre(c) ? ` <span class="chip ocre">délivre les statuts</span>` : ""}</p>
+        `<p style="margin:0"><b>${esc(c.nom)}</b> · <span class="mono">${esc(c.identifiant)}</span> <button type="button" class="btn ghost" id="pwIdent" style="min-height:28px;padding:2px 10px;font-size:.8rem;margin-left:4px">Changer l'identifiant</button>${fonctionDe(c) ? ` · ${esc(fonctionDe(c))}` : ""}<br><span class="chip ${ROLE_CHIP[c.role]}" style="margin-top:6px">${ROLES[c.role]}</span>${delivre(c) ? ` <span class="chip ocre">délivre les statuts</span>` : ""}</p>
         <p class="sub2" style="margin:0">${c.role === "utilisateur" ? "Accès attribués : " + (permsDe(c).map(p => PERM[p] ? PERM[p].l.toLowerCase() : p).join(", ") || "tableau de bord seulement") + "." : c.role === "controle" ? "Consultation de tous les états, historique compris." : "Accès à toutes les fonctionnalités."}</p>`}
       ${force ? "" : `<label class="f"><span>Mot de passe actuel</span><input type="password" id="pwOld" autocomplete="current-password"></label>`}
       <label class="f"><span>Nouveau mot de passe</span><input type="password" id="pwNew" autocomplete="new-password"><small>${PWD_RULE}</small></label>
@@ -1397,6 +1436,7 @@ function openPwd(force){
     <footer>${force ? `<button type="button" class="btn" id="pwLogout">Se déconnecter</button>` : `<button type="button" class="btn" id="pwCancel">Fermer</button>`}<button type="submit" class="btn primary" id="pwSave">Enregistrer le mot de passe</button></footer></form></div>`;
   const err = t => { const e = $("#pwErr"); e.textContent = t; e.hidden = false; };
   if ($("#pwCancel")) $("#pwCancel").onclick = closeLayer;
+  if ($("#pwIdent")) $("#pwIdent").onclick = openIdent;
   if ($("#pwLogout")) $("#pwLogout").onclick = () => logout();
   ($("#pwOld") || $("#pwNew")).focus();
   $("#" + (force ? "pwdForce" : "pwdForm")).onsubmit = async e => {
@@ -3970,7 +4010,7 @@ function majCarrousel(){
   const q = L[(PH.idx + 1) % L.length]; if (q) photoHD(q.id).catch(() => {});
 }
 function monterCarrousel(){
-  if (S.view !== "tableau" || !S.session) return;
+  return; /* Valdez (26/12/2026) : plus d'images qui défilent sous le tableau de bord */
   const html = carrouselAccueil(); if (!html) return;
   const app = $("#app"), sec = app && app.querySelector("section.view"); if (!sec || $("#carAcc")) return;
   const hero = sec.querySelector(".kpis") || sec.querySelector(".hero"); (hero || sec.firstElementChild).insertAdjacentHTML(hero ? "afterend" : "beforebegin", html);
@@ -7020,7 +7060,7 @@ body{font-size:16px}
 }
 </script>
 <script>{ const e = document.getElementById("sfAn"); if (e) e.textContent = new Date().getFullYear(); }</script>
-<script>(function(){var V="20261226010507";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
+<script>(function(){var V="20261226011723";function saisie(){return [].some.call(document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea"),function(e){return e.value&&e.offsetParent})}
 function bandeau(){if(document.getElementById("majBand"))return;var d=document.createElement("div");d.id="majBand";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#16324A;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font:600 .9rem system-ui,sans-serif";d.innerHTML='Nouvelle version du site disponible <button type="button" style="background:#E6A04A;color:#16324A;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">Actualiser</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}
 function chk(){if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/<meta name="build" content="(\d+)"/);if(!m||m[1]<=V)return;fetch(location.pathname,{cache:"reload"}).catch(function(){}).then(function(){if(saisie())bandeau();else if(sessionStorage.getItem("majV")!==m[1]){sessionStorage.setItem("majV",m[1]);location.reload()}else bandeau()})}).catch(function(){})}
 setTimeout(chk,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();</script><script>(function(){
